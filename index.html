@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 12 English • Interactive Portal</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans Myanmar for crisp Burmese typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Myanmar"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Main Wrapper -->
+  <div>
+    <!-- Top Hero Header Banner -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 text-white shadow-md">
+      <!-- Subtle Decorative Glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[220px] rounded-full bg-indigo-500/15 blur-3xl"></div>
+
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-11 text-center">
+        <!-- Curriculum Pill Badge -->
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm mb-3.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+          <span class="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-indigo-200">
+            MYANMAR CURRICULUM • GRADE 12 ENGLISH
+          </span>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-2.5">
+          Grade 12 English
+        </h1>
+
+        <!-- Subtitle Description -->
+        <p class="max-w-xl mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Unit (၁) မှ (၁၂) အထိ Question &amp; Answer များ၊ ကဗျာ (Poems) များ၊ Grammar မှတ်စုများနှင့် လေ့လာမှုလမ်းညွှန် (Learning Guide) များ
+        </p>
+      </div>
+    </header>
+
+    <!-- Navigation Menu Section -->
+    <main class="max-w-4xl mx-auto px-3.5 sm:px-6 pt-6 sm:pt-9 pb-12">
+      <!-- Section Heading -->
+      <div class="mb-5 sm:mb-6 px-0.5">
+        <h2 class="text-base sm:text-xl font-bold text-slate-900 leading-snug">
+          လေ့လာလိုသည့် ကဏ္ဍကို ရွေးချယ်ပါ
+        </h2>
+        <p class="text-[11px] sm:text-sm text-slate-500 mt-1 leading-relaxed">
+          ခလုတ်တစ်ခုချင်းစီကို နှိပ်လိုက်ပါက သက်ဆိုင်ရာ စာမျက်နှာအသစ်သို့ တိုက်ရိုက်ရောက်ရှိပါမည်။
+        </p>
+      </div>
+
+      <!-- 4 Menu Cards Grid (2 Columns on Mobile & Desktop matching reference layout) -->
+      <div class="grid grid-cols-2 gap-3 sm:gap-5">
+
+        <!-- 1. Question and Answer Tab (Links to: qa.html) -->
+        <a href="qa.html"
+           class="group relative flex flex-col justify-between bg-white rounded-2xl p-3.5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-emerald-300 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200">
+          <div>
+            <!-- Top Row: Pill Badge & Custom Icon -->
+            <div class="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+                Units 1 – 12
+              </span>
+              <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <!-- Q&A Chat/Book Icon -->
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Card Title -->
+            <h3 class="text-sm sm:text-lg font-bold text-slate-900 mb-1.5 leading-snug">
+              Question &amp; Answer
+            </h3>
+
+            <!-- Card Description -->
+            <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed mb-4 sm:mb-6">
+              Unit (၁) မှ (၁၂) အထိ သင်ခန်းစာအလိုက် မေးခွန်းနှင့် အဖြေစုံလင်စွာ လေ့လာရန် စာမျက်နှာသို့ သွားရန်
+            </p>
+          </div>
+
+          <!-- Bottom Action Row -->
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] sm:text-xs font-semibold text-emerald-600">
+            <span>Q&amp;A စာမျက်နှာ ဖွင့်ရန်</span>
+            <span class="transform group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <!-- 2. Poem Tab (Links to: poems.html) -->
+        <a href="poems.html"
+           class="group relative flex flex-col justify-between bg-white rounded-2xl p-3.5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-300 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200">
+          <div>
+            <!-- Top Row: Pill Badge & Custom Icon -->
+            <div class="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/60">
+                Literature • Poems
+              </span>
+              <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <!-- Open Book Icon -->
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Card Title -->
+            <h3 class="text-sm sm:text-lg font-bold text-slate-900 mb-1.5 leading-snug">
+              Poems (ကဗျာများ)
+            </h3>
+
+            <!-- Card Description -->
+            <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed mb-4 sm:mb-6">
+              ပြဋ္ဌာန်းကဗျာများ၏ ဆိုလိုရင်းအဓိပ္ပာယ်၊ မြန်မာပြန်နှင့် မေးခွန်းအဖြေများ စာမျက်နှာသို့ သွားရန်
+            </p>
+          </div>
+
+          <!-- Bottom Action Row -->
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] sm:text-xs font-semibold text-indigo-600">
+            <span>Poems စာမျက်နှာ ဖွင့်ရန်</span>
+            <span class="transform group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <!-- 3. Grammar Notes Tab (Links to: grammar.html) -->
+        <a href="grammar.html"
+           class="group relative flex flex-col justify-between bg-white rounded-2xl p-3.5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-amber-300 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200">
+          <div>
+            <!-- Top Row: Pill Badge & Custom Icon -->
+            <div class="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/60">
+                Grammar Rules
+              </span>
+              <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <!-- Document & Pen Icon -->
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Card Title -->
+            <h3 class="text-sm sm:text-lg font-bold text-slate-900 mb-1.5 leading-snug">
+              Grammar Notes
+            </h3>
+
+            <!-- Card Description -->
+            <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed mb-4 sm:mb-6">
+              သဒ္ဒါစည်းမျဉ်းများ၊ ဝါကျတည်ဆောက်ပုံ ဥပမာများနှင့် လေ့ကျင့်ခန်းမှတ်စုများ စာမျက်နှာသို့ သွားရန်
+            </p>
+          </div>
+
+          <!-- Bottom Action Row -->
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] sm:text-xs font-semibold text-amber-600">
+            <span>Grammar စာမျက်နှာ ဖွင့်ရန်</span>
+            <span class="transform group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <!-- 4. Learning Guide Tab (Links to: guide.html) -->
+        <a href="guide.html"
+           class="group relative flex flex-col justify-between bg-white rounded-2xl p-3.5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-rose-300 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200">
+          <div>
+            <!-- Top Row: Pill Badge & Custom Icon -->
+            <div class="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/60">
+                Study &amp; Exam Tips
+              </span>
+              <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <!-- Compass / Guide Icon -->
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Card Title -->
+            <h3 class="text-sm sm:text-lg font-bold text-slate-900 mb-1.5 leading-snug">
+              Learning Guide
+            </h3>
+
+            <!-- Card Description -->
+            <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed mb-4 sm:mb-6">
+              စာမေးပွဲဖြေဆိုနည်း လမ်းညွှန်ချက်များ၊ ကျက်မှတ်နည်းဗျူဟာနှင့် အချိန်ဇယား စာမျက်နှာသို့ သွားရန်
+            </p>
+          </div>
+
+          <!-- Bottom Action Row -->
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] sm:text-xs font-semibold text-rose-600">
+            <span>Guide စာမျက်နှာ ဖွင့်ရန်</span>
+            <span class="transform group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Minimalist Footer -->
+  <footer class="py-5 px-4 text-center border-t border-slate-200/60 bg-white/50">
+    <p class="text-[11px] sm:text-xs text-slate-400">
+      Grade 12 English Interactive Portal • Myanmar Curriculum
+    </p>
+  </footer>
+
+</body>
+</html>
