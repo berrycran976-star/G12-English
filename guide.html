@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 12 English • Learning &amp; Exam Guide</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans Myanmar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Myanmar"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth horizontal scroll without ugly scrollbars on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-rose-100 selection:text-rose-900">
+
+  <div>
+    <!-- Top Hero Header Banner matching index.html & qa.html -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 text-white shadow-md">
+      <!-- Subtle Decorative Rose/Indigo Glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[220px] rounded-full bg-rose-500/15 blur-3xl"></div>
+
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-7 sm:py-9">
+        <!-- Top Back Navigation Bar -->
+        <div class="flex items-center justify-between mb-4 sm:mb-6">
+          <a href="index.html"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-medium text-white backdrop-blur-sm transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>ပင်မစာမျက်နှာသို့</span>
+          </a>
+
+          <span class="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">
+            Exam Mastery • 5 Guides
+          </span>
+        </div>
+
+        <!-- Page Title & Subtitle -->
+        <div class="text-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 border border-white/15 mb-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+            <span class="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-indigo-200">
+              GRADE 12 ENGLISH • STUDY &amp; EXAM GUIDE
+            </span>
+          </div>
+
+          <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white mb-1.5">
+            Learning &amp; Exam Guide
+          </h1>
+          <p class="max-w-xl mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Letter ရေးနည်း၊ Essay ဗျူဟာ၊ Initial Words၊ Verb/Word Form နှင့် Read the Passage အမှတ်ပြည့် ဖြေဆိုနည်း လမ်းညွှန်များ
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky 5-Section Navigation Bar -->
+    <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+      <div class="max-w-4xl mx-auto px-3.5 sm:px-6 py-2.5">
+        <div id="guideTabs" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+          <button type="button" data-tab="letter"
+                  class="guide-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white shadow-sm transition active:scale-95">
+            <span>၁။ Letter ရေးနည်း</span>
+          </button>
+          <button type="button" data-tab="essay"
+                  class="guide-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition active:scale-95">
+            <span>၂။ Essay ရေးနည်း</span>
+          </button>
+          <button type="button" data-tab="initial"
+                  class="guide-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition active:scale-95">
+            <span>၃။ Initial Words</span>
+          </button>
+          <button type="button" data-tab="forms"
+                  class="guide-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition active:scale-95">
+            <span>၄။ Verb &amp; Word Form</span>
+          </button>
+          <button type="button" data-tab="passage"
+                  class="guide-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition active:scale-95">
+            <span>၅။ Read the Passage</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Guide Content Area -->
+    <main class="max-w-4xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-7 pb-12">
+
+      <!-- ========================================================= -->
+      <!-- SECTION 1: LETTER WRITING GUIDE (Q.VIII • 10 MARKS)       -->
+      <!-- ========================================================= -->
+      <section id="section-letter" class="guide-section space-y-6">
+        <!-- Section Banner -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200/70">
+              QUESTION NO. VIII • 10 MARKS
+            </span>
+            <span class="text-xs font-medium text-slate-500">
+              ပုံစံခွက် + V-ing ဝါကျပြောင်းနည်း
+            </span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">
+            Letter Writing Guide (ပေးစာရေးနည်း လမ်းညွှန်)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            အကြောင်းအရာများကို အလွတ်ကျက်မည့်အစား စာတစ်စောင်၏ ဖွဲ့စည်းပုံ (Format) နှင့် မေးခွန်းထဲမှ <code class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 font-semibold">V-ing</code> စကားလုံးများကို ဖမ်းယူပြီး ကိုယ်တိုင်ဝါကျစီရေးနည်း ဖြစ်ပါသည်။
+          </p>
+        </div>
+
+        <!-- 1.1 Interactive Visual Letter Format Box -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                ၁။ စာတစ်စောင်၏ ဖွဲ့စည်းပုံ ပုံစံခွက် (Interactive Letter Format)
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                အကွက်တစ်ခုချင်းစီကို နှိပ်ပြီး ရေးထုံးစည်းမျဉ်း အသေးစိတ်ကို ကြည့်ရှုပါ။
+              </p>
+            </div>
+            <button type="button" id="copyLetterTemplateBtn"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition active:scale-95">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>ပုံစံခွက် ကူးယူရန်</span>
+            </button>
+          </div>
+
+          <!-- Visual Paper Mockup -->
+          <div class="rounded-2xl border-2 border-slate-300 bg-slate-50/70 p-3.5 sm:p-6 space-y-3 text-xs sm:text-sm">
+            <!-- (1) Heading -->
+            <div class="flex justify-end">
+              <button type="button" data-part="heading"
+                      class="format-part-btn text-left px-3.5 py-2 rounded-xl border-2 border-rose-500 bg-rose-50/90 text-slate-900 font-medium shadow-sm transition hover:bg-rose-100/70">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-rose-600 mb-0.5">[၁] Heading (သင့်လိပ်စာ + နေ့စွဲ)</span>
+                <span class="block">No. 13, Bogyoke Road,</span>
+                <span class="block">Pyay.</span>
+                <span class="block">15-12-2026</span>
+              </button>
+            </div>
+
+            <!-- (2) Salutation -->
+            <div>
+              <button type="button" data-part="salutation"
+                      class="format-part-btn text-left px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 font-medium transition hover:border-rose-400">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 mb-0.5">[၂] Salutation (နှုတ်ခွန်းဆက်ခြင်း)</span>
+                <span>Dear (သင်စာရေးရမည့်သူ),</span>
+              </button>
+            </div>
+
+            <!-- (3) Introduction -->
+            <div>
+              <button type="button" data-part="intro"
+                      class="format-part-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 transition hover:border-rose-400">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-600 mb-0.5">[၃] Introduction (နိဒါန်း - သာကြောင်းမာကြောင်း)</span>
+                <span class="font-medium">How are you? I hope you are well and happy. As for me, I am fine.</span>
+              </button>
+            </div>
+
+            <!-- (4) Main Message -->
+            <div>
+              <button type="button" data-part="body"
+                      class="format-part-btn w-full text-left px-3.5 py-4 rounded-xl border border-slate-300 bg-white text-slate-800 transition hover:border-rose-400">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-600 mb-0.5">[၄] Main Message (မေးခွန်းပါ ရေးရမည့် အကြောင်းအရာ ၂ ချက်)</span>
+                <span class="text-slate-600">မေးခွန်းထဲမှ အဓိကအချက် (၂) ချက်စလုံး ပြည့်စုံအောင် ဝါကျ (၅) ကြောင်းမှ (၇) ကြောင်းခန့် အကျယ်ချဲ့ရေးသားရန်...</span>
+              </button>
+            </div>
+
+            <!-- (5) Conclusion -->
+            <div>
+              <button type="button" data-part="conclusion"
+                      class="format-part-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 transition hover:border-rose-400">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-purple-600 mb-0.5">[၅] Conclusion (နိဂုံး - စာရပ်နားခြင်း)</span>
+                <span class="font-medium">Let me stop my letter here, for I have to study my lessons. I'm waiting for your reply.</span>
+              </button>
+            </div>
+
+            <!-- (6) Wish & (7) Signature -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-1">
+              <button type="button" data-part="wish"
+                      class="format-part-btn text-left px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 font-medium transition hover:border-rose-400">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-teal-600 mb-0.5">[၆] Wish (ဆုတောင်း)</span>
+                <span>With best wishes,</span>
+              </button>
+
+              <button type="button" data-part="signature"
+                      class="format-part-btn self-end text-left px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 font-medium transition hover:border-rose-400">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">[၇] Signature (လက်မှတ်)</span>
+                <span class="block">Yours truly,</span>
+                <span class="block">(သင့်နာမည်)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Selected Format Part Detailed Explanation Card -->
+          <div id="formatDetailCard" class="rounded-2xl bg-rose-50/70 border border-rose-200 p-4 text-xs sm:text-sm space-y-1.5">
+            <!-- Dynamically populated by JS -->
+          </div>
+        </div>
+
+        <!-- 1.2 Prompt Decoder (13 V-ing Words) -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+              ၂။ မေးခွန်းထဲမှ <span class="text-rose-600">V-ing</span> စကားလုံးများကို ဝါကျပြောင်းနည်း (Prompt Decoder)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+              မေးခွန်းတွင် အောက်ပါ <code class="px-1.5 py-0.5 rounded bg-slate-100 font-semibold">V-ing</code> စကားလုံး (၁၃) လုံးအနက် နှစ်ခုခန့် ပါလေ့ရှိသည်။ ၎င်းတို့ကို တွေ့ပါက စာကိုယ်ထဲတွင် အောက်ပါပုံစံ (Pattern) များဖြင့် ပြန်စရေးပါ။
+            </p>
+          </div>
+
+          <!-- Core Pattern Formula Highlight -->
+          <div class="rounded-xl bg-indigo-950 text-white p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider font-bold text-indigo-300 block">အခြေခံ ဝါကျစတင်ပုံ ပုံသေနည်း</span>
+              <span class="text-sm sm:text-base font-extrabold text-amber-300">I want to + V₁ + you ......</span>
+            </div>
+            <span class="text-xs text-slate-300">
+              ဥပမာ - telling ➔ I want to tell you...
+            </span>
+          </div>
+
+          <!-- 13 V-ing Grid -->
+          <div id="vingGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 1.3 Step-by-Step Sample Letters (4 Complete Examples) -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                ၃။ နမူနာပေးစာများနှင့် အချက်အလက်ထုတ်ယူပုံ (Sample Letters)
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                မေးခွန်းဖတ် ➔ အချက်ထုတ် ➔ Tense ရွေး ➔ နမူနာစာ အပြည့်အစုံ (မြန်မာဘာသာပြန် တွဲလျက်)
+              </p>
+            </div>
+            <button type="button" id="copySampleLetterBtn"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition active:scale-95">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>နမူနာစာ ကူးယူရန်</span>
+            </button>
+          </div>
+
+          <!-- Sample Letter Selector Pills -->
+          <div id="sampleLetterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Active Sample Letter Display -->
+          <div id="sampleLetterDisplay" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 2: ESSAY WRITING GUIDE (Q.IX • 15 MARKS)          -->
+      <!-- ========================================================= -->
+      <section id="section-essay" class="guide-section hidden space-y-6">
+        <!-- Section Banner -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+              QUESTION NO. IX • 15 MARKS
+            </span>
+            <span class="text-xs font-medium text-slate-500">
+              3-Paragraph Structure + Golden Sentences
+            </span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">
+            Essay Writing Guide (အက်ဆေး အမှတ်ရလွယ်အောင် ရေးနည်း)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Grade 12 စာမေးပွဲတွင် Essay သည် (၁၅) မှတ်တန် မေးခွန်းဖြစ်သည်။ စာပိုဒ်ဖွဲ့စည်းပုံ မှန်ကန်ပြီး အသင့်သုံး စကားဆက် (Linking Words) များဖြင့် အချက်ကျကျ ချဲ့ရေးတတ်ပါက အမှတ်ကောင်းကောင်း ရရှိနိုင်ပါသည်။
+          </p>
+        </div>
+
+        <!-- 2.1 Three Common Essay Types -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+              အမျိုးအစား (၁)
+            </span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Benefits / Importance</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              အကျိုးကျေးဇူးနှင့် အရေးပါပုံ ဆွေးနွေးခြင်း (ဥပမာ - <em>Importance of Reading, Good Manners, Renewable Energy</em>)
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 mb-2">
+              အမျိုးအစား (၂)
+            </span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Pros &amp; Cons (အကောင်း/အဆိုး)</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              ကောင်းကျိုးနှင့် ဆိုးကျိုး နှိုင်းယှဉ်ခြင်း (ဥပမာ - <em>Advantages &amp; Disadvantages of Social Media / AI / Smartphones</em>)
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-2">
+              အမျိုးအစား (၃)
+            </span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Descriptive / Narrative</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              သရုပ်ဖော်နှင့် ကိုယ်တွေ့အဖြစ်အပျက် (ဥပမာ - <em>A Memorable Day, My Favourite Season, A Visit to Bagan</em>)
+            </p>
+          </div>
+        </div>
+
+        <!-- 2.2 3-Paragraph Blueprint -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            ၁။ အမှတ်ရလွယ်သော စာပိုဒ် (၃) ပိုဒ် ဖွဲ့စည်းပုံ (3-Paragraph Blueprint)
+          </h3>
+
+          <div class="space-y-3">
+            <!-- Paragraph 1 -->
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 sm:p-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs sm:text-sm font-extrabold text-emerald-800">Paragraph 1: Introduction (နိဒါန်း • ၃–၄ ကြောင်း)</span>
+                <span class="text-[11px] font-semibold text-emerald-700">~ 35–45 words</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong>(က) Hook:</strong> ခေါင်းစဉ်ကို ယေဘုယျ မိတ်ဆက်ပါ။ &nbsp;➔&nbsp; <strong>(ခ) Thesis Statement:</strong> ဤ Essay တွင် မည်သည့်အချက်များကို ဆွေးနွေးမည်ဖြစ်ကြောင်း ဖော်ပြပြီး နိဒါန်းပိတ်ပါ။
+              </p>
+            </div>
+
+            <!-- Paragraph 2 -->
+            <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5 sm:p-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs sm:text-sm font-extrabold text-indigo-800">Paragraph 2: Body Paragraph (စာကိုယ် • ၈–၁၂ ကြောင်း)</span>
+                <span class="text-[11px] font-semibold text-indigo-700">~ 120–150 words</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                အဓိကအချက် (၃) ချက်ခန့်ကို စကားဆက်များသုံး၍ ရေးပါ။ <strong>လျှို့ဝှက်ချက်-</strong> အချက်တစ်ချက် ရေးပြီးတိုင်း <em>"အဘယ်ကြောင့်ဆိုသော် (Because...)"</em> သို့မဟုတ် <em>"ဥပမာအားဖြင့် (For example...)"</em> ဟူသော ဝါကျတစ်ကြောင်းစီ တွဲရေးပါက စာလုံးရေ ပြည့်မီပြီး အမှတ်ပိုရပါသည်။
+              </p>
+            </div>
+
+            <!-- Paragraph 3 -->
+            <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-3.5 sm:p-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs sm:text-sm font-extrabold text-rose-800">Paragraph 3: Conclusion (နိဂုံး • ၃–၄ ကြောင်း)</span>
+                <span class="text-[11px] font-semibold text-rose-700">~ 35–45 words</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <code class="px-1 py-0.5 bg-white rounded text-rose-700 font-semibold">In conclusion,</code> ဖြင့် စတင်ပြီး စာကိုယ်ပါ အချက်များကို တစ်ကြောင်းတည်း အနှစ်ချုပ်ပြန်ပြောကာ အကြံပြုချက်/ဆန္ဒပြုချက်ဖြင့် လှလှပပ ပိတ်သိမ်းပါ။
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.3 Golden Sentences Toolkit -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+              ၂။ ဘယ်ခေါင်းစဉ်မဆို အစားထိုးသုံးနိုင်သော "Golden Sentences"
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              [Topic] နေရာတွင် မေးခွန်းခေါင်းစဉ်ကို အစားထိုးထည့်သွင်း အသုံးပြုနိုင်ပါသည်။ နှိပ်၍ ကူးယူပါ။
+            </p>
+          </div>
+
+          <div id="goldenSentencesList" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 2.4 Annotated Model Essay -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">MODEL ESSAY • COLOR-CODED</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                The Importance of Good Manners in Society
+              </h3>
+            </div>
+            <button type="button" id="copyModelEssayBtn"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition active:scale-95">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Essay ကူးယူရန်</span>
+            </button>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-emerald-50/60 border-l-4 border-emerald-500">
+              <span class="text-[10px] font-bold uppercase text-emerald-700 block mb-1">1. Introduction (နိဒါန်း)</span>
+              <p class="text-slate-800">
+                In today's fast-changing world, <strong>good manners</strong> play a vital role in building a peaceful and harmonious society. Good manners refer to polite behavior, respect, and kindness toward others. Without good manners, people cannot live or work together happily.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-indigo-50/60 border-l-4 border-indigo-500">
+              <span class="text-[10px] font-bold uppercase text-indigo-700 block mb-1">2. Body Paragraph (စာကိုယ်)</span>
+              <p class="text-slate-800">
+                <strong>First of all,</strong> good manners help us earn the respect and trust of others. When we speak politely and say simple words like "please" and "thank you," people feel valued and appreciated. <strong>Moreover,</strong> good manners are essential for success in education and future careers. Employers always prefer polite, punctual, and cooperative workers over rude ones. <strong>In addition,</strong> children learn manners primarily by imitating their parents and teachers at home and school. <strong>For instance,</strong> if elders behave honestly and kindly, the younger generation will naturally follow their good example.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-rose-50/60 border-l-4 border-rose-500">
+              <span class="text-[10px] font-bold uppercase text-rose-700 block mb-1">3. Conclusion (နိဂုံး)</span>
+              <p class="text-slate-800">
+                <strong>In conclusion,</strong> good manners are the true key to personal success and social harmony. Therefore, both elders and young people should practice good manners every day to create a better and brighter world.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 3: INITIAL WORDS STRATEGY (Q.I • 10 MARKS)        -->
+      <!-- ========================================================= -->
+      <section id="section-initial" class="guide-section hidden space-y-6">
+        <!-- Section Banner -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+              QUESTION NO. I • 10 MARKS
+            </span>
+            <span class="text-xs font-medium text-slate-500">
+              P-C-I-A ဗျူဟာ + Collocations
+            </span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">
+            Initial Words ဖြေဆိုနည်း (ကွက်လပ်ဖြည့် ဗျူဟာ)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            ရှေ့ဆုံးအက္ခရာ ပေးထားသော ကွက်လပ်ဖြည့်မေးခွန်း (Q.I) သည် Unit (၁) မှ (၁၂) အတွင်းရှိ အဓိကဝေါဟာရများကို မေးလေ့ရှိသည်။ အောက်ပါ <strong>P-C-I-A အဆင့် (၄) ဆင့်</strong> ဖြင့် စဉ်းစားဖြေဆိုပါ။
+          </p>
+        </div>
+
+        <!-- 3.1 4-Step P-C-I-A Strategy Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center">P</span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">1. Part of Speech ခွဲခြားပါ</h3>
+            </div>
+            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed list-disc pl-4">
+              <li><code class="text-emerald-700 font-semibold">a / an / the / my</code> နောက်ဆိုလျှင် <strong>Noun</strong></li>
+              <li><code class="text-emerald-700 font-semibold">is / are / was / feel / very</code> နောက်ဆိုလျှင် <strong>Adjective</strong></li>
+              <li><code class="text-emerald-700 font-semibold">to / can / will / should</code> နောက်ဆိုလျှင် <strong>Verb (V₁)</strong></li>
+              <li>Verb ၏ အမူအရာကို ပြလိုလျှင် <strong>Adverb (-ly)</strong></li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center">C</span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">2. Context &amp; Collocation ရှာပါ</h3>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              ဝါကျသည် <strong>အကောင်း (+)</strong> လား <strong>အဆိုး (-)</strong> လား ကြည့်ပါ။ တွဲဖက်စကားလုံး (Collocations) များကို သတိထားပါ (ဥပမာ - <code class="bg-slate-100 px-1 rounded">balanced d____</code> ➔ <strong>diet</strong>, <code class="bg-slate-100 px-1 rounded">fossil f____</code> ➔ <strong>fuels</strong>)။
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-amber-600 text-white font-extrabold text-xs flex items-center justify-center">I</span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">3. Initial Letter ချိန်ဆပါ</h3>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              ဝါကျထဲက အကြောင်းအရာ (ဥပမာ - အာဟာရ၊ အရောင်၊ AI၊ ညစ်ညမ်းမှု၊ ဆက်သွယ်ရေး) သည် မည်သည့် Unit မှ လာသနည်းဟု ချိတ်ဆက်ပြီး ထိုအက္ခရာနှင့် စသော စကားလုံးကို ပြန်ခေါ်ပါ။
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center">A</span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">4. Agreement &amp; Spelling စစ်ပါ</h3>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              အဖြေစကားလုံး တွေ့ပြီးနောက် အများကိန်း (<code class="bg-slate-100 px-1 rounded">-s / -es</code>) ထည့်ရန် လို/မလို နှင့် Verb ဖြစ်လျှင် Tense (<code class="bg-slate-100 px-1 rounded">-ed / -ing</code>) ကိုက်ညီမှု ရှိ/မရှိ ပြန်စစ်ဆေးပါ။
+            </p>
+          </div>
+        </div>
+
+        <!-- 3.2 High-Frequency Grade 12 Collocations -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-3.5">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            စာမေးပွဲအမေးများသော Unit 1–12 တွဲဖက်စကားလုံးများ (Key Collocations)
+          </h3>
+          <div id="collocationsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 3.3 Interactive Practice Mini-Quiz -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                လက်တွေ့ စမ်းသပ်လေ့ကျင့်ခန်း (Initial Words Practice)
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                စကားလုံးကို စဉ်းစားပြီး "အဖြေစစ်ရန်" ခလုတ်ကို နှိပ်ကြည့်ပါ။
+              </p>
+            </div>
+          </div>
+          <div id="initialQuizList" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 4: VERB FORM & WORD FORM RULES                    -->
+      <!-- ========================================================= -->
+      <section id="section-forms" class="guide-section hidden space-y-6">
+        <!-- Section Banner -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200/70">
+              GRAMMAR &amp; VOCABULARY • Q.II &amp; Q.III
+            </span>
+            <span class="text-xs font-medium text-slate-500">
+              Time Markers + Suffix Decoder
+            </span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">
+            Verb Form &amp; Word Form ပြောင်းနည်း စည်းမျဉ်းများ
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            ကြိယာပုံစံ မှန်အောင်ရွေးနည်း (Verb Form) နှင့် Noun / Adjective / Adverb / Verb ပြောင်းလဲနည်း (Word Form) ပုံသေနည်းများ ဖြစ်ပါသည်။
+          </p>
+        </div>
+
+        <!-- 4.1 Verb Form 5 Golden Rules -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            အပိုင်း (က) Verb Form မှန်အောင်ထည့်နည်း စည်းမျဉ်း (၅) ချက်
+          </h3>
+
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="font-bold text-indigo-700 block mb-1">Rule 1: အချိန်ပြစကားလုံးများ (Time Markers) ကို ကြည့်ပါ</span>
+              <ul class="space-y-1 text-slate-700 pl-4 list-disc">
+                <li><code class="text-rose-600 font-semibold">always, usually, often, every day</code> ➔ <strong>Present Simple (V₁ / V₁+s/es)</strong></li>
+                <li><code class="text-rose-600 font-semibold">yesterday, ago, last night, in 1880</code> ➔ <strong>Past Simple (V₂)</strong></li>
+                <li><code class="text-rose-600 font-semibold">now, at present, at the moment, Look!</code> ➔ <strong>Present Continuous (is/am/are + V-ing)</strong></li>
+                <li><code class="text-rose-600 font-semibold">since, for, already, yet, just, ever</code> ➔ <strong>Present Perfect (has/have + V₃)</strong></li>
+              </ul>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="font-bold text-indigo-700 block mb-1">Rule 2: Modal Verbs နောက်တွင် အမြဲတမ်း V₁ လိုက်သည်</span>
+              <p class="text-slate-700">
+                <code class="bg-white px-1.5 py-0.5 rounded border text-rose-600 font-semibold">can, could, will, would, shall, should, may, might, must</code> + <strong>V₁ (မူရင်းကြိယာ)</strong>
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="font-bold text-indigo-700 block mb-1">Rule 3: Active vs. Passive Voice ခွဲခြားပါ</span>
+              <p class="text-slate-700">
+                ပြုလုပ်သူ (Subject) ကိုယ်တိုင် လုပ်လျှင် Active ဖြစ်ပြီး၊ ခံရသူ (Object) က ရှေ့ရောက်နေလျှင် (သို့မဟုတ် <code class="text-rose-600 font-semibold">by...</code> ပါလျှင်) <strong>Passive (is/am/are/was/were/been + V₃)</strong> သုံးရမည်။
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="font-bold text-indigo-700 block mb-1">Rule 4: Prepositions &amp; Gerund Verbs နောက်တွင် V-ing လိုက်သည်</span>
+              <p class="text-slate-700">
+                <code class="text-rose-600 font-semibold">in, on, at, of, for, with, without, by, before, after</code> နှင့် <code class="text-rose-600 font-semibold">enjoy, avoid, finish, mind, keep, suggest</code> တို့နောက်တွင် <strong>V-ing</strong> ထည့်ပါ။
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="font-bold text-indigo-700 block mb-1">Rule 5: If-Clauses (Conditionals) ပုံသေနည်း ၃ မျိုး</span>
+              <p class="text-slate-700">
+                • Type 1: <code>If + V₁</code> ➔ <strong>will + V₁</strong> &nbsp;|&nbsp;
+                • Type 2: <code>If + V₂ (were)</code> ➔ <strong>would + V₁</strong> &nbsp;|&nbsp;
+                • Type 3: <code>If + had + V₃</code> ➔ <strong>would have + V₃</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.2 Word Form Position & Suffix Decoder -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            အပိုင်း (ခ) Word Form (Noun / Adj / Adv / Verb) ပြောင်းနည်း
+          </h3>
+
+          <!-- Position Formula Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <span class="font-bold text-emerald-800 block">1. Noun ထည့်ရမည့် နေရာများ</span>
+              <span class="text-slate-700 block mt-1">• <code>a / an / the / my / this</code> + <strong>[Noun]</strong></span>
+              <span class="text-slate-700 block">• <code>Preposition (of, in, for)</code> + <strong>[Noun]</strong></span>
+              <span class="text-[11px] text-emerald-700 mt-1 block">Suffixes: <code>-tion, -ment, -ness, -ity, -ance</code></span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
+              <span class="font-bold text-indigo-800 block">2. Adjective ထည့်ရမည့် နေရာများ</span>
+              <span class="text-slate-700 block mt-1">• <code>a / an / the</code> + <strong>[Adjective]</strong> + <code>Noun</code></span>
+              <span class="text-slate-700 block">• <code>Be (is/was) / feel / look / become</code> + <strong>[Adj]</strong></span>
+              <span class="text-[11px] text-indigo-700 mt-1 block">Suffixes: <code>-ful, -less, -ous, -able, -al, -ive</code></span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+              <span class="font-bold text-amber-800 block">3. Adverb ထည့်ရမည့် နေရာများ</span>
+              <span class="text-slate-700 block mt-1">• <code>Verb</code> + <strong>[Adverb]</strong> (ပြုမူပုံ အမူအရာ)</span>
+              <span class="text-slate-700 block">• <strong>[Adverb]</strong> + <code>Adjective</code> (ဥပမာ - <em>extremely difficult</em>)</span>
+              <span class="text-[11px] text-amber-700 mt-1 block">Suffix: အများအားဖြင့် <code>-ly</code> ဖြင့်ဆုံးသည်</span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200">
+              <span class="font-bold text-rose-800 block">4. Verb ဖွဲ့စည်းပုံ စကားလုံးများ</span>
+              <span class="text-slate-700 block mt-1">• <code>Subject</code> + <strong>[Verb]</strong> / <code>to</code> + <strong>[V₁]</strong></span>
+              <span class="text-slate-700 block">• <code>Modal (can/should)</code> + <strong>[V₁]</strong></span>
+              <span class="text-[11px] text-rose-700 mt-1 block">Affixes: <code>-ize, -ify, -en</code> (strengthen), <code>en-</code> (enrich)</span>
+            </div>
+          </div>
+
+          <!-- Word Family Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-100 text-slate-700 font-bold">
+                <tr>
+                  <th class="px-3 py-2">Verb</th>
+                  <th class="px-3 py-2">Noun</th>
+                  <th class="px-3 py-2">Adjective</th>
+                  <th class="px-3 py-2">Adverb</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                <tr>
+                  <td class="px-3 py-2 font-medium">educate</td>
+                  <td class="px-3 py-2">education</td>
+                  <td class="px-3 py-2">educational</td>
+                  <td class="px-3 py-2">educationally</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-medium">communicate</td>
+                  <td class="px-3 py-2">communication</td>
+                  <td class="px-3 py-2">communicative</td>
+                  <td class="px-3 py-2">communicatively</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-medium">pollute</td>
+                  <td class="px-3 py-2">pollution / pollutant</td>
+                  <td class="px-3 py-2">polluted</td>
+                  <td class="px-3 py-2">—</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-medium">strengthen</td>
+                  <td class="px-3 py-2">strength</td>
+                  <td class="px-3 py-2">strong</td>
+                  <td class="px-3 py-2">strongly</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-medium">—</td>
+                  <td class="px-3 py-2">emotion</td>
+                  <td class="px-3 py-2">emotional</td>
+                  <td class="px-3 py-2">emotionally</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4.3 Verb & Word Form Mini Quiz -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            လက်တွေ့ လေ့ကျင့်ခန်း (Verb &amp; Word Form Practice)
+          </h3>
+          <div id="formsQuizList" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 5: READ THE PASSAGE STRATEGY (Q.V & Q.VI)         -->
+      <!-- ========================================================= -->
+      <section id="section-passage" class="guide-section hidden space-y-6">
+        <!-- Section Banner -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200/70">
+              QUESTION V (SEEN) &amp; VI (UNSEEN)
+            </span>
+            <span class="text-xs font-medium text-slate-500">
+              Keyword Scanning + Trimming Rule
+            </span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">
+            Read the Passage ဖြေဆိုနည်း (စာဖတ်စွမ်းရည် ဗျူဟာ)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            ပြဋ္ဌာန်းစာအုပ်ထဲမှ စာပိုဒ် (Seen Passage) နှင့် အပြင်စာပိုဒ် (Unseen Passage) တို့ကို အချိန်ကုန်သက်သာပြီး အမှတ်ပြည့်ရအောင် ဖြေဆိုနည်း ဖြစ်ပါသည်။
+          </p>
+        </div>
+
+        <!-- 5.1 Part A & Part B Step-by-Step Guide -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            ၁။ Part (A) ကွက်လပ်ဖြည့် နှင့် Part (B) မေးခွန်းဖြေဆိုနည်း အဆင့်ဆင့်
+          </h3>
+
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-purple-50/60 border border-purple-200">
+              <span class="font-bold text-purple-800 block mb-1">Part (A): ကွက်လပ်ဖြည့်ခြင်း (Completion) ဖြေနည်း</span>
+              <p class="text-slate-700 leading-relaxed">
+                မေးခွန်းဝါကျထဲမှ အဓိကစကားလုံး (Keyword) ကို စာပိုဒ်ထဲတွင် ရှာပါ။ စာပိုဒ်ထဲက စာလုံးကို ကူးထည့်ရုံနှင့် မပြီးဘဲ မေးခွန်းဝါကျ၏ Grammar ပုံစံ (ဥပမာ - <code class="text-purple-700 font-semibold">to</code> နောက်ဆိုလျှင် <strong>V₁</strong>၊ <code class="text-purple-700 font-semibold">by</code> နောက်ဆိုလျှင် <strong>V-ing</strong>) နှင့် ကိုက်ညီအောင် ပြင်ဆင်ထည့်သွင်းပါ။
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-bold text-slate-900 block mb-1">Step 1: Keyword Scanning (စာပိုဒ်တစ်ခုလုံး ဘာသာပြန်မနေပါနှင့်)</span>
+              <p class="text-slate-700 leading-relaxed">
+                မေးခွန်းကို အရင်ဖတ်ပြီး မေးခွန်းထဲက အဓိကစကားလုံး (နာမည်၊ ခုနှစ်၊ အထူးပြုစကားလုံး) ကို စာပိုဒ်ထဲတွင် မျက်စိဖြင့် အမြန်ရှာဖွေ (Scan) ပါ။
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-bold text-slate-900 block mb-1">Step 2: Tense Matching (မေးခွန်းနှင့် အဖြေ Tense ညှိခြင်း)</span>
+              <ul class="space-y-1 text-slate-700 pl-4 list-disc">
+                <li>မေးခွန်းတွင် <code class="text-rose-600 font-semibold">did + V₁</code> ပါလျှင် အဖြေတွင် Verb ကို <strong>V₂</strong> ပြောင်းဖြေပါ။</li>
+                <li>မေးခွန်းတွင် <code class="text-rose-600 font-semibold">does + V₁</code> ပါလျှင် အဖြေတွင် Verb ကို <strong>V₁ + s/es</strong> ပြောင်းဖြေပါ။</li>
+                <li>မေးခွန်းတွင် <code class="text-rose-600 font-semibold">do + V₁</code> ပါလျှင် အဖြေတွင် Verb ကို <strong>V₁</strong> အတိုင်း ထားဖြေပါ။</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.2 Wh-Question Formulas -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-3.5">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            ၂။ Wh-Questions ဖြေဆိုနည်း ပုံသေနည်းများ
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200">
+              <span class="font-extrabold text-emerald-800 block">Why ...? (အဘယ်ကြောင့်နည်း)</span>
+              <p class="text-slate-700 mt-1">
+                <code>... because + S + V ...</code> (သို့မဟုတ်) <code>... to + V₁ ...</code> ဖြင့် အကြောင်းပြချက် ဖြေပါ။
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200">
+              <span class="font-extrabold text-indigo-800 block">How ...? (မည်သို့ / ဘယ်လိုနည်းဖြင့်)</span>
+              <p class="text-slate-700 mt-1">
+                <code>... by + V-ing ...</code> (ပြုလုပ်ပုံ နည်းလမ်း) သို့မဟုတ် အခြေအနေကို ဖြေပါ။
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+              <span class="font-extrabold text-amber-800 block">What does 'it / they / this' refer to?</span>
+              <p class="text-slate-700 mt-1">
+                ထိုနာမ်စားပါသော ဝါကျ၏ <strong>အရှေ့တစ်ကြောင်း</strong> တွင် ပါဝင်သော နာမ် (Noun) ကို ပြန်ကောက်ဖြေပါ။
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200">
+              <span class="font-extrabold text-rose-800 block">Unseen Q.10 (ကိုယ်ပိုင်အမြင် မေးခွန်း)</span>
+              <p class="text-slate-700 mt-1">
+                စာပိုဒ်ထဲက အချက်ကို အခြေခံပြီး <code>I think...</code> / <code>In my opinion, we should...</code> ဖြင့် ရိုးရှင်းမှန်ကန်စွာ ဖြေပါ။
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.3 The Trimming Rule (Before vs After Comparison) -->
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-3.5">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            ၃။ အမှတ်ပြည့်ရစေမည့် "Trimming Rule" (မလိုအပ်သော အပိုစာသား ဖြတ်တောက်ခြင်း)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            စာပိုဒ်ထဲမှ စာကြောင်းတစ်ကြောင်းလုံးကို ရှေ့နောက်မကြည့်ဘဲ တိုက်ရိုက်ကူးချပါက အမှတ်လျော့တတ်ပါသည်။ မေးခွန်းနှင့် မဆိုင်သော စကားဆက်များကို ဖြုတ်ပြီး လိုရင်းတိုရှင်း ဖြေဆိုပါ။
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200">
+              <span class="inline-block px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold mb-1.5">
+                ရှောင်ကြဉ်ရန် (တိုက်ရိုက်ကူးချခြင်း)
+              </span>
+              <p class="text-slate-700">
+                <strong>Q:</strong> Why should we avoid eating processed foods?<br/>
+                <span class="text-rose-700 line-through">However, on the other hand, we should avoid eating processed foods because they contain a lot of sodium...</span>
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold mb-1.5">
+                အမှတ်ပြည့်ရမည့် ပုံစံ (လိုရင်းတိုရှင်း)
+              </span>
+              <p class="text-slate-700">
+                <strong>Q:</strong> Why should we avoid eating processed foods?<br/>
+                <span class="text-emerald-800 font-semibold">We should avoid eating processed foods because they contain a lot of sodium which causes high blood pressure.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    ကူးယူပြီးပါပြီ!
+  </div>
+
+  <!-- Minimalist Footer -->
+  <footer class="py-5 px-4 text-center border-t border-slate-200/60 bg-white/50">
+    <p class="text-[11px] sm:text-xs text-slate-400">
+      Grade 12 English Interactive Portal • Study &amp; Exam Guide
+    </p>
+  </footer>
+
+  <!-- Interactive Script for All 5 Guide Sections -->
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS
+    // =========================================================================
+
+    // Letter Format Parts Explanations (from uploaded notes)
+    const LETTER_FORMAT_DETAILS = {
+      heading: {
+        title: "[၁] Heading (သင့်လိပ်စာ + နေ့စွဲ)",
+        rules: [
+          "စာမျက်နှာ၏ ညာဘက်ထိပ်ဆုံးတွင် စာရေးသူ (သင့်) လိပ်စာနှင့် နေ့စွဲကို တပ်ရမည်။",
+          "ပထမစာကြောင်းတွင် အိမ်နံပါတ်နှင့် လမ်းနာမည်ကို ကော်မာ (,) ခြား၍ ရေးရမည် (ဥပမာ - No. 13, Bogyoke Road,)။",
+          "ဒုတိယစာကြောင်းတွင် မြို့နာမည်ရေးပြီး ပုဒ်မ (.) ချရမည် (ဥပမာ - Pyay. သို့မဟုတ် Pazundaung, Yangon.)။",
+          "တတိယစာကြောင်းတွင် နေ့၊ လ၊ နှစ် တို့ကို တုံးတို (-) များဖြင့် ခြား၍ ရေးရမည် (ဥပမာ - 15-12-2026)။"
+        ]
+      },
+      salutation: {
+        title: "[၂] Salutation (Dear + သင်စာရေးရမည့်သူ,)",
+        rules: [
+          "ဘယ်ဘက်အခြမ်းတွင် 'Dear ......,' နှင့် တွဲရေးပြီး နောက်ဆုံးတွင် ကော်မာ (,) ထည့်ရမည်။",
+          "ဦးလေးဆိုလျှင် Dear Uncle, / Dear Lay Lay, | အဒေါ်ဆိုလျှင် Dear Aunty, / Dear Daw Lay,",
+          "အဖေဆိုလျှင် Dear Father, / Dear Phay Phay, | အမေဆိုလျှင် Dear Mother, / Dear May May,",
+          "မေးခွန်းတွင် နာမည်ပေးထားလျှင် ထိုနာမည်အတိုင်း Dear Kyaw Kyaw, / Dear Ko Ko, / Dear Ma Phone, ဟု ရေးပါ။"
+        ]
+      },
+      intro: {
+        title: "[၃] Introduction (နိဒါန်း)",
+        rules: [
+          "ပုံမှန်စာများတွင် သာကြောင်းမာကြောင်း အရင်မေးရမည် - 'How are you? I hope you are well and happy. As for me, I am fine.'",
+          "ကျေးဇူးတင်စာ (Thanking) ဖြစ်လျှင် 'Thank you very much for...' ဖြင့် တိုက်ရိုက်စရေးနိုင်သည်။",
+          "ဂုဏ်ပြုစာ (Congratulating) ဖြစ်လျှင် 'Congratulations on your success...' ဖြင့် စရေးနိုင်သည်။"
+        ]
+      },
+      body: {
+        title: "[၄] Main Message (မေးခွန်းပါ ရေးရမည့် အကြောင်းအရာ)",
+        rules: [
+          "မေးခွန်းကို သေချာဖတ်ပါ။ အဓိက ရေးရမည့်အကြောင်းအရာ (၂) ခု ပါလေ့ရှိသည် (ဥပမာ - asking him to... နှင့် explaining your reason...)။",
+          "မေးခွန်းထဲမှ V-ing စကားလုံးကို 'I want to + V₁ + you...' ပုံစံဖြင့် ပြောင်းပြီး စတင်ရေးသားပါ။",
+          "အချက် (၂) ချက်စလုံး ပြည့်စုံအောင် ဝါကျ (၅) ကြောင်းမှ (၇) ကြောင်းခန့် အကျယ်ချဲ့ရေးပါ။"
+        ]
+      },
+      conclusion: {
+        title: "[၅] Conclusion (နိဂုံး)",
+        rules: [
+          "ကိုယ်ရေးနေသော အကြောင်းအရာကို အဆုံးသတ်၍ စာကို ရပ်နားတော့မည်ဖြစ်ကြောင်းနှင့် စာပြန်စောင့်နေကြောင်း ရေးရသည်။",
+          "အသင့်သုံးဝါကျ - 'Let me stop my letter here, for I have to study my lessons. I am waiting for your reply.' (သို့မဟုတ်) 'Drop me a line.'"
+        ]
+      },
+      wish: {
+        title: "[၆] Wish (ဆုတောင်း)",
+        rules: [
+          "နိဂုံးစာပိုဒ်၏ အောက်တစ်ကြောင်းတွင် 'အကောင်းဆုံးဆန္ဒများဖြင့်' ဟု အဓိပ္ပာယ်ရသော 'With best wishes,' (သို့မဟုတ် 'With the best wishes,') ဟု ရေးပြီး ကော်မာ (,) ခံရမည်။"
+        ]
+      },
+      signature: {
+        title: "[၇] Signature (လက်မှတ်)",
+        rules: [
+          "ညာဘက်အောက်ခြေတွင် 'သင်၏ စစ်မှန်သော' ဟု အဓိပ္ပာယ်ရသော 'Yours truly,' (သို့မဟုတ် 'Yours affectionately,') ဟု ရေးပါ။",
+          "အထူးသတိပြုရန် - 'Yours' တွင် Apostrophe (') လုံးဝ မထည့်ရပါ (Your's ဟု မရေးရ)။",
+          "နောက်ဆုံးအောက်တစ်ကြောင်းတွင် မေးခွန်း၌ ပေးထားသော သင့်နာမည်ကို ရေးရမည်။"
+        ]
+      }
+    };
+
+    // 13 V-ing Prompt Decoder Words (from Page 3 of uploaded notes)
+    const VING_WORDS = [
+      { word: "telling", mm: "ပြောခိုင်းခြင်း", pattern: "I want to tell you ......" },
+      { word: "asking", mm: "မေးခိုင်းခြင်း", pattern: "I want to ask you ......" },
+      { word: "asking ... to", mm: "ခိုင်းစေခြင်း", pattern: "I want to ask you to ......" },
+      { word: "asking ... for", mm: "တောင်းခြင်း", pattern: "I want to ask you for ......" },
+      { word: "inviting", mm: "ဖိတ်ကြားခြင်း", pattern: "I want to invite you ......" },
+      { word: "thanking", mm: "ကျေးဇူးတင်ခြင်း", pattern: "Thank you very much for ......" },
+      { word: "explaining", mm: "ရှင်းပြခြင်း", pattern: "I want to explain ......" },
+      { word: "refusing", mm: "ငြင်းခြင်း", pattern: "I am sorry to refuse your ......" },
+      { word: "suggesting", mm: "အကြံပြုခြင်း", pattern: "I want to suggest that ......" },
+      { word: "encouraging", mm: "တိုက်တွန်းခြင်း", pattern: "I want to encourage you to ......" },
+      { word: "requesting", mm: "တောင်းဆိုခြင်း", pattern: "I want to request you to ......" },
+      { word: "apologizing", mm: "တောင်းပန်ခြင်း", pattern: "I am really sorry for ......" },
+      { word: "congratulating", mm: "ချီးကျူးခြင်း", pattern: "Congratulations on your success ......" }
+    ];
+
+    // 4 Complete Sample Letters (from Pages 1-5 of uploaded notes, including completed Thinzar letter)
+    const SAMPLE_LETTERS = [
+      {
+        id: "letter-1",
+        tabLabel: "၁။ Asking & Explaining",
+        typeBadge: "Asking to & Explaining",
+        prompt: "You are Kyaw Thura and you live at No. 13, Bogyoke Road, Pyay. Write to your uncle in Singapore, asking him to buy you the most up-to-date dictionary, and explaining your reason for wanting it.",
+        pointsMm: [
+          "(က) နောက်ဆုံးပေါ် အဘိဓာန်တစ်အုပ် ဝယ်ပေးရန် တောင်းဆိုခြင်း (asking him to buy...)",
+          "(ခ) အင်္ဂလိပ်စာ ကျွမ်းကျင်လိုပြီး စာမေးပွဲပြီးလျှင် အင်္ဂလိပ်စာ ဆက်လက်လေ့လာမည်ဖြစ်၍ အဘိဓာန်ကောင်းတစ်အုပ် လိုအပ်ကြောင်း ရှင်းပြခြင်း (explaining your reason...)"
+        ],
+        tenseTip: "Present Simple (want, need) နှင့် Future Tense (will + V₁) တို့ကို အဓိက သုံးသင့်သည်။",
+        letterEn: `No. 13, Bogyoke Road,
+Pyay.
+15-12-2026
+
+Dear Uncle,
+        How are you? I hope you are well and happy. As for me, I am fine.
+        I want to ask you to buy me the most up-to-date dictionary. Please buy me a good one. I want to explain my reason for wanting it. I want to be good at English. After the matriculation examination, I want to study English. So I need a good dictionary.
+        Let me stop my letter here, for I have to study my lessons. I am waiting for your reply.
+        With best wishes,
+
+Yours truly,
+Kyaw Thura`,
+        letterMm: `ချစ်လှစွာသော ဦးလေးခင်ဗျာ၊
+        နေကောင်းပါရဲ့လားခင်ဗျာ။ ဦးလေး ကျန်းမာပျော်ရွှင်နေလိမ့်မည်ဟု မျှော်လင့်ပါသည်။ ကျွန်တော်လည်း နေကောင်းပါသည်။
+        ကျွန်တော့်အတွက် နောက်ဆုံးပေါ် အဘိဓာန်တစ်အုပ် ဝယ်ပေးပါရန် ဦးလေးကို တောင်းဆိုချင်ပါသည်။ ကျေးဇူးပြု၍ ကောင်းမွန်သော အဘိဓာန်တစ်အုပ် ဝယ်ပေးပါခင်ဗျာ။ ထိုအဘိဓာန်ကို လိုချင်ရသည့် အကြောင်းရင်းကို ရှင်းပြလိုပါသည်။ ကျွန်တော် အင်္ဂလိပ်စာ တော်ချင်ပါသည်။ တက္ကသိုလ်ဝင်စာမေးပွဲ ပြီးသွားလျှင် အင်္ဂလိပ်စာကို ဆက်လက်လေ့လာချင်ပါသည်။ ထို့ကြောင့် အဘိဓာန်ကောင်းတစ်အုပ် လိုအပ်နေပါသည်။
+        သင်ခန်းစာများ ကျက်မှတ်ရဦးမည် ဖြစ်သောကြောင့် ကျွန်တော့်စာကို ဤနေရာတွင် ရပ်နားခွင့်ပြုပါ။ ဦးလေး၏ စာပြန်ကို စောင့်မျှော်နေပါသည်။
+        အကောင်းဆုံး ဆန္ဒများဖြင့်၊
+ဦးလေး၏ စစ်မှန်သော၊
+ကျော်သူရ`
+      },
+      {
+        id: "letter-2",
+        tabLabel: "၂။ Telling (ပြောသောစာ)",
+        typeBadge: "Telling",
+        prompt: "You are Zayar and you live at No. 5, Hninzi Hmway Road, Lashio. Write a letter to your Daw Lay who lives in Kalaw, telling her what you are going to do with the ten thousand kyats she sent you as a birthday present.",
+        pointsMm: [
+          "အဒေါ်က မွေးနေ့လက်ဆောင် တစ်သောင်းကျပ် ပေးပို့သဖြင့် ကျေးဇူးတင်ကြောင်း",
+          "ထိုငွေကို အကျိုးရှိစွာ အသုံးပြုမည်ဖြစ်ကြောင်း",
+          "အဘိဓာန်နှင့် အင်္ဂလိပ်သဒ္ဒါ စာအုပ်အချို့ ဝယ်မည်ဖြစ်ကြောင်း",
+          "စာမေးပွဲပြီးလျှင် အင်္ဂလိပ်စာ ဆက်လေ့လာပါက ၎င်းတို့ကို လိုအပ်မည်ဖြစ်ကြောင်း"
+        ],
+        tenseTip: "အနာဂတ်တွင် လုပ်မည့်အရာ ဖြစ်သောကြောင့် Future Tense (will + V₁) ကို အဓိက သုံးသင့်သည်။",
+        letterEn: `No. 5, Hninzi Hmway Road,
+Lashio.
+25-2-2026
+
+Dear Daw Lay,
+        How are you? I hope you are well and happy. As for me, I am fine but very busy preparing for the coming examination.
+        Thanks for ten thousand kyats you sent me as a birthday present. I want to tell you what I am going to do with the money you sent. I will use the money in a useful way. I will buy a good dictionary and some grammar books with the money. They will be useful when I study English after the matriculation examination. I think you will agree with me to do so.
+        Thanks again for your money. Let me stop my letter here, for I have to study my lessons.
+        With best wishes,
+
+Yours truly,
+Zayar`,
+        letterMm: `ချစ်လှစွာသော ဒေါ်လေးခင်ဗျာ၊
+        နေကောင်းပါရဲ့လားခင်ဗျာ။ ဒေါ်လေး ကျန်းမာပျော်ရွှင်နေလိမ့်မည်ဟု မျှော်လင့်ပါသည်။ ကျွန်တော်လည်း နေကောင်းပါသည်၊ သို့သော် လာမည့်စာမေးပွဲအတွက် ပြင်ဆင်နေရသဖြင့် အလွန်အလုပ်ရှုပ်နေပါသည်။
+        ကျွန်တော့်အတွက် မွေးနေ့လက်ဆောင်အဖြစ် ပေးပို့လိုက်သော ငွေကျပ်တစ်သောင်းအတွက် ကျေးဇူးတင်ပါသည်။ ဒေါ်လေးပို့လိုက်သော ငွေဖြင့် ကျွန်တော် ဘာလုပ်မည်ကို ပြောပြချင်ပါသည်။ ထိုငွေကို အကျိုးရှိသော နည်းလမ်းဖြင့် အသုံးပြုပါမည်။ ထိုငွေဖြင့် အဘိဓာန်ကောင်းတစ်အုပ်နှင့် အင်္ဂလိပ်သဒ္ဒါ စာအုပ်အချို့ကို ဝယ်ယူပါမည်။ တက္ကသိုလ်ဝင်စာမေးပွဲပြီးနောက် အင်္ဂလိပ်စာ လေ့လာသည့်အခါ ၎င်းစာအုပ်များသည် အလွန်အသုံးဝင်ပါလိမ့်မည်။ ကျွန်တော် ထိုသို့ပြုလုပ်မည်ကို ဒေါ်လေးလည်း သဘောတူလိမ့်မည်ဟု ထင်ပါသည်။
+        ငွေပေးပို့ခြင်းအတွက် ထပ်မံကျေးဇူးတင်ပါသည်။ စာကျက်ရဦးမည်ဖြစ်၍ ကျွန်တော့်စာကို ဤနေရာတွင် ရပ်နားခွင့်ပြုပါ။
+        အကောင်းဆုံး ဆန္ဒများဖြင့်၊
+ဒေါ်လေး၏ စစ်မှန်သော၊
+ဇေယျာ`
+      },
+      {
+        id: "letter-3",
+        tabLabel: "၃။ Refusing (ငြင်းသောစာ)",
+        typeBadge: "Refusing & Telling Why",
+        prompt: "You are Pho Thar and you live at No. 22, Min-Thu-Wun Road, Mawlamyine. Your cousin has invited you to go on an excursion to Popa with him and his friends. Write a reply, refusing his invitation and tell him why.",
+        pointsMm: [
+          "(က) ပုပ္ပားသွားရန် ဖိတ်ခေါ်သည်ကို ကျေးဇူးတင်သော်လည်း မလိုက်နိုင်သဖြင့် ဝမ်းနည်းစွာ ငြင်းပယ်ခြင်း (refusing his invitation)",
+          "(ခ) စာမေးပွဲပြီးတွင် အဖေက အင်္ဂလိပ်စာနှင့် ကွန်ပျူတာသင်တန်း စာရင်းသွင်းပေးထားသောကြောင့် မလိုက်နိုင်ခြင်းဖြစ်ကြောင်း အကြောင်းပြခြင်း (tell him why)"
+        ],
+        tenseTip: "Past Tense (V₂)၊ Present Perfect (has enrolled) နှင့် Future Tense (will + V₁) တို့ကို တွဲဖက်သုံးသင့်သည်။",
+        letterEn: `No. 22, Min-Thu-Wun Road,
+Mawlamyine.
+20-1-2026
+
+Dear Ko Ko,
+        How are you and others? As for me and others at home, we are fine. I hope you are well and happy.
+        You have invited me to go on an excursion to Popa with you and your friends. Thanks for that. I want to come along with you. But I am sorry to refuse your invitation. I want to tell you why. My father has enrolled me in a class that teaches English and in another one that trains Basic Computer Course. So I have to say no to going on an excursion to Popa. I hope the excursion will be a wonderful one.
+        Let me stop my letter here, for I have to study my lessons. Drop me a line.
+        With best wishes,
+
+Yours truly,
+Pho Thar`,
+        letterMm: `ချစ်လှစွာသော ကိုကိုခင်ဗျာ၊
+        ကိုကိုနှင့် တခြားသူများ နေကောင်းကြပါရဲ့လားခင်ဗျာ။ ကျွန်တော်နှင့် အိမ်သားများအားလုံး နေကောင်းကြပါသည်။ ကိုကိုလည်း ကျန်းမာပျော်ရွှင်နေလိမ့်မည်ဟု မျှော်လင့်ပါသည်။
+        ကိုကိုနှင့် သူငယ်ချင်းများနှင့်အတူ ပုပ္ပားသို့ လေ့လာရေးခရီး လိုက်ပါရန် ကျွန်တော့်ကို ဖိတ်ကြားထားပါသည်။ ထိုအတွက် ကျေးဇူးတင်ပါသည်။ ကျွန်တော်လည်း ကိုကိုတို့နှင့်အတူ လိုက်ပါချင်ပါသည်။ သို့သော် ကိုကို၏ ဖိတ်ကြားမှုကို ငြင်းပယ်ရသည့်အတွက် စိတ်မကောင်းပါခင်ဗျာ။ အကြောင်းရင်းကို ပြောပြချင်ပါသည်။ ကျွန်တော့်အဖေက ကျွန်တော့်ကို အင်္ဂလိပ်စာ သင်တန်းတစ်ခုနှင့် အခြေခံကွန်ပျူတာ သင်တန်းတစ်ခုတို့တွင် စာရင်းသွင်းပေးထားပါသည်။ ထို့ကြောင့် ပုပ္ပားလေ့လာရေးခရီး လိုက်ပါရန် ငြင်းပယ်ရခြင်း ဖြစ်ပါသည်။ ကိုကိုတို့၏ ခရီးစဉ်သည် ပျော်ရွှင်ဖွယ်ကောင်းသော ခရီးစဉ်တစ်ခု ဖြစ်ပါစေဟု ဆုတောင်းပါသည်။
+        သင်ခန်းစာများ လေ့လာရဦးမည်ဖြစ်၍ ကျွန်တော့်စာကို ဤနေရာတွင် ရပ်နားခွင့်ပြုပါ။ စာပြန်ရေးပါဦးနော်။
+        အကောင်းဆုံး ဆန္ဒများဖြင့်၊
+ကိုကို၏ စစ်မှန်သော၊
+ဖိုးသား`
+      },
+      {
+        id: "letter-4",
+        tabLabel: "၄။ Thanking (ကျေးဇူးတင်စာ)",
+        typeBadge: "Thanking & Telling How Useful",
+        prompt: "You are Thinzar and you live at No. 53, Saya-san Road, Yenangyaung. Write to your elder sister, Ma Phone, in Dawei, thanking her for the alarm clock she sent you and tell her how useful it is for you.",
+        pointsMm: [
+          "(က) အစ်မ ပေးပို့လိုက်သော နှိုးစက်နာရီအတွက် ကျေးဇူးအထူးတင်ကြောင်း (thanking her for the alarm clock)",
+          "(ခ) မနက်စောစော စာကျက်ရန် အချိန်မှန် အိပ်ရာထနိုင်သဖြင့် မိမိအတွက် အလွန်အသုံးဝင်ကြောင်း ပြောပြခြင်း (tell her how useful it is)"
+        ],
+        tenseTip: "Present Simple (is, helps, wakes) နှင့် Past Simple (sent) တို့ကို အဓိက သုံးသင့်သည်။",
+        letterEn: `No. 53, Saya-san Road,
+Yenangyaung.
+12-2-2026
+
+Dear Ma Phone,
+        How are you? I hope you are well and happy in Dawei. As for me, I am fine and studying hard for my examination.
+        Thank you very much for the lovely alarm clock you sent me last week. I really like its design and clear sound. I want to tell you how useful it is for me. As you know, I often found it difficult to wake up early in the morning to study my lessons. Now, the alarm clock wakes me up on time every morning at 5 o'clock. It helps me manage my study time much better than before.
+        Thanks again for your thoughtful gift. Let me stop my letter here, for I have to study my lessons.
+        With best wishes,
+
+Yours truly,
+Thinzar`,
+        letterMm: `ချစ်လှစွာသော မဖုန်းရှင့်၊
+        နေကောင်းပါရဲ့လားရှင့်။ ထားဝယ်မြို့တွင် မဖုန်း ကျန်းမာပျော်ရွှင်နေလိမ့်မည်ဟု မျှော်လင့်ပါသည်။ ညီမလေးလည်း နေကောင်းပြီး စာမေးပွဲအတွက် ကြိုးစားစာကျက်နေပါသည်။
+        ပြီးခဲ့သည့်အပတ်က မဖုန်း ပေးပို့လိုက်သော ချစ်စရာကောင်းသည့် နှိုးစက်နာရီလေးအတွက် ကျေးဇူးအများကြီး တင်ပါသည်။ နာရီလေး၏ ဒီဇိုင်းနှင့် ကြည်လင်ပြတ်သားသော အသံကို ညီမလေး အရမ်းသဘောကျပါသည်။ ထိုနာရီလေးသည် ညီမလေးအတွက် မည်မျှ အသုံးဝင်ကြောင်း ပြောပြချင်ပါသည်။ မဖုန်း သိသည့်အတိုင်းပင် အရင်က မနက်စောစော စာကျက်ရန် အိပ်ရာထဖို့ ခက်ခဲလေ့ရှိပါသည်။ ယခုအခါ ထိုနှိုးစက်နာရီလေးက မနက်တိုင်း ၅ နာရီတိတိတွင် အချိန်မှန် နှိုးပေးပါသည်။ ၎င်းက ညီမလေး၏ စာကျက်ချိန်ကို အရင်ကထက် ပိုမိုကောင်းမွန်စွာ စီမံခန့်ခွဲနိုင်ရန် ကူညီပေးပါသည်။
+        အလိုက်တသိ ပေးပို့သော လက်ဆောင်အတွက် ထပ်မံကျေးဇူးတင်ပါသည်။ စာကျက်ရဦးမည်ဖြစ်၍ ညီမလေးစာကို ဤနေရာတွင် ရပ်နားခွင့်ပြုပါ။
+        အကောင်းဆုံး ဆန္ဒများဖြင့်၊
+မဖုန်း၏ စစ်မှန်သော၊
+သဉ္ဇာ`
+      }
+    ];
+
+    // Golden Sentences for Essay Writing
+    const GOLDEN_SENTENCES = [
+      {
+        tag: "နိဒါန်းအဖွင့် (Intro Hook)",
+        en: "In today's fast-changing world, [Topic] plays a vital role in our daily lives.",
+        mm: "ယနေ့ခေတ် လျင်မြန်စွာ ပြောင်းလဲနေသော ကမ္ဘာကြီးတွင် [ခေါင်းစဉ်] သည် ကျွန်ုပ်တို့၏ နေ့စဉ်ဘဝ၌ အရေးပါသော အခန်းကဏ္ဍမှ ပါဝင်နေပါသည်။"
+      },
+      {
+        tag: "အကောင်း/အဆိုး Essay နိဒါန်း",
+        en: "There is no doubt that [Topic] brings both opportunities and challenges to modern society.",
+        mm: "[ခေါင်းစဉ်] သည် ခေတ်သစ်လူ့အဖွဲ့အစည်းအတွက် အခွင့်အလမ်းများနှင့် စိန်ခေါ်မှု နှစ်မျိုးစလုံးကို သယ်ဆောင်လာပေးသည်မှာ သံသယဖြစ်ဖွယ် မရှိပါ။"
+      },
+      {
+        tag: "စာကိုယ် အချက်စတင်ခြင်း (Body Point 1)",
+        en: "First of all, one of the main benefits of [Topic] is that it helps people improve their knowledge and skills.",
+        mm: "ပထမဦးစွာ [ခေါင်းစဉ်] ၏ အဓိက အကျိုးကျေးဇူးတစ်ခုမှာ လူတို့၏ ဗဟုသုတနှင့် စွမ်းရည်များကို တိုးတက်စေရန် ကူညီပေးခြင်း ဖြစ်သည်။"
+      },
+      {
+        tag: "စာကိုယ် အချက်ထပ်ဖြည့်ခြင်း (Body Point 2)",
+        en: "Moreover, [Topic] contributes greatly to building a better and more successful future for young people.",
+        mm: "ထို့အပြင် [ခေါင်းစဉ်] သည် လူငယ်များအတွက် ပိုမိုကောင်းမွန်ပြီး အောင်မြင်သော အနာဂတ်တစ်ခု တည်ဆောက်ရာတွင် များစွာ အထောက်အကူပြုပါသည်။"
+      },
+      {
+        tag: "နိဂုံးပိတ်သိမ်းခြင်း (Conclusion)",
+        en: "In conclusion, [Topic] is essential for our personal growth and social progress. Therefore, we should make good use of it wisely.",
+        mm: "နိဂုံးချုပ်အားဖြင့် [ခေါင်းစဉ်] သည် ကျွန်ုပ်တို့၏ ကိုယ်ရည်ကိုယ်သွေး ဖွံ့ဖြိုးတိုးတက်မှုနှင့် လူမှုရေး တိုးတက်မှုအတွက် မရှိမဖြစ် လိုအပ်ပါသည်။ ထို့ကြောင့် ၎င်းကို အသိဉာဏ်ရှိရှိ အကျိုးရှိစွာ အသုံးချသင့်ပါသည်။"
+      }
+    ];
+
+    // High-Frequency Grade 12 Collocations for Initial Words
+    const KEY_COLLOCATIONS = [
+      { prompt: "balanced d_______", answer: "diet", unit: "Unit 3", mm: "မျှတသော အစားအစာ" },
+      { prompt: "emotional w_______", answer: "well-being", unit: "Unit 4", mm: "စိတ်ခံစားမှုဆိုင်ရာ ကျန်းမာကြံ့ခိုင်မှု" },
+      { prompt: "a red letter d_______", answer: "day", unit: "Unit 5", mm: "အရေးကြီးသော/ထူးခြားသော နေ့" },
+      { prompt: "artificial i_______", answer: "intelligence", unit: "Unit 6", mm: "ဉာဏ်ရည်တု နည်းပညာ" },
+      { prompt: "greenhouse g_______", answer: "gases", unit: "Unit 7", mm: "ဖန်လုံအိမ် ဓာတ်ငွေ့များ" },
+      { prompt: "ultraviolet r_______", answer: "rays", unit: "Unit 7", mm: "ခရမ်းလွန် ရောင်ခြည်များ" },
+      { prompt: "fossil f_______", answer: "fuels", unit: "Unit 8", mm: "ကျောက်ဖြစ်ရုပ်ကြွင်း လောင်စာများ" },
+      { prompt: "renewable e_______", answer: "energy", unit: "Unit 8", mm: "ပြန်လည်ပြည့်ဖြိုးမြဲ စွမ်းအင်" },
+      { prompt: "communication s_______", answer: "skills", unit: "Unit 10", mm: "ဆက်သွယ်ပြောဆိုမှု စွမ်းရည်များ" },
+      { prompt: "intercultural a_______", answer: "awareness", unit: "Unit 12", mm: "ယဉ်ကျေးမှုပေါင်းစုံ နားလည်သိမြင်မှု" }
+    ];
+
+    // Initial Words Practice Questions
+    const INITIAL_QUIZ = [
+      {
+        q: "1. Children's manners o_______ at home because they imitate their elders.",
+        ans: "originate",
+        hint: "Unit 1 • Verb (V₁) • အစပြုသည်/မြစ်ဖျားခံသည်"
+      },
+      {
+        q: "2. Eating a balanced diet can strengthen our i_______ system and protect against illness.",
+        ans: "immune",
+        hint: "Unit 3 • Adjective • ကိုယ်ခံအားစနစ် (immune system)"
+      },
+      {
+        q: "3. D_______ can cause loss of biodiversity and loss of nutrition in local communities.",
+        ans: "Deforestation",
+        hint: "Unit 3 • Noun (ဝါကျအစ စာလုံးကြီး) • သစ်တောပြုန်းတီးခြင်း"
+      },
+      {
+        q: "4. Animals such as owls and bats that are active at night are called n_______.",
+        ans: "nocturnal",
+        hint: "Unit 7 • Adjective • ညကျက်စားသော"
+      },
+      {
+        q: "5. We should use polite language to show our regard for the audience and create r_______.",
+        ans: "rapport",
+        hint: "Unit 10 • Noun • ရင်းနှီးနွေးထွေးသော ဆက်ဆံရေး"
+      }
+    ];
+
+    // Verb & Word Form Practice Questions
+    const FORMS_QUIZ = [
+      {
+        q: "1. If we _______ (not, combat) environmental pollution, we will face dire consequences.",
+        ans: "do not combat / don't combat",
+        rule: "If-Clause Type 1: 'will face' ပါသောကြောင့် If အပိုင်းတွင် Present Simple (do not + V₁) သုံးရမည်။"
+      },
+      {
+        q: "2. Parents should avoid _______ (criticise) their children harshly in front of others.",
+        ans: "criticising",
+        rule: "Gerund Rule: 'avoid' ကြိယာနောက်တွင် အမြဲတမ်း V-ing လိုက်ရမည်။"
+      },
+      {
+        q: "3. Good communication skills are essential for _______ (achieve) success in our careers.",
+        ans: "achieving",
+        rule: "Preposition Rule: 'for' (Preposition) နောက်တွင် V-ing လိုက်ရမည်။"
+      },
+      {
+        q: "4. Environmental _______ (deteriorate) can cause serious health problems such as malnutrition.",
+        ans: "deterioration",
+        rule: "Word Form: 'Environmental' (Adjective) ၏ နောက်တွင် Noun (deterioration) လိုက်ရမည်။"
+      },
+      {
+        q: "5. The elders should _______ (conscientious) join hands to build a well-mannered society.",
+        ans: "conscientiously",
+        rule: "Word Form: 'join hands' (Verb) ကို အထူးပြုရန် Adverb (-ly) လိုအပ်ပါသည်။"
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & UTILITIES
+    // =========================================================================
+    let activeTab = "letter";
+    let activeFormatPart = "heading";
+    let activeSampleLetterId = "letter-1";
+    let showSampleMm = true;
+
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 1800);
+    }
+
+    function copyText(text, toastMsg = "ကူးယူပြီးပါပြီ!") {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast(toastMsg);
+      } catch (err) {
+        showToast("ကူးယူ၍ မရနိုင်ပါ");
+      }
+    }
+
+    // =========================================================================
+    // 3. TAB SWITCHING LOGIC
+    // =========================================================================
+    function switchGuideTab(tabKey) {
+      activeTab = tabKey;
+
+      // Update Tab Buttons
+      document.querySelectorAll(".guide-tab").forEach((btn) => {
+        const isMatch = btn.dataset.tab === tabKey;
+        if (isMatch) {
+          btn.className =
+            "guide-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white shadow-sm transition active:scale-95";
+          btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        } else {
+          btn.className =
+            "guide-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition active:scale-95";
+        }
+      });
+
+      // Show/Hide Sections
+      document.querySelectorAll(".guide-section").forEach((sec) => {
+        sec.classList.toggle("hidden", sec.id !== `section-${tabKey}`);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("guideTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".guide-tab");
+      if (btn) switchGuideTab(btn.dataset.tab);
+    });
+
+    // =========================================================================
+    // 4. SECTION 1 RENDERERS (LETTER WRITING)
+    // =========================================================================
+    function renderFormatDetail() {
+      const detail = LETTER_FORMAT_DETAILS[activeFormatPart];
+      const card = document.getElementById("formatDetailCard");
+
+      // Highlight active button in visual paper
+      document.querySelectorAll(".format-part-btn").forEach((btn) => {
+        const isSelected = btn.dataset.part === activeFormatPart;
+        btn.classList.toggle("border-rose-500", isSelected);
+        btn.classList.toggle("border-2", isSelected);
+        btn.classList.toggle("bg-rose-50/90", isSelected);
+        btn.classList.toggle("border-slate-300", !isSelected);
+        btn.classList.toggle("bg-white", !isSelected);
+      });
+
+      card.innerHTML = `
+        <h4 class="font-extrabold text-rose-800 text-xs sm:text-sm">${detail.title}</h4>
+        <ul class="list-disc pl-4 space-y-1 text-slate-700 leading-relaxed">
+          ${detail.rules.map((r) => `<li>${r}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    document.querySelectorAll(".format-part-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFormatPart = btn.dataset.part;
+        renderFormatDetail();
+      });
+    });
+
+    document.getElementById("copyLetterTemplateBtn").addEventListener("click", () => {
+      const template = `No. ___, _________ Road,\n_________.\n15-12-2026\n\nDear _________,\n        How are you? I hope you are well and happy. As for me, I am fine.\n        I want to ...\n        Let me stop my letter here, for I have to study my lessons. I am waiting for your reply.\n        With best wishes,\n\nYours truly,\n_________`;
+      copyText(template, "Letter ပုံစံခွက်ကို ကူးယူပြီးပါပြီ!");
+    });
+
+    function renderVingGrid() {
+      const grid = document.getElementById("vingGrid");
+      grid.innerHTML = VING_WORDS.map(
+        (item) => `
+        <button type="button"
+                data-pattern="${item.pattern}"
+                class="ving-copy-btn text-left p-3 rounded-xl bg-slate-50 hover:bg-rose-50/70 border border-slate-200 hover:border-rose-300 transition flex items-center justify-between gap-2 group active:scale-[0.99]">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-xs sm:text-sm text-rose-700">${item.word}</span>
+              <span class="text-[11px] text-slate-500">= ${item.mm}</span>
+            </div>
+            <span class="block text-xs font-semibold text-slate-800 mt-1">${item.pattern}</span>
+          </div>
+          <span class="text-[10px] font-semibold px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-500 group-hover:text-rose-600 shrink-0">
+            Copy
+          </span>
+        </button>
+      `
+      ).join("");
+
+      grid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".ving-copy-btn");
+        if (btn) copyText(btn.dataset.pattern, "ဝါကျပုံစံ ကူးယူပြီးပါပြီ!");
+      });
+    }
+
+    function renderSampleLetters() {
+      const pillsContainer = document.getElementById("sampleLetterPills");
+      const displayContainer = document.getElementById("sampleLetterDisplay");
+
+      pillsContainer.innerHTML = SAMPLE_LETTERS.map((ltr) => {
+        const isActive = ltr.id === activeSampleLetterId;
+        return `
+          <button type="button"
+                  data-letter-id="${ltr.id}"
+                  class="sample-letter-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition active:scale-95 ${
+                    isActive
+                      ? "bg-indigo-950 text-white border-indigo-950 shadow-sm"
+                      : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                  }">
+            ${ltr.tabLabel}
+          </button>
+        `;
+      }).join("");
+
+      const activeLetter = SAMPLE_LETTERS.find((l) => l.id === activeSampleLetterId) || SAMPLE_LETTERS[0];
+
+      displayContainer.innerHTML = `
+        <!-- Prompt Box -->
+        <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3.5 sm:p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-600 text-white">
+              ${activeLetter.typeBadge}
+            </span>
+            <span class="text-[11px] font-semibold text-amber-800">မေးခွန်း (Exam Prompt)</span>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">
+            ${activeLetter.prompt}
+          </p>
+        </div>
+
+        <!-- Extracted Points & Tense Box -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 sm:p-4 space-y-2 text-xs sm:text-sm">
+          <span class="font-bold text-slate-900 block">အကြောင်းအရာ ဖော်ထုတ်ခြင်း (Brainstorming):</span>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700">
+            ${activeLetter.pointsMm.map((pt) => `<li>${pt}</li>`).join("")}
+          </ul>
+          <p class="text-xs font-semibold text-indigo-700 pt-1">
+            Tense ရွေးချယ်ခြင်း: <span class="font-normal text-slate-700">${activeLetter.tenseTip}</span>
+          </p>
+        </div>
+
+        <!-- Full Model Letter (English) -->
+        <div class="rounded-2xl border-2 border-slate-200 bg-white p-4 sm:p-6 shadow-inner">
+          <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100">
+            <span class="text-xs font-bold text-emerald-700">အဖြေစာ အပြည့်အစုံ (Model Letter)</span>
+            <button type="button" id="toggleLetterMmBtn"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
+              ${showSampleMm ? "မြန်မာပြန် ဖျောက်ရန်" : "မြန်မာပြန် ပြရန်"}
+            </button>
+          </div>
+          <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-800 leading-relaxed">${activeLetter.letterEn}</pre>
+
+          <!-- Myanmar Translation -->
+          <div class="${showSampleMm ? "block" : "hidden"} mt-4 pt-4 border-t border-dashed border-emerald-200">
+            <span class="text-[11px] font-bold text-emerald-700 block mb-1.5">မြန်မာဘာသာပြန် (Translation)</span>
+            <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-emerald-900 bg-emerald-50/60 p-3.5 rounded-xl leading-relaxed">${activeLetter.letterMm}</pre>
+          </div>
+        </div>
+      `;
+
+      // Re-bind toggle MM button inside sample letter
+      const toggleBtn = document.getElementById("toggleLetterMmBtn");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          showSampleMm = !showSampleMm;
+          renderSampleLetters();
+        });
+      }
+    }
+
+    document.getElementById("sampleLetterPills").addEventListener("click", (e) => {
+      const pill = e.target.closest(".sample-letter-pill");
+      if (pill) {
+        activeSampleLetterId = pill.dataset.letterId;
+        renderSampleLetters();
+      }
+    });
+
+    document.getElementById("copySampleLetterBtn").addEventListener("click", () => {
+      const activeLetter = SAMPLE_LETTERS.find((l) => l.id === activeSampleLetterId);
+      if (activeLetter) {
+        copyText(activeLetter.letterEn, "နမူနာစာ အပြည့်အစုံကို ကူးယူပြီးပါပြီ!");
+      }
+    });
+
+    // =========================================================================
+    // 5. SECTION 2 RENDERERS (ESSAY WRITING)
+    // =========================================================================
+    function renderGoldenSentences() {
+      const list = document.getElementById("goldenSentencesList");
+      list.innerHTML = GOLDEN_SENTENCES.map(
+        (item) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="space-y-1">
+            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800">
+              ${item.tag}
+            </span>
+            <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">${item.en}</p>
+            <p class="text-xs text-slate-600 leading-relaxed">${item.mm}</p>
+          </div>
+          <button type="button"
+                  data-sentence="${item.en}"
+                  class="golden-copy-btn self-start sm:self-center shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 hover:border-indigo-300 text-xs font-semibold transition active:scale-95">
+            Copy
+          </button>
+        </div>
+      `
+      ).join("");
+
+      list.addEventListener("click", (e) => {
+        const btn = e.target.closest(".golden-copy-btn");
+        if (btn) copyText(btn.dataset.sentence, "Golden Sentence ကူးယူပြီးပါပြီ!");
+      });
+    }
+
+    document.getElementById("copyModelEssayBtn").addEventListener("click", () => {
+      const essayText = `The Importance of Good Manners in Society\n\n        In today's fast-changing world, good manners play a vital role in building a peaceful and harmonious society. Good manners refer to polite behavior, respect, and kindness toward others. Without good manners, people cannot live or work together happily.\n\n        First of all, good manners help us earn the respect and trust of others. When we speak politely and say simple words like "please" and "thank you," people feel valued and appreciated. Moreover, good manners are essential for success in education and future careers. Employers always prefer polite, punctual, and cooperative workers over rude ones. In addition, children learn manners primarily by imitating their parents and teachers at home and school. For instance, if elders behave honestly and kindly, the younger generation will naturally follow their good example.\n\n        In conclusion, good manners are the true key to personal success and social harmony. Therefore, both elders and young people should practice good manners every day to create a better and brighter world.`;
+      copyText(essayText, "Model Essay ကို ကူးယူပြီးပါပြီ!");
+    });
+
+    // =========================================================================
+    // 6. SECTION 3 & 4 RENDERERS (INITIAL WORDS & FORMS)
+    // =========================================================================
+    function renderCollocations() {
+      const grid = document.getElementById("collocationsGrid");
+      grid.innerHTML = KEY_COLLOCATIONS.map(
+        (c) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-xs sm:text-sm font-bold text-slate-900">${c.prompt}</span>
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-700"> ➔ ${c.answer}</span>
+            <span class="block text-[11px] text-slate-500 mt-0.5">${c.mm}</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-slate-200 text-slate-600 shrink-0">
+            ${c.unit}
+          </span>
+        </div>
+      `
+      ).join("");
+    }
+
+    function renderInitialQuiz() {
+      const list = document.getElementById("initialQuizList");
+      list.innerHTML = INITIAL_QUIZ.map(
+        (item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">${item.q}</p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-500">${item.hint}</span>
+            <button type="button"
+                    data-reveal-init="${idx}"
+                    class="reveal-init-btn px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition active:scale-95">
+              အဖြေကြည့်ရန်
+            </button>
+          </div>
+          <div id="init-ans-${idx}" class="hidden pt-2 border-t border-slate-200 text-xs sm:text-sm font-bold text-emerald-700">
+            အဖြေမှန်: <span class="underline">${item.ans}</span>
+          </div>
+        </div>
+      `
+      ).join("");
+
+      list.addEventListener("click", (e) => {
+        const btn = e.target.closest(".reveal-init-btn");
+        if (btn) {
+          const idx = btn.dataset.revealInit;
+          const ansEl = document.getElementById(`init-ans-${idx}`);
+          ansEl.classList.toggle("hidden");
+          btn.textContent = ansEl.classList.contains("hidden") ? "အဖြေကြည့်ရန်" : "အဖြေဖျောက်ရန်";
+        }
+      });
+    }
+
+    function renderFormsQuiz() {
+      const list = document.getElementById("formsQuizList");
+      list.innerHTML = FORMS_QUIZ.map(
+        (item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">${item.q}</p>
+          <div class="flex justify-end">
+            <button type="button"
+                    data-reveal-form="${idx}"
+                    class="reveal-form-btn px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition active:scale-95">
+              အဖြေနှင့် စည်းမျဉ်းကြည့်ရန်
+            </button>
+          </div>
+          <div id="form-ans-${idx}" class="hidden pt-2 border-t border-slate-200 space-y-1 text-xs sm:text-sm">
+            <span class="block font-bold text-emerald-700">အဖြေမှန်: ${item.ans}</span>
+            <span class="block text-xs text-slate-600">${item.rule}</span>
+          </div>
+        </div>
+      `
+      ).join("");
+
+      list.addEventListener("click", (e) => {
+        const btn = e.target.closest(".reveal-form-btn");
+        if (btn) {
+          const idx = btn.dataset.revealForm;
+          const ansEl = document.getElementById(`form-ans-${idx}`);
+          ansEl.classList.toggle("hidden");
+          btn.textContent = ansEl.classList.contains("hidden") ? "အဖြေနှင့် စည်းမျဉ်းကြည့်ရန်" : "အဖြေဖျောက်ရန်";
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE ALL COMPONENTS
+    // =========================================================================
+    renderFormatDetail();
+    renderVingGrid();
+    renderSampleLetters();
+    renderGoldenSentences();
+    renderCollocations();
+    renderInitialQuiz();
+    renderFormsQuiz();
+  </script>
+</body>
+</html>
