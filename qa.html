@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 12 English • Question &amp; Answer</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans Myanmar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Myanmar"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Hide scrollbar for horizontal chapter tabs while keeping smooth touch scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-emerald-100 selection:text-emerald-900">
+
+  <div>
+    <!-- Top Hero Header matching index.html -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 text-white shadow-md">
+      <!-- Subtle Glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[220px] rounded-full bg-emerald-500/15 blur-3xl"></div>
+
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-7 sm:py-9">
+        <!-- Top Back Navigation Bar -->
+        <div class="flex items-center justify-between mb-4 sm:mb-6">
+          <a href="index.html"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-medium text-white backdrop-blur-sm transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>ပင်မစာမျက်နှာသို့</span>
+          </a>
+
+          <span class="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+            Units 1–12 &amp; Poems 1–4
+          </span>
+        </div>
+
+        <!-- Page Title & Subtitle -->
+        <div class="text-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 border border-white/15 mb-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span class="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-indigo-200">
+              GRADE 12 ENGLISH • BILINGUAL Q&amp;A
+            </span>
+          </div>
+
+          <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white mb-1.5">
+            Question &amp; Answer Collection
+          </h1>
+          <p class="max-w-xl mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed">
+            သင်ခန်းစာတစ်ခန်းချင်းစီအလိုက် မေးခွန်းနှင့် အဖြေများကို မြန်မာဘာသာပြန်နှင့်တကွ လေ့လာကျက်မှတ်နိုင်ပါသည်။
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Chapter Selector & Study Controls -->
+    <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+      <div class="max-w-4xl mx-auto px-3.5 sm:px-6 py-3 space-y-2.5">
+
+        <!-- Row 1: Category Filter + Quick Dropdown Jump -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Category Filter Pills -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/60 text-xs font-semibold">
+            <button type="button" data-filter="all"
+                    class="filter-btn px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition">
+              အားလုံး (16)
+            </button>
+            <button type="button" data-filter="unit"
+                    class="filter-btn px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">
+              Units (1–12)
+            </button>
+            <button type="button" data-filter="poem"
+                    class="filter-btn px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">
+              Poems (1–4)
+            </button>
+          </div>
+
+          <!-- Quick Select Dropdown (Great for rapid jumping on mobile) -->
+          <div class="flex-1 sm:flex-initial min-w-[175px]">
+            <label for="chapterSelect" class="sr-only">သင်ခန်းစာ ရွေးချယ်ရန်</label>
+            <select id="chapterSelect"
+                    class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 2: Horizontal Scrollable Chapter Pills (One Chapter at a Time) -->
+        <div id="chapterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Dynamically populated pills -->
+        </div>
+
+        <!-- Row 3: Search & Bilingual Study Toggles -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-1 border-t border-slate-100">
+          <!-- Search Input -->
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+            <input id="searchInput" type="text" placeholder="မေးခွန်း သို့မဟုတ် စကားလုံး ရှာဖွေရန်..."
+                   class="w-full pl-9 pr-8 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition" />
+            <button id="clearSearchBtn" type="button" title="ရှင်းလင်းရန်"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Toggle Buttons -->
+          <div class="flex items-center gap-2 shrink-0">
+            <!-- Toggle Myanmar Translation -->
+            <button id="toggleMmBtn" type="button"
+                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition active:scale-95">
+              <span class="w-2 h-2 rounded-full bg-emerald-500" id="mmDot"></span>
+              <span id="toggleMmText">မြန်မာပြန် ပြထားသည်</span>
+            </button>
+
+            <!-- Toggle Self-Test (Hide Answers) Mode -->
+            <button id="toggleQuizBtn" type="button"
+                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition active:scale-95">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span id="toggleQuizText">အဖြေဖျောက်ကျက်ရန်</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Q&A Content Area -->
+    <main class="max-w-4xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-7 pb-12">
+
+      <!-- Active Chapter Header Card -->
+      <section id="chapterBanner" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span id="chapterBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+            UNIT 1
+          </span>
+          <span id="questionCountBadge" class="text-xs font-medium text-slate-500">
+            မေးခွန်း ၁၀ ခု
+          </span>
+        </div>
+        <h2 id="chapterTitleEn" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+          GOOD MANNERS
+        </h2>
+        <p id="chapterTitleMm" class="text-xs sm:text-sm font-medium text-emerald-700 mt-0.5">
+          ယဉ်ကျေးလိမ္မာသော အမူအကျင့်ကောင်းများ
+        </p>
+      </section>
+
+      <!-- Questions & Answers List -->
+      <div id="qaContainer" class="space-y-3.5 sm:space-y-4">
+        <!-- Dynamically rendered Q&A cards -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden text-center bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+        </div>
+        <h3 class="text-sm sm:text-base font-bold text-slate-800">ရှာဖွေမှုနှင့် ကိုက်ညီသော မေးခွန်းမတွေ့ပါ</h3>
+        <p class="text-xs text-slate-500 mt-1">အခြားစကားလုံးဖြင့် ပြန်လည်ရှာဖွေကြည့်ပါ သို့မဟုတ် ရှာဖွေမှုကို ရှင်းလင်းပါ။</p>
+      </div>
+
+      <!-- Bottom Previous / Next Chapter Navigation -->
+      <nav id="chapterNavFooter" aria-label="Chapter Navigation" class="mt-8 pt-5 border-t border-slate-200 flex items-center justify-between gap-3">
+        <button id="prevChapterBtn" type="button"
+                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 disabled:opacity-40 disabled:pointer-events-none shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span id="prevChapterLabel">ယခင်အခန်း</span>
+        </button>
+
+        <button id="nextChapterBtn" type="button"
+                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-950 text-xs sm:text-sm font-semibold text-white hover:bg-indigo-900 disabled:opacity-40 disabled:pointer-events-none shadow-sm transition active:scale-95">
+          <span id="nextChapterLabel">နောက်အခန်း</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    ကူးယူပြီးပါပြီ (Copied!)
+  </div>
+
+  <!-- Minimalist Footer -->
+  <footer class="py-5 px-4 text-center border-t border-slate-200/60 bg-white/50">
+    <p class="text-[11px] sm:text-xs text-slate-400">
+      Grade 12 English Interactive Portal • Question &amp; Answer Collection
+    </p>
+  </footer>
+
+  <!-- Complete Curriculum Q&A Data & Interactive Logic -->
+  <script>
+    /**
+     * Complete Grade 12 English Q&A Dataset (Units 1-12 & Poems 1-4)
+     * Sourced from Grade 12 English Answer The Questions Collection with full Myanmar translations.
+     */
+    const CHAPTERS_DATA = [
+      {
+        id: "unit-1",
+        type: "unit",
+        shortLabel: "Unit 1",
+        badge: "UNIT 1",
+        titleEn: "GOOD MANNERS",
+        titleMm: "ယဉ်ကျေးလိမ္မာသော အမူအကျင့်ကောင်းများ",
+        items: [
+          {
+            no: 1,
+            qEn: "What is the difference between 'manner' and 'manners'?",
+            qMm: "'manner' နှင့် 'manners' တို့အကြား ကွာခြားချက်ကား အဘယ်နည်း။",
+            aEn: "The difference between 'manner' and 'manners' is that 'manner' refers to the way of doing something but 'manners' refers to the way a person behaves in society.",
+            aMm: "'manner' နှင့် 'manners' တို့၏ ကွာခြားချက်မှာ 'manner' သည် တစ်စုံတစ်ရာကို ပြုလုပ်သည့် နည်းလမ်းကို ရည်ညွှန်းပြီး 'manners' မှာမူ လူတစ်ဦး လူ့အဖွဲ့အစည်းအတွင်း ပြုမူနေထိုင်ပုံ (အမူအကျင့်) ကို ရည်ညွှန်းခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 2,
+            qEn: "If we accidentally hurt someone, what should we say?",
+            qMm: "ကျွန်ုပ်တို့သည် တစ်စုံတစ်ဦးကို မတော်တဆ ထိခိုက်နာကျင်စေမိပါက မည်သို့ ပြောသင့်သနည်း။",
+            aEn: "If we accidentally hurt someone, we should say 'I'm sorry.'",
+            aMm: "ကျွန်ုပ်တို့သည် တစ်စုံတစ်ဦးကို မတော်တဆ ထိခိုက်နာကျင်စေမိပါက 'I'm sorry.' (တောင်းပန်ပါတယ်) ဟု ပြောသင့်သည်။"
+          },
+          {
+            no: 3,
+            qEn: "Where do children's manners originate?",
+            qMm: "ကလေးများ၏ အမူအကျင့်များသည် မည်သည့်နေရာမှ စတင်မြစ်ဖျားခံသနည်း။",
+            aEn: "Children's manners originate at home.",
+            aMm: "ကလေးများ၏ အမူအကျင့်များသည် အိမ်မှ စတင်မြစ်ဖျားခံပါသည်။"
+          },
+          {
+            no: 4,
+            qEn: "How can children learn manners from their elders?",
+            qMm: "ကလေးများသည် လူကြီးသူမများထံမှ အမူအကျင့်များကို မည်သို့ သင်ယူနိုင်သနည်း။",
+            aEn: "Children can learn manners from their elders by imitating them.",
+            aMm: "ကလေးများသည် လူကြီးသူမများကို အတုယူခြင်းအားဖြင့် ၎င်းတို့ထံမှ အမူအကျင့်များကို သင်ယူနိုင်သည်။"
+          },
+          {
+            no: 5,
+            qEn: "Apart from home, where do children learn or acquire manners?",
+            qMm: "အိမ်အပြင် ကလေးများသည် အမူအကျင့်များကို မည်သည့်နေရာမှ သင်ယူရရှိကြသနည်း။",
+            aEn: "Apart from home, children learn or acquire manners from their school.",
+            aMm: "အိမ်အပြင် ကလေးများသည် ၎င်းတို့၏ ကျောင်းမှ အမူအကျင့်များကို သင်ယူရရှိကြသည်။"
+          },
+          {
+            no: 6,
+            qEn: "Why can we say that the work domain is an institution that imparts manners?",
+            qMm: "လုပ်ငန်းခွင်နယ်ပယ်သည် အမူအကျင့်များကို သင်ကြားပေးသည့် အဖွဲ့အစည်းတစ်ခုဖြစ်သည်ဟု အဘယ်ကြောင့် ဆိုနိုင်သနည်း။",
+            aEn: "We can say that the work domain is an institution that imparts manners because once a person gets a job, his work domain becomes an added institution to influence him, for good or evil.",
+            aMm: "လူတစ်ဦး အလုပ်ရသွားသည်နှင့်တစ်ပြိုင်နက် ၎င်း၏ လုပ်ငန်းခွင်နယ်ပယ်သည် ကောင်းကျိုး သို့မဟုတ် ဆိုးကျိုးအတွက် ၎င်းအပေါ် လွှမ်းမိုးမှုပေးသည့် နောက်ထပ် အဖွဲ့အစည်းတစ်ခု ဖြစ်လာသောကြောင့် လုပ်ငန်းခွင်နယ်ပယ်ကို အမူအကျင့်များ သင်ကြားပေးသည့် အဖွဲ့အစည်းတစ်ခုဟု ဆိုနိုင်ပါသည်။"
+          },
+          {
+            no: 7,
+            qEn: "Who often influences children and teenagers today?",
+            qMm: "ယနေ့ခေတ် ကလေးများနှင့် ဆယ်ကျော်သက်များအပေါ် မည်သူတို့က မကြာခဏ လွှမ်းမိုးလေ့ရှိသနည်း။",
+            aEn: "Celebrities often influence children and teenagers today.",
+            aMm: "ယနေ့ခေတ် ကလေးများနှင့် ဆယ်ကျော်သက်များအပေါ် နာမည်ကျော်ကြားသူများ (Celebrities) က မကြာခဏ လွှမ်းမိုးလေ့ရှိသည်။"
+          },
+          {
+            no: 8,
+            qEn: "Who are the most responsible persons for imparting good manners to children?",
+            qMm: "ကလေးများအား အမူအကျင့်ကောင်းများ သင်ကြားပေးရန် တာဝန်အရှိဆုံး ပုဂ္ဂိုလ်များမှာ မည်သူတို့နည်း။",
+            aEn: "The most responsible persons for imparting good manners to children are all the elders of the present generation.",
+            aMm: "ကလေးများအား အမူအကျင့်ကောင်းများ သင်ကြားပေးရန် တာဝန်အရှိဆုံး ပုဂ္ဂိုလ်များမှာ မျက်မှောက်မျိုးဆက်ရှိ လူကြီးသူမများအားလုံး ဖြစ်ကြသည်။"
+          },
+          {
+            no: 9,
+            qEn: "To build a well-mannered society, what should the elders of the present generation do to the juniors?",
+            qMm: "ယဉ်ကျေးလိမ္မာသော လူ့အဖွဲ့အစည်းတစ်ရပ် တည်ဆောက်ရန် မျက်မှောက်မျိုးဆက် လူကြီးသူမများသည် မျိုးဆက်သစ်လူငယ်များအပေါ် မည်သို့ ပြုမူဆောင်ရွက်သင့်သနည်း။",
+            aEn: "To build a well-mannered society, the elders of the present generation should conscientiously join hands and teach their juniors to be law-abiding, upright, honest, self-respecting, disciplined, punctual, charitable, helpful, merciful, and forgiving.",
+            aMm: "ယဉ်ကျေးလိမ္မာသော လူ့အဖွဲ့အစည်းတစ်ရပ် တည်ဆောက်ရန် မျက်မှောက်မျိုးဆက် လူကြီးသူမများသည် အသိစိတ်ဓာတ်ရှိရှိဖြင့် လက်တွဲညီညီ ပူးပေါင်းကာ မျိုးဆက်သစ်လူငယ်များအား ဥပဒေလိုက်နာသူ၊ ဖြောင့်မတ်သူ၊ ရိုးသားသူ၊ မိမိကိုယ်ကို လေးစားသူ၊ စည်းကမ်းရှိသူ၊ အချိန်တိကျသူ၊ ရက်ရောပေးကမ်းတတ်သူ၊ ကူညီတတ်သူ၊ သနားကြင်နာတတ်သူနှင့် ခွင့်လွှတ်တတ်သူများ ဖြစ်လာစေရန် သွန်သင်ဆုံးမသင့်သည်။"
+          },
+          {
+            no: 10,
+            qEn: "Do you think good manners are the key to success in life? Why or why not?",
+            qMm: "အမူအကျင့်ကောင်းများသည် ဘဝအောင်မြင်မှုအတွက် သော့ချက်ဖြစ်သည်ဟု သင်ထင်ပါသလား။ အဘယ်ကြောင့် ထင်သနည်း (သို့မဟုတ်) မထင်သနည်း။",
+            aEn: "Accept any relevant answers. (Sample: Yes, I think good manners are the key to success in life because well-mannered people are respected, trusted, and liked by others in both personal and professional life.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - ဟုတ်ကဲ့၊ အမူအကျင့်ကောင်းများသည် ဘဝအောင်မြင်မှုအတွက် သော့ချက်ဖြစ်သည်ဟု ကျွန်ုပ်ထင်ပါသည်။ အဘယ်ကြောင့်ဆိုသော် အမူအကျင့်ကောင်းမွန်သူများသည် လူမှုရေးနှင့် လုပ်ငန်းခွင် နှစ်ခုစလုံးတွင် အခြားသူများ၏ လေးစားယုံကြည်မှုနှင့် ချစ်ခင်မှုကို ရရှိသောကြောင့် ဖြစ်ပါသည်။)"
+          }
+        ]
+      },
+      {
+        id: "unit-2",
+        type: "unit",
+        shortLabel: "Unit 2",
+        badge: "UNIT 2",
+        titleEn: "KEY TO HAPPINESS",
+        titleMm: "ပျော်ရွှင်မှု၏ သော့ချက်",
+        items: [
+          {
+            no: 1,
+            qEn: "How do you feel when you are in a peaceful state of mind?",
+            qMm: "သင်သည် အေးချမ်းတည်ငြိမ်သော စိတ်အခြေအနေတွင် ရှိနေသည့်အခါ မည်သို့ ခံစားရသနည်း။",
+            aEn: "When you are in a peaceful state of mind, you are most likely to feel relaxed and happy.",
+            aMm: "သင်သည် အေးချမ်းတည်ငြိမ်သော စိတ်အခြေအနေတွင် ရှိနေသည့်အခါ စိတ်လက်ပေါ့ပါးပြီး ပျော်ရွှင်မှုကို ခံစားရနိုင်ခြေ အများဆုံးဖြစ်သည်။"
+          },
+          {
+            no: 2,
+            qEn: "Which do you think is better - having a wide circle of friends and family or having a lot of money? Give your own reason(s).",
+            qMm: "မိတ်ဆွေသူငယ်ချင်းနှင့် မိသားစုအသိုင်းအဝိုင်း ကျယ်ပြန့်ခြင်းနှင့် ငွေကြေးမြောက်မြားစွာ ရှိခြင်းတို့တွင် မည်သည့်အရာက ပိုကောင်းသည်ဟု သင်ထင်သနည်း။ ကိုယ်ပိုင်အကြောင်းပြချက် ပေးပါ။",
+            aEn: "Accept any relevant answer. (Sample answer: I think having a lot of money is better because I can have everything I want if I have a lot of money.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - ငွေကြေးမြောက်မြားစွာ ရှိခြင်းက ပိုကောင်းသည်ဟု ကျွန်ုပ်ထင်ပါသည်။ အဘယ်ကြောင့်ဆိုသော် ငွေကြေးများစွာရှိပါက ကျွန်ုပ်လိုချင်သမျှ အရာအားလုံးကို ရရှိနိုင်သောကြောင့် ဖြစ်ပါသည်။)"
+          },
+          {
+            no: 3,
+            qEn: "Which do you prefer - living with a large family or living on your own? Why?",
+            qMm: "မိသားစုကြီးနှင့် အတူနေထိုင်ခြင်းနှင့် တစ်ဦးတည်း နေထိုင်ခြင်းတို့တွင် မည်သည့်အရာကို သင်ပိုမိုနှစ်သက်သနည်း။ အဘယ်ကြောင့်နည်း။",
+            aEn: "Accept any relevant answer. (Sample answer: I prefer living with a large family because I like having dinner with my family members and I can have a chat and share my feelings with them whenever I am not in a good mood.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - ကျွန်ုပ်သည် မိသားစုကြီးနှင့် အတူနေထိုင်ခြင်းကို ပိုမိုနှစ်သက်ပါသည်။ အဘယ်ကြောင့်ဆိုသော် မိသားစုဝင်များနှင့် အတူညစာစားရသည်ကို နှစ်သက်ပြီး စိတ်မကြည်မလင် ဖြစ်သည့်အခါတိုင်း ၎င်းတို့နှင့် စကားစမြည်ပြောဆိုကာ ခံစားချက်များကို မျှဝေနိုင်သောကြောင့် ဖြစ်ပါသည်။)"
+          },
+          {
+            no: 4,
+            qEn: "How do you feel after helping other people?",
+            qMm: "အခြားသူများကို ကူညီပြီးနောက် သင်မည်သို့ ခံစားရသနည်း။",
+            aEn: "After helping other people, I feel that it is not only good for them, it also makes me feel happier.",
+            aMm: "အခြားသူများကို ကူညီပြီးနောက် ထိုသို့ကူညီခြင်းသည် ၎င်းတို့အတွက် ကောင်းမွန်ရုံသာမက ကျွန်ုပ်ကိုယ်တိုင်ကိုလည်း ပိုမိုပျော်ရွှင်စေသည်ဟု ခံစားရပါသည်။"
+          },
+          {
+            no: 5,
+            qEn: "What will happen to you if you are envious of someone?",
+            qMm: "သင်သည် တစ်စုံတစ်ဦးအပေါ် မနာလိုဝန်တိုစိတ် ဖြစ်ပေါ်ပါက သင့်ထံတွင် မည်သို့ ဖြစ်လာမည်နည်း။",
+            aEn: "If you are envious of someone, you are more likely to experience negative emotions such as inferiority, dejection, and depression.",
+            aMm: "သင်သည် တစ်စုံတစ်ဦးအပေါ် မနာလိုဝန်တိုစိတ် ဖြစ်ပေါ်ပါက သိမ်ငယ်စိတ်၊ စိတ်အားငယ်ညှိုးနွမ်းမှုနှင့် စိတ်ဓာတ်ကျဆင်းမှုကဲ့သို့သော အပျက်သဘောဆောင်သည့် စိတ်ခံစားချက်များကို ပိုမိုကြုံတွေ့ခံစားရနိုင်ခြေ ရှိပါသည်။"
+          },
+          {
+            no: 6,
+            qEn: "Explain how your mind and body are closely connected.",
+            qMm: "သင်၏ စိတ်နှင့် ခန္ဓာကိုယ်တို့သည် မည်သို့ နီးကပ်စွာ ဆက်စပ်နေကြောင်း ရှင်းပြပါ။",
+            aEn: "Your mind and body are closely connected in that if you feel stressed out, you are likely to experience fatigue and muscle tension; similarly, if you feel happy and calm, you are likely to have more mental energy and more physical vitality.",
+            aMm: "သင်၏ စိတ်နှင့် ခန္ဓာကိုယ်တို့သည် နီးကပ်စွာ ဆက်စပ်နေပါသည်။ အဘယ်ကြောင့်ဆိုသော် သင်သည် စိတ်ဖိစီးမှု ခံစားရပါက မောပန်းနွမ်းနယ်မှုနှင့် ကြွက်သားတောင့်တင်းမှုတို့ကို ခံစားရနိုင်ခြေရှိပြီး၊ အလားတူပင် သင်သည် ပျော်ရွှင်အေးချမ်းနေပါက စိတ်စွမ်းအင်နှင့် ကိုယ်ကာယ လန်းဆန်းတက်ကြွမှုတို့ကို ပိုမိုရရှိနိုင်ခြေ ရှိသောကြောင့် ဖြစ်သည်။"
+          },
+          {
+            no: 7,
+            qEn: "How do you feel if you see a beautiful sunset while walking in a park?",
+            qMm: "ပန်းခြံထဲတွင် လမ်းလျှောက်နေစဉ် လှပသော နေဝင်ဆည်းဆာကို မြင်တွေ့ရပါက သင်မည်သို့ ခံစားရသနည်း။",
+            aEn: "Accept any relevant answer. (Sample answer: I feel happy and calm if I see a beautiful sunset while walking in a park.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - ပန်းခြံထဲတွင် လမ်းလျှောက်နေစဉ် လှပသော နေဝင်ဆည်းဆာကို မြင်တွေ့ရပါက ကျွန်ုပ်သည် ပျော်ရွှင်အေးချမ်းမှုကို ခံစားရပါသည်။)"
+          },
+          {
+            no: 8,
+            qEn: "Do you agree with the statement \"Money is the best way to find happiness\"? Why or why not?",
+            qMm: "\"ငွေသည် ပျော်ရွှင်မှုကို ရှာဖွေရန် အကောင်းဆုံးနည်းလမ်းဖြစ်သည်\" ဟူသော အဆိုကို သင်သဘောတူပါသလား။ အဘယ်ကြောင့် တူသနည်း (သို့မဟုတ်) မတူသနည်း။",
+            aEn: "Accept any relevant answer. (Sample answer: I do not agree with the statement \"Money is the best way to find happiness\" because I have met some rich people who are miserable and some poor people who are happy.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - \"ငွေသည် ပျော်ရွှင်မှုကို ရှာဖွေရန် အကောင်းဆုံးနည်းလမ်းဖြစ်သည်\" ဟူသော အဆိုကို ကျွန်ုပ်သဘောမတူပါ။ အဘယ်ကြောင့်ဆိုသော် စိတ်ဆင်းရဲနေသော ချမ်းသာသူအချို့နှင့် ပျော်ရွှင်နေသော ဆင်းရဲသားအချို့ကို ကျွန်ုပ် တွေ့ဖူးသောကြောင့် ဖြစ်ပါသည်။)"
+          },
+          {
+            no: 9,
+            qEn: "What can improve your mood and make you more cheerful?",
+            qMm: "မည်သည့်အရာက သင်၏ စိတ်ခံစားချက်ကို ကောင်းမွန်စေပြီး ပိုမိုရွှင်လန်းတက်ကြွစေနိုင်သနည်း။",
+            aEn: "Thinking back to pleasant incidents in the past can improve your mood and make you more cheerful.",
+            aMm: "အတိတ်က ပျော်ရွှင်ကြည်နူးဖွယ် အဖြစ်အပျက်များကို ပြန်လည်တွေးတောခြင်းသည် သင်၏ စိတ်ခံစားချက်ကို ကောင်းမွန်စေပြီး ပိုမိုရွှင်လန်းတက်ကြွစေနိုင်သည်။"
+          },
+          {
+            no: 10,
+            qEn: "What will happen to your body and mind when you practice meditation?",
+            qMm: "သင်သည် တရားထိုင်ခြင်း (တရားဘာဝနာပွားများခြင်း) ကို လေ့ကျင့်သည့်အခါ သင်၏ ခန္ဓာကိုယ်နှင့် စိတ်တွင် မည်သို့ ဖြစ်လာမည်နည်း။",
+            aEn: "When you practice meditation, it will ease the tension in your body, clear your mind of negative thoughts, and give you a sense of inner peace and well-being.",
+            aMm: "သင်သည် တရားထိုင်ခြင်းကို လေ့ကျင့်သည့်အခါ ခန္ဓာကိုယ်ရှိ တောင့်တင်းမှုများကို ပြေလျော့စေပြီး စိတ်ထဲရှိ မကောင်းသော အတွေးများကို ရှင်းလင်းပေးကာ အတွင်းစိတ် အေးချမ်းမှုနှင့် ကျန်းမာပျော်ရွှင်မှု ခံစားချက်ကို ပေးစွမ်းမည်ဖြစ်သည်။"
+          }
+        ]
+      },
+      {
+        id: "unit-3",
+        type: "unit",
+        shortLabel: "Unit 3",
+        badge: "UNIT 3",
+        titleEn: "DIET AND NUTRITION",
+        titleMm: "အစားအသောက်နှင့် အာဟာရ",
+        items: [
+          {
+            no: 1,
+            qEn: "What is a nutritious diet?",
+            qMm: "အာဟာရပြည့်ဝသော အစားအစာ (nutritious diet) ဟူသည် အဘယ်နည်း။",
+            aEn: "A nutritious diet is a mixture of all the nutrients that our body needs to survive.",
+            aMm: "အာဟာရပြည့်ဝသော အစားအစာဆိုသည်မှာ ကျွန်ုပ်တို့၏ ခန္ဓာကိုယ် အသက်ရှင်ရပ်တည်ရန် လိုအပ်သော အာဟာရဓာတ်များအားလုံး ရောနှောပါဝင်နေသည့် အစားအစာ ဖြစ်သည်။"
+          },
+          {
+            no: 2,
+            qEn: "What should you eat to gain essential nutrients for your body?",
+            qMm: "သင့်ခန္ဓာကိုယ်အတွက် မရှိမဖြစ်လိုအပ်သော အာဟာရဓာတ်များ ရရှိရန် မည်သည့်အစားအစာများကို စားသုံးသင့်သနည်း။",
+            aEn: "We should eat grains, fruits, vegetables, milk products, animal products and beans, and oily foods to gain essential nutrients for our body.",
+            aMm: "ကျွန်ုပ်တို့၏ ခန္ဓာကိုယ်အတွက် မရှိမဖြစ်လိုအပ်သော အာဟာရဓာတ်များ ရရှိရန် ကောက်ပဲသီးနှံများ၊ သစ်သီးဝလံများ၊ ဟင်းသီးဟင်းရွက်များ၊ နို့ထွက်ပစ္စည်းများ၊ အသားငါးနှင့် ပဲအမျိုးမျိုး၊ နှင့် ဆီပါဝင်သော အစားအစာများကို စားသုံးသင့်သည်။"
+          },
+          {
+            no: 3,
+            qEn: "What is a major cause of ill health?",
+            qMm: "ကျန်းမာရေး ချို့ယွင်းရခြင်း၏ အဓိက အကြောင်းရင်းမှာ အဘယ်နည်း။",
+            aEn: "A major cause of ill health is the lack of essential nutrients.",
+            aMm: "ကျန်းမာရေး ချို့ယွင်းရခြင်း၏ အဓိက အကြောင်းရင်းမှာ မရှိမဖြစ်လိုအပ်သော အာဟာရဓာတ်များ ချို့တဲ့ခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 4,
+            qEn: "How can you strengthen your immune system and protect against illness?",
+            qMm: "သင်၏ ကိုယ်ခံအားစနစ်ကို မည်သို့ အားကောင်းစေပြီး ရောဂါဘယများမှ ကာကွယ်နိုင်သနည်း။",
+            aEn: "We can strengthen our immune systems and protect against illness by eating a balanced diet.",
+            aMm: "ကျွန်ုပ်တို့သည် မျှတသော အစားအစာ (balanced diet) ကို စားသုံးခြင်းအားဖြင့် ကိုယ်ခံအားစနစ်ကို အားကောင်းစေပြီး ရောဂါဘယများမှ ကာကွယ်နိုင်သည်။"
+          },
+          {
+            no: 5,
+            qEn: "What kinds of food should you avoid eating?",
+            qMm: "မည်သည့် အစားအစာ အမျိုးအစားများကို ရှောင်ကြဉ်သင့်သနည်း။",
+            aEn: "We should avoid eating processed foods, refined foods, and high-cholesterol foods.",
+            aMm: "ကျွန်ုပ်တို့သည် တာရှည်ခံအောင် ပြုပြင်ထားသော အစားအစာများ (processed foods)၊ အဆီအနှစ်ထုတ်၍ သန့်စင်ထားသော အစားအစာများ (refined foods) နှင့် ကိုလက်စထရော များသော အစားအစာများကို စားသုံးခြင်းမှ ရှောင်ကြဉ်သင့်သည်။"
+          },
+          {
+            no: 6,
+            qEn: "Why are forests beneficial to us?",
+            qMm: "သစ်တောများသည် ကျွန်ုပ်တို့အတွက် အဘယ်ကြောင့် အကျိုးကျေးဇူး ရှိသနည်း။",
+            aEn: "Forests are beneficial to us because they can provide us with mushrooms, bamboo shoots, nuts, berries, leaves, and tubers.",
+            aMm: "သစ်တောများသည် ကျွန်ုပ်တို့အား မှိုများ၊ မျှစ်များ၊ အခွံမာသီးများ၊ ဘယ်ရီသီးများ၊ စားသုံးနိုင်သော အရွက်များနှင့် သစ်ဥသစ်ဖုများကို ထောက်ပံ့ပေးနိုင်သောကြောင့် ကျွန်ုပ်တို့အတွက် အကျိုးကျေးဇူး ရှိပါသည်။"
+          },
+          {
+            no: 7,
+            qEn: "What can cause loss of biodiversity and loss of nutrition to many local communities?",
+            qMm: "ဒေသခံလူထု အများအပြားအတွက် ဇီဝမျိုးစုံမျိုးကွဲများ ဆုံးရှုံးခြင်းနှင့် အာဟာရဆုံးရှုံးခြင်းတို့ကို မည်သည့်အရာက ဖြစ်ပေါ်စေနိုင်သနည်း။",
+            aEn: "Deforestation can cause loss of biodiversity and loss of nutrition in many local communities.",
+            aMm: "သစ်တောပြုန်းတီးခြင်းသည် ဒေသခံလူထု အများအပြားတွင် ဇီဝမျိုးစုံမျိုးကွဲများ ဆုံးရှုံးခြင်းနှင့် အာဟာရဆုံးရှုံးခြင်းတို့ကို ဖြစ်ပေါ်စေနိုင်သည်။"
+          },
+          {
+            no: 8,
+            qEn: "Mention some nutrition-related health problems.",
+            qMm: "အာဟာရနှင့် ဆက်စပ်နေသော ကျန်းမာရေးပြဿနာ အချို့ကို ဖော်ပြပါ။",
+            aEn: "Some nutrition-related health problems are malnutrition and infectious diseases.",
+            aMm: "အာဟာရနှင့် ဆက်စပ်နေသော ကျန်းမာရေးပြဿနာ အချို့မှာ အာဟာရချို့တဲ့ခြင်းနှင့် ကူးစက်ရောဂါများ ဖြစ်ကြသည်။"
+          },
+          {
+            no: 9,
+            qEn: "Why is nutrition said to be closely related to the environment?",
+            qMm: "အာဟာရသည် သဘာဝပတ်ဝန်းကျင်နှင့် နီးကပ်စွာ ဆက်စပ်နေသည်ဟု အဘယ်ကြောင့် ဆိုရသနည်း။",
+            aEn: "Nutrition is said to be closely related to the environment because environmental deterioration can cause nutrition-related health problems such as malnutrition and infectious diseases.",
+            aMm: "သဘာဝပတ်ဝန်းကျင် ယိုယွင်းပျက်စီးမှုသည် အာဟာရချို့တဲ့ခြင်းနှင့် ကူးစက်ရောဂါများကဲ့သို့သော အာဟာရဆိုင်ရာ ကျန်းမာရေးပြဿနာများကို ဖြစ်ပေါ်စေနိုင်သောကြောင့် အာဟာရသည် သဘာဝပတ်ဝန်းကျင်နှင့် နီးကပ်စွာ ဆက်စပ်နေသည်ဟု ဆိုရခြင်းဖြစ်သည်။"
+          },
+          {
+            no: 10,
+            qEn: "Why should we avoid eating processed foods?",
+            qMm: "ပြုပြင်ထားသော အစားအစာများ (processed foods) စားသုံးခြင်းကို အဘယ်ကြောင့် ရှောင်ကြဉ်သင့်သနည်း။",
+            aEn: "We should avoid eating processed foods because they contain a lot of sodium which causes high blood pressure.",
+            aMm: "ပြုပြင်ထားသော အစားအစာများတွင် သွေးတိုးရောဂါကို ဖြစ်စေသည့် ဆိုဒီယမ် (ဆားဓာတ်) အမြောက်အမြား ပါဝင်သောကြောင့် ၎င်းတို့ကို စားသုံးခြင်းမှ ရှောင်ကြဉ်သင့်သည်။"
+          }
+        ]
+      },
+      {
+        id: "poem-1",
+        type: "poem",
+        shortLabel: "Poem 1",
+        badge: "POEM 1",
+        titleEn: "THE LIBRARY",
+        titleMm: "စာကြည့်တိုက် (ပြဋ္ဌာန်းကဗျာ - ၁)",
+        items: [
+          {
+            no: 1,
+            qEn: "What is the poem about?",
+            qMm: "ဤကဗျာသည် မည်သည့်အကြောင်းအရာကို ရေးဖွဲ့ထားသနည်း။",
+            aEn: "The poem is about the imaginary things that one can do in the library.",
+            aMm: "ဤကဗျာသည် စာကြည့်တိုက်အတွင်း၌ စိတ်ကူးဖြင့် ပြုလုပ်နိုင်သော အရာများအကြောင်းကို ရေးဖွဲ့ထားခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 2,
+            qEn: "What is the library made of?",
+            qMm: "စာကြည့်တိုက်ကို မည်သည့်အရာများဖြင့် တည်ဆောက်ထားသနည်း။",
+            aEn: "The library is made of stone, glass, marble, iron, and concrete.",
+            aMm: "စာကြည့်တိုက်ကို ကျောက်တုံး၊ မှန်၊ စကျင်ကျောက်၊ သံနှင့် ကွန်ကရစ်တို့ဖြင့် တည်ဆောက်ထားပါသည်။"
+          },
+          {
+            no: 3,
+            qEn: "Describe any two things that you can do in a library.",
+            qMm: "စာကြည့်တိုက်တစ်ခုအတွင်း သင်ပြုလုပ်နိုင်သော အရာနှစ်ခုကို ဖော်ပြပါ။",
+            aEn: "I can study and do research in the library.",
+            aMm: "ကျွန်ုပ်သည် စာကြည့်တိုက်အတွင်း စာလေ့လာခြင်းနှင့် သုတေသနပြုလုပ်ခြင်းတို့ကို ပြုလုပ်နိုင်ပါသည်။"
+          },
+          {
+            no: 4,
+            qEn: "What cities can you visit in the poetess' magical world of the library?",
+            qMm: "ကဗျာဆရာမ၏ မှော်ဆန်သော စာကြည့်တိုက်ကမ္ဘာထဲတွင် မည်သည့်မြို့များသို့ သွားရောက်လည်ပတ်နိုင်သနည်း။",
+            aEn: "I can visit Rome, Siam, or Nome in the poetess' magical world of the library.",
+            aMm: "ကဗျာဆရာမ၏ မှော်ဆန်သော စာကြည့်တိုက်ကမ္ဘာထဲတွင် ရောမ (Rome)၊ ဆိုင်ယမ် (Siam) သို့မဟုတ် နုမ်း (Nome) မြို့များသို့ သွားရောက်လည်ပတ်နိုင်ပါသည်။"
+          },
+          {
+            no: 5,
+            qEn: "What kind of fish can be caught in her magical world?",
+            qMm: "သူမ၏ မှော်ဆန်သော ကမ္ဘာထဲတွင် မည်သို့သော ငါးမျိုးကို ဖမ်းမိနိုင်သနည်း။",
+            aEn: "A whopping pike can be caught in her magical world.",
+            aMm: "သူမ၏ မှော်ဆန်သော ကမ္ဘာထဲတွင် အလွန်ကြီးမားသော ငါးရှဉ့်ခေါင်းရှည် (whopping pike) တစ်ကောင်ကို ဖမ်းမိနိုင်ပါသည်။"
+          },
+          {
+            no: 6,
+            qEn: "What kind of dogs can she have in her magical world?",
+            qMm: "သူမ၏ မှော်ဆန်သော ကမ္ဘာထဲတွင် မည်သို့သော ခွေးများကို သူမ ပိုင်ဆိုင်နိုင်သနည်း။",
+            aEn: "She can have all the dogs she'd like in her magical world.",
+            aMm: "သူမ၏ မှော်ဆန်သော ကမ္ဘာထဲတွင် သူမနှစ်သက်သမျှ ခွေးအားလုံးကို ပိုင်ဆိုင်နိုင်ပါသည်။"
+          },
+          {
+            no: 7,
+            qEn: "How many times is the word 'wonderment' repeated? Why?",
+            qMm: "'wonderment' (အံ့ဩမှင်တက်ဖွယ်ရာ) ဟူသော စကားလုံးကို ဘယ်နှစ်ကြိမ် ထပ်ကျော့သုံးနှုန်းထားသနည်း။ အဘယ်ကြောင့်နည်း။",
+            aEn: "The word 'wonderment' is repeated two times for emphasis.",
+            aMm: "အလေးအနက်ထား ဖော်ပြလိုသောကြောင့် 'wonderment' ဟူသော စကားလုံးကို နှစ်ကြိမ်တိုင်တိုင် ထပ်ကျော့သုံးနှုန်းထားပါသည်။"
+          },
+          {
+            no: 8,
+            qEn: "What message does the poetess want to give to the reader in the poem?",
+            qMm: "ကဗျာဆရာမသည် ဤကဗျာမှတစ်ဆင့် စာဖတ်သူအား မည်သည့် သတင်းစကားကို ပေးလိုသနည်း။",
+            aEn: "The poetess wants to give the message that we can learn to do things by reading books in the library.",
+            aMm: "ကဗျာဆရာမသည် စာကြည့်တိုက်၌ စာအုပ်များ ဖတ်ရှုခြင်းအားဖြင့် အရာရာကို လုပ်ဆောင်တတ်ရန် သင်ယူနိုင်ကြောင်း သတင်းစကား ပေးလိုခြင်း ဖြစ်သည်။"
+          }
+        ]
+      },
+      {
+        id: "unit-4",
+        type: "unit",
+        shortLabel: "Unit 4",
+        badge: "UNIT 4",
+        titleEn: "EMOTIONAL WELL-BEING",
+        titleMm: "စိတ်ခံစားမှုဆိုင်ရာ ကျန်းမာကြံ့ခိုင်မှု",
+        items: [
+          {
+            no: 1,
+            qEn: "What are the two main types of emotions?",
+            qMm: "စိတ်ခံစားချက် အဓိက အမျိုးအစား နှစ်မျိုးမှာ အဘယ်နည်း။",
+            aEn: "The two main types of emotions are positive and negative emotions.",
+            aMm: "စိတ်ခံစားချက် အဓိက အမျိုးအစား နှစ်မျိုးမှာ အပြုသဘောဆောင်သော (ကောင်းသော) စိတ်ခံစားချက်များနှင့် အပျက်သဘောဆောင်သော (မကောင်းသော) စိတ်ခံစားချက်များ ဖြစ်ကြသည်။"
+          },
+          {
+            no: 2,
+            qEn: "'In daily life, we are more likely to experience negative emotions than positive ones.' Do you agree with this statement? Why or why not?",
+            qMm: "'နေ့စဉ်ဘဝတွင် ကျွန်ုပ်တို့သည် အပြုသဘောဆောင်သော စိတ်ခံစားချက်များထက် အပျက်သဘောဆောင်သော စိတ်ခံစားချက်များကို ပိုမိုခံစားရလေ့ရှိသည်။' ဤအဆိုကို သင်သဘောတူပါသလား။ အဘယ်ကြောင့်နည်း။",
+            aEn: "Accept any relevant answer. (Sample: Yes, I agree because in daily life we often face unexpected challenges, stress, and disappointments that trigger negative emotions easily.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - ဟုတ်ကဲ့၊ ကျွန်ုပ်သဘောတူပါသည်။ အဘယ်ကြောင့်ဆိုသော် နေ့စဉ်ဘဝတွင် မမျှော်လင့်ထားသော အခက်အခဲများ၊ စိတ်ဖိစီးမှုများနှင့် စိတ်ပျက်စရာများကို မကြာခဏ ကြုံတွေ့ရတတ်ပြီး ၎င်းတို့က မကောင်းသော စိတ်ခံစားချက်များကို အလွယ်တကူ ဖြစ်ပေါ်စေသောကြောင့် ဖြစ်ပါသည်။)"
+          },
+          {
+            no: 3,
+            qEn: "What do we usually do when something bad or unkind happens to us?",
+            qMm: "ကျွန်ုပ်တို့အပေါ် မကောင်းသော (သို့မဟုတ်) ကြင်နာမှုကင်းမဲ့သော အရာတစ်ခုခု ဖြစ်ပျက်လာသည့်အခါ ကျွန်ုပ်တို့ မည်သို့ ပြုမူလေ့ရှိသနည်း။",
+            aEn: "When something bad or unkind happens to us, we blame others or criticise them.",
+            aMm: "ကျွန်ုပ်တို့အပေါ် မကောင်းသော (သို့မဟုတ်) ကြင်နာမှုကင်းမဲ့သော အရာတစ်ခုခု ဖြစ်ပျက်လာသည့်အခါ ကျွန်ုပ်တို့သည် အခြားသူများကို အပြစ်တင်ခြင်း သို့မဟုတ် ဝေဖန်ခြင်းတို့ ပြုလုပ်လေ့ရှိသည်။"
+          },
+          {
+            no: 4,
+            qEn: "How do we feel when we cannot fulfil our wants or needs?",
+            qMm: "ကျွန်ုပ်တို့၏ ဆန္ဒများ သို့မဟုတ် လိုအပ်ချက်များကို မဖြည့်ဆည်းနိုင်သည့်အခါ မည်သို့ ခံစားရသနည်း။",
+            aEn: "When we cannot fulfil our wants or needs, we feel depressed, distressed, or frustrated.",
+            aMm: "ကျွန်ုပ်တို့၏ ဆန္ဒများ သို့မဟုတ် လိုအပ်ချက်များကို မဖြည့်ဆည်းနိုင်သည့်အခါ စိတ်ဓာတ်ကျခြင်း၊ စိတ်ဆင်းရဲသောကရောက်ခြင်း သို့မဟုတ် စိတ်ပျက်အားလျော့ခြင်းတို့ ခံစားရပါသည်။"
+          },
+          {
+            no: 5,
+            qEn: "Why is emotional well-being so important in seeking happiness and life satisfaction?",
+            qMm: "ပျော်ရွှင်မှုနှင့် ဘဝကျေနပ်မှုကို ရှာဖွေရာတွင် စိတ်ခံစားမှုဆိုင်ရာ ကျန်းမာကြံ့ခိုင်မှု (emotional well-being) သည် အဘယ်ကြောင့် အလွန်အရေးကြီးသနည်း။",
+            aEn: "Emotional well-being is so important in seeking happiness and life satisfaction because emotionally healthy people can cope with life's challenges, and they can even manage to bounce back after having been defeated.",
+            aMm: "စိတ်ပိုင်းဆိုင်ရာ ကျန်းမာကြံ့ခိုင်သူများသည် ဘဝ၏ စိန်ခေါ်မှုများကို ရင်ဆိုင်ဖြေရှင်းနိုင်ပြီး ရှုံးနိမ့်မှုများ ကြုံတွေ့ပြီးနောက်၌ပင် ပြန်လည်ရုန်းထနိုင်စွမ်း ရှိကြသောကြောင့် ပျော်ရွှင်မှုနှင့် ဘဝကျေနပ်မှု ရှာဖွေရာတွင် စိတ်ခံစားမှုဆိုင်ရာ ကျန်းမာကြံ့ခိုင်မှုသည် အလွန်အရေးကြီးပါသည်။"
+          },
+          {
+            no: 6,
+            qEn: "What is essential for us to enjoy a better quality of life?",
+            qMm: "ပိုမိုကောင်းမွန်သော လူနေမှုဘဝ အရည်အသွေးကို ခံစားရရှိရန် ကျွန်ုပ်တို့အတွက် မည်သည့်အရာသည် မရှိမဖြစ် လိုအပ်သနည်း။",
+            aEn: "To enjoy a better quality of life, a good sense of emotional well-being is essential for us. / A good sense of emotional well-being is essential for us to enjoy a better quality of life.",
+            aMm: "ပိုမိုကောင်းမွန်သော လူနေမှုဘဝ အရည်အသွေးကို ခံစားရရှိရန် ကောင်းမွန်သော စိတ်ခံစားမှုဆိုင်ရာ ကျန်းမာကြံ့ခိုင်မှုသည် ကျွန်ုပ်တို့အတွက် မရှိမဖြစ် လိုအပ်ပါသည်။"
+          },
+          {
+            no: 7,
+            qEn: "How do you usually manage your emotions?",
+            qMm: "သင်၏ စိတ်ခံစားချက်များကို ပုံမှန်အားဖြင့် မည်သို့ ထိန်းချုပ်စီမံလေ့ရှိသနည်း။",
+            aEn: "Accept any relevant answer. (Sample: I usually manage my emotions by taking deep breaths, staying calm, listening to music, or talking with my close friends.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - ကျွန်ုပ်သည် အသက်ပြင်းပြင်းရှူခြင်း၊ စိတ်ကိုတည်ငြိမ်အောင်ထားခြင်း၊ သီချင်းနားထောင်ခြင်း သို့မဟုတ် ရင်းနှီးသော သူငယ်ချင်းများနှင့် စကားပြောခြင်းတို့ဖြင့် စိတ်ခံစားချက်များကို ထိန်းချုပ်လေ့ရှိပါသည်။)"
+          },
+          {
+            no: 8,
+            qEn: "Suggest two other ways of achieving emotional well-being.",
+            qMm: "စိတ်ခံစားမှုဆိုင်ရာ ကျန်းမာကြံ့ခိုင်မှု ရရှိစေနိုင်သည့် အခြားနည်းလမ်း နှစ်ခုကို အကြံပြုပါ။",
+            aEn: "Accept any relevant answer. (Sample: Practicing mindfulness/meditation and doing regular physical exercise are two good ways of achieving emotional well-being.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - သတိပဋ္ဌာန်တရား ရှုမှတ်ခြင်းနှင့် ကိုယ်လက်လှုပ်ရှား အားကစား ပုံမှန်ပြုလုပ်ခြင်းတို့သည် စိတ်ခံစားမှုဆိုင်ရာ ကျန်းမာကြံ့ခိုင်မှု ရရှိစေနိုင်သည့် နည်းလမ်းကောင်း နှစ်ခု ဖြစ်ပါသည်။)"
+          }
+        ]
+      },
+      {
+        id: "unit-5",
+        type: "unit",
+        shortLabel: "Unit 5",
+        badge: "UNIT 5",
+        titleEn: "COLOURS",
+        titleMm: "အရောင်များနှင့် ၎င်းတို့၏ အဓိပ္ပာယ်များ",
+        items: [
+          {
+            no: 1,
+            qEn: "Write three colour-based English expressions mentioned in the passage.",
+            qMm: "စာပိုဒ်ထဲတွင် ဖော်ပြထားသော အရောင်ကို အခြေခံသည့် အင်္ဂလိပ်အသုံးအနှုန်း သုံးခုကို ရေးပါ။",
+            aEn: "Any colour expression mentioned in the text, e.g., feel blue, red-handed, black sheep, etc.",
+            aMm: "စာပိုဒ်ထဲတွင် ဖော်ပြထားသော မည်သည့် အရောင်အသုံးအနှုန်းမဆို ရေးနိုင်သည် (ဥပမာ - feel blue [ဝမ်းနည်းသည်]၊ red-handed [လက်ပူးလက်ကြပ်မိသည်]၊ black sheep [အများနှင့်မတူ တစ်မူထူးခြားပြီး ဆိုးသွမ်းသူ] စသည်တို့)။"
+          },
+          {
+            no: 2,
+            qEn: "What colour is most commonly associated with sadness or loneliness?",
+            qMm: "ဝမ်းနည်းမှု သို့မဟုတ် အထီးကျန်မှုနှင့် အများဆုံး ဆက်စပ်နေသော အရောင်မှာ အဘယ်နည်း။",
+            aEn: "Blue is most commonly associated with sadness or loneliness.",
+            aMm: "အပြာရောင် (Blue) သည် ဝမ်းနည်းမှု သို့မဟုတ် အထီးကျန်မှုနှင့် အများဆုံး ဆက်စပ်နေသော အရောင် ဖြစ်သည်။"
+          },
+          {
+            no: 3,
+            qEn: "What type of person is commonly referred to as a greenhorn?",
+            qMm: "မည်သို့သော လူမျိုးကို 'greenhorn' ဟု အများအားဖြင့် ခေါ်ဝေါ်သုံးနှုန်းကြသနည်း။",
+            aEn: "A person who is young and inexperienced is commonly referred to as a greenhorn.",
+            aMm: "ငယ်ရွယ်ပြီး အတွေ့အကြုံ နုနယ်သေးသူကို 'greenhorn' ဟု အများအားဖြင့် ခေါ်ဝေါ်သုံးနှုန်းကြသည်။"
+          },
+          {
+            no: 4,
+            qEn: "What colour expression can you use to say \"I'm in good health\"?",
+            qMm: "\"ကျွန်ုပ် ကျန်းမာရေး ကောင်းမွန်ပါသည်\" ဟု ပြောရန် မည်သည့် အရောင်အသုံးအနှုန်းကို သုံးနိုင်သနည်း။",
+            aEn: "We can use the colour expression \"I'm in the pink\" to say \"I'm in good health\".",
+            aMm: "\"ကျွန်ုပ် ကျန်းမာရေး ကောင်းမွန်ပါသည်\" ဟု ပြောရန် \"I'm in the pink\" ဟူသော အရောင်အသုံးအနှုန်းကို သုံးနိုင်ပါသည်။"
+          },
+          {
+            no: 5,
+            qEn: "What does 'a red letter day' mean?",
+            qMm: "'a red letter day' ဆိုသည်မှာ အဘယ်အဓိပ္ပာယ်နည်း။",
+            aEn: "'A red letter day' means an important or special day.",
+            aMm: "'A red letter day' ဆိုသည်မှာ အရေးကြီးသော သို့မဟုတ် အထူးခြားဆုံး နေ့တစ်နေ့ဟု အဓိပ္ပာယ်ရသည်။"
+          },
+          {
+            no: 6,
+            qEn: "Find two colour expressions in the passage that indicate a company's financial situations.",
+            qMm: "ကုမ္ပဏီတစ်ခု၏ ငွေကြေးအခြေအနေများကို ညွှန်ပြသည့် အရောင်အသုံးအနှုန်း နှစ်ခုကို စာပိုဒ်ထဲမှ ရှာဖွေဖော်ပြပါ။",
+            aEn: "Two colour expressions in the passage that indicate a company's financial situations are 'in the red' and 'in the black'.",
+            aMm: "ကုမ္ပဏီတစ်ခု၏ ငွေကြေးအခြေအနေများကို ညွှန်ပြသည့် အရောင်အသုံးအနှုန်း နှစ်ခုမှာ 'in the red' (အရှုံးပေါ်နေခြင်း) နှင့် 'in the black' (အမြတ်ရနေခြင်း) တို့ ဖြစ်ကြသည်။"
+          },
+          {
+            no: 7,
+            qEn: "What do the colours of a national flag represent?",
+            qMm: "နိုင်ငံတော်အလံတစ်ခု၏ အရောင်များသည် မည်သည့်အရာများကို ကိုယ်စားပြုသနည်း။",
+            aEn: "The colours of a national flag represent the country's history, beliefs and values as well as its glorious past and hopeful future.",
+            aMm: "နိုင်ငံတော်အလံတစ်ခု၏ အရောင်များသည် ထိုနိုင်ငံ၏ သမိုင်းကြောင်း၊ ယုံကြည်ချက်နှင့် တန်ဖိုးထားမှုများအပြင် ဂုဏ်ယူဖွယ် အတိတ်နှင့် မျှော်လင့်ချက်ရှိသော အနာဂတ်တို့ကို ကိုယ်စားပြုပါသည်။"
+          },
+          {
+            no: 8,
+            qEn: "Why do advertisers choose bright and cheerful colours?",
+            qMm: "ကြော်ငြာရှင်များသည် တောက်ပရွှင်လန်းသော အရောင်များကို အဘယ်ကြောင့် ရွေးချယ်ကြသနည်း။",
+            aEn: "Advertisers choose bright and cheerful colours to say that we will have a brighter future if we use their products.",
+            aMm: "ကြော်ငြာရှင်များသည် ၎င်းတို့၏ ထုတ်ကုန်ပစ္စည်းများကို အသုံးပြုပါက ကျွန်ုပ်တို့တွင် ပိုမိုတောက်ပသော အနာဂတ် ရှိလာမည်ဟု ဆိုလိုချင်သောကြောင့် တောက်ပရွှင်လန်းသော အရောင်များကို ရွေးချယ်ကြသည်။"
+          },
+          {
+            no: 9,
+            qEn: "Have you ever had a yellow mood? If yes, where and when?",
+            qMm: "သင်သည် ကြောက်ရွံ့သတ္တိကြောင်သည့် စိတ်ခံစားမှု (yellow mood) မျိုး ကြုံဖူးပါသလား။ ကြုံဖူးပါက မည်သည့်နေရာနှင့် မည်သည့်အချိန်တွင်နည်း။",
+            aEn: "Accept any relevant answer. (Sample: Yes, I had a yellow mood when I had to give a speech in front of the whole school for the first time last year.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - ဟုတ်ကဲ့၊ မနှစ်က ကျောင်းသားအားလုံးရှေ့တွင် ပထမဆုံးအကြိမ် မိန့်ခွန်းပြောရစဉ်က ထိုသို့ ကြောက်ရွံ့သည့် စိတ်ခံစားမှုမျိုး ကြုံဖူးပါသည်။)"
+          }
+        ]
+      },
+      {
+        id: "unit-6",
+        type: "unit",
+        shortLabel: "Unit 6",
+        badge: "UNIT 6",
+        titleEn: "ARTIFICIAL INTELLIGENCE",
+        titleMm: "ဉာဏ်ရည်တု နည်းပညာ (AI)",
+        items: [
+          {
+            no: 1,
+            qEn: "Why are we, human beings, thought to be the most intelligent?",
+            qMm: "ကျွန်ုပ်တို့ လူသားများကို အသိဉာဏ်အရှိဆုံးဟု အဘယ်ကြောင့် ယူဆကြသနည်း။",
+            aEn: "We, human beings, are thought to be the most intelligent because we have made our dreams a reality from time immemorial, and as a result, the world has enormously and constantly changed.",
+            aMm: "ကျွန်ုပ်တို့ လူသားများသည် ရှေးပဝေသဏီကတည်းက မိမိတို့၏ အိပ်မက်များကို လက်တွေ့အကောင်အထည်ဖော်နိုင်ခဲ့ကြပြီး ထိုအကျိုးဆက်ကြောင့် ကမ္ဘာကြီးသည် အလွန်အမင်းနှင့် စဉ်ဆက်မပြတ် ပြောင်းလဲတိုးတက်လာခဲ့သောကြောင့် လူသားများကို အသိဉာဏ်အရှိဆုံးဟု ယူဆကြခြင်းဖြစ်သည်။"
+          },
+          {
+            no: 2,
+            qEn: "How is intelligence defined in the passage?",
+            qMm: "စာပိုဒ်ထဲတွင် အသိဉာဏ် (intelligence) ကို မည်သို့ အဓိပ္ပာယ်ဖွင့်ဆိုထားသနည်း။",
+            aEn: "Intelligence is defined as the ability to learn, understand, reason, and make judgments in the passage.",
+            aMm: "စာပိုဒ်ထဲတွင် အသိဉာဏ်ကို သင်ယူနိုင်စွမ်း၊ နားလည်သဘောပေါက်နိုင်စွမ်း၊ ကျိုးကြောင်းဆင်ခြင်နိုင်စွမ်းနှင့် ဆုံးဖြတ်ချက်ချနိုင်စွမ်းအဖြစ် အဓိပ္ပာယ်ဖွင့်ဆိုထားသည်။"
+          },
+          {
+            no: 3,
+            qEn: "What is AI?",
+            qMm: "AI (ဉာဏ်ရည်တု) ဟူသည် အဘယ်နည်း။",
+            aEn: "AI is a branch of computer science which mainly focuses on creating machines with humanlike intelligence and capacity / the science and engineering of making intelligent machines, especially intelligent computer programs / a machine's ability to perform cognitive functions such as perceiving, reasoning, and solving problems as humans do.",
+            aMm: "AI ဆိုသည်မှာ လူသားကဲ့သို့ အသိဉာဏ်နှင့် စွမ်းဆောင်ရည်ရှိသော စက်ပစ္စည်းများ ဖန်တီးခြင်းကို အဓိကအာရုံစိုက်သည့် ကွန်ပျူတာသိပ္ပံ ဘာသာရပ်ခွဲတစ်ခု ဖြစ်သည် (သို့မဟုတ်) လူသားများကဲ့သို့ သိမြင်ခြင်း၊ ဆင်ခြင်ခြင်းနှင့် ပြဿနာဖြေရှင်းခြင်း စသည့် သိမှုဆိုင်ရာ လုပ်ငန်းဆောင်တာများကို လုပ်ဆောင်နိုင်သော စက်၏ စွမ်းရည် ဖြစ်သည်။"
+          },
+          {
+            no: 4,
+            qEn: "How many industrial revolutions have we had so far? What are they?",
+            qMm: "ယနေ့အထိ စက်မှုတော်လှန်ရေး ဘယ်နှစ်ကြိမ် ရှိခဲ့ပြီနည်း။ ၎င်းတို့မှာ အဘယ်နည်း။",
+            aEn: "So far, we have had four industrial revolutions: the First Industrial Revolution, the Second Industrial Revolution, the Third Industrial Revolution, and the Fourth Industrial Revolution.",
+            aMm: "ယနေ့အထိ စက်မှုတော်လှန်ရေး လေးကြိမ် ရှိခဲ့ပြီဖြစ်သည်။ ၎င်းတို့မှာ ပထမစက်မှုတော်လှန်ရေး၊ ဒုတိယစက်မှုတော်လှန်ရေး၊ တတိယစက်မှုတော်လှန်ရေးနှင့် စတုတ္ထစက်မှုတော်လှန်ရေးတို့ ဖြစ်ကြသည်။"
+          },
+          {
+            no: 5,
+            qEn: "How can text editor software help us with word processing?",
+            qMm: "စာစီစာရိုက် လုပ်ငန်း (word processing) တွင် text editor ဆော့ဖ်ဝဲက ကျွန်ုပ်တို့ကို မည်သို့ ကူညီပေးနိုင်သနည်း။",
+            aEn: "In word processing, text editor software can suggest what we should write next.",
+            aMm: "စာစီစာရိုက် လုပ်ငန်းတွင် text editor ဆော့ဖ်ဝဲသည် ကျွန်ုပ်တို့ နောက်ထပ် မည်သည့်စကားလုံး ရေးသင့်သည်ကို အကြံပြုပေးနိုင်သည်။"
+          },
+          {
+            no: 6,
+            qEn: "Why are self-driving cars becoming more popular?",
+            qMm: "မောင်းသူမဲ့ကားများ (self-driving cars) သည် အဘယ်ကြောင့် ပိုမိုလူကြိုက်များ ရေပန်းစားလာသနည်း။",
+            aEn: "Self-driving cars are becoming more popular because they can reduce driver error as well as the number of accidents.",
+            aMm: "မောင်းသူမဲ့ကားများသည် ယာဉ်မောင်း၏ အမှားအယွင်းများအပြင် ယာဉ်မတော်တဆမှု အရေအတွက်ကိုပါ လျှော့ချပေးနိုင်သောကြောင့် ပိုမိုရေပန်းစားလာခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 7,
+            qEn: "What do hospital robots do during the COVID-19 pandemic period?",
+            qMm: "ကိုဗစ်-၁၉ ကပ်ရောဂါကာလအတွင်း ဆေးရုံသုံး စက်ရုပ်များသည် မည်သည့်အလုပ်များကို လုပ်ဆောင်ကြသနည်း။",
+            aEn: "Hospital robots deliver food, water, and medicine to patients with COVID-19 during the COVID-19 pandemic period.",
+            aMm: "ကိုဗစ်-၁၉ ကပ်ရောဂါကာလအတွင်း ဆေးရုံသုံး စက်ရုပ်များသည် ကိုဗစ်-၁၉ လူနာများထံသို့ အစားအစာ၊ ရေနှင့် ဆေးဝါးများကို ပို့ဆောင်ပေးကြသည်။"
+          },
+          {
+            no: 8,
+            qEn: "How are AI tools used in space exploration?",
+            qMm: "အာကာသ စူးစမ်းလေ့လာရေးတွင် AI ကိရိယာများကို မည်သို့ အသုံးပြုကြသနည်း။",
+            aEn: "AI tools are used to study unknown stars and black holes in space exploration.",
+            aMm: "အာကာသ စူးစမ်းလေ့လာရေးတွင် အမည်မသိ ကြယ်တာရာများနှင့် တွင်းနက်ကြီးများ (black holes) ကို လေ့လာရန် AI ကိရိယာများကို အသုံးပြုကြသည်။"
+          },
+          {
+            no: 9,
+            qEn: "What AI-powered machines and tools are mentioned in the passage?",
+            qMm: "စာပိုဒ်ထဲတွင် မည်သည့် AI စွမ်းအင်သုံး စက်ပစ္စည်းနှင့် ကိရိယာများကို ဖော်ပြထားသနည်း။",
+            aEn: "AI-powered machines and tools mentioned in the passage are text editor, auto-correction, facial recognition, security cameras, industrial robots, self-driving cars, Google Maps, unmanned spacecraft, hospital robots, and robotic boats.",
+            aMm: "စာပိုဒ်ထဲတွင် ဖော်ပြထားသော AI စွမ်းအင်သုံး စက်ပစ္စည်းနှင့် ကိရိယာများမှာ text editor၊ အလိုအလျောက် စာလုံးပေါင်းပြင်စနစ် (auto-correction)၊ မျက်နှာမှတ်မိစနစ် (facial recognition)၊ လုံခြုံရေးကင်မရာများ၊ စက်မှုလုပ်ငန်းသုံး စက်ရုပ်များ၊ မောင်းသူမဲ့ကားများ၊ Google Maps၊ လူမဲ့အာကာသယာဉ်များ၊ ဆေးရုံသုံး စက်ရုပ်များနှင့် စက်ရုပ်လှေများ ဖြစ်ကြသည်။"
+          },
+          {
+            no: 10,
+            qEn: "How are AI-powered robotic boats used in the conservation of the environment?",
+            qMm: "သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေးတွင် AI စွမ်းအင်သုံး စက်ရုပ်လှေများကို မည်သို့ အသုံးပြုကြသနည်း။",
+            aEn: "In the conservation of the environment, AI-powered robotic boats are used to clean up lakes, rivers, and seas.",
+            aMm: "သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေးတွင် AI စွမ်းအင်သုံး စက်ရုပ်လှေများကို ရေကန်များ၊ မြစ်ချောင်းများနှင့် ပင်လယ်သမုဒ္ဒရာများ သန့်ရှင်းရေးပြုလုပ်ရန် အသုံးပြုကြသည်။"
+          },
+          {
+            no: 11,
+            qEn: "What is one of the drawbacks of using AI-powered machines in mass production?",
+            qMm: "အမြောက်အမြား ကုန်ထုတ်လုပ်မှုတွင် AI စွမ်းအင်သုံး စက်ပစ္စည်းများ အသုံးပြုခြင်း၏ အားနည်းချက် (ဆိုးကျိုး) တစ်ခုမှာ အဘယ်နည်း။",
+            aEn: "One of the drawbacks of using AI-powered machines in mass production is a high risk of unemployment or redundancy in the future.",
+            aMm: "အမြောက်အမြား ကုန်ထုတ်လုပ်မှုတွင် AI စွမ်းအင်သုံး စက်ပစ္စည်းများ အသုံးပြုခြင်း၏ အားနည်းချက်တစ်ခုမှာ အနာဂတ်တွင် အလုပ်လက်မဲ့ဖြစ်နိုင်ခြေ သို့မဟုတ် အလုပ်သမား လျှော့ချခံရနိုင်ခြေ မြင့်မားခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 12,
+            qEn: "What do you think the nature of employment in the future will be like?",
+            qMm: "အနာဂတ်တွင် အလုပ်အကိုင် သဘောသဘာဝသည် မည်သို့ ဖြစ်လာမည်ဟု သင်ထင်သနည်း။",
+            aEn: "Accept any relevant answer. (Sample answers: I think the nature of employment will be changed for the better in the future. / I think AI machines will replace human workers. / The workload of human workers will be reduced.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - အနာဂတ်တွင် အလုပ်အကိုင် သဘောသဘာဝသည် ပိုမိုကောင်းမွန်လာမည်ဟု ကျွန်ုပ်ထင်ပါသည်။ / AI စက်ပစ္စည်းများက လူသားအလုပ်သမားများ နေရာတွင် အစားထိုးလာမည်ဖြစ်ပြီး လူသားအလုပ်သမားများ၏ အလုပ်ဝန်ထုပ်ဝန်ပိုး လျော့နည်းသွားမည်ဟု ထင်ပါသည်။)"
+          },
+          {
+            no: 13,
+            qEn: "Would you like to have a more intelligent robot than you? Why or why not?",
+            qMm: "သင့်ထက် ပိုမိုဉာဏ်ကောင်းသော စက်ရုပ်တစ်ရုပ်ကို သင်ပိုင်ဆိုင်လိုပါသလား။ အဘယ်ကြောင့် ပိုင်ဆိုင်လိုသနည်း (သို့မဟုတ်) မပိုင်ဆိုင်လိုသနည်း။",
+            aEn: "Accept any relevant answer. (Sample answers: Yes, I would like to have a more intelligent robot than me because I can use it to do my housework or make it solve mathematics problems. / No, I don't want my robot to be better than me.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - ဟုတ်ကဲ့၊ ကျွန်ုပ်ထက် ပိုမိုဉာဏ်ကောင်းသော စက်ရုပ်တစ်ရုပ်ကို ပိုင်ဆိုင်လိုပါသည်။ အဘယ်ကြောင့်ဆိုသော် အိမ်မှုကိစ္စများ လုပ်ဆောင်ရန်နှင့် သင်္ချာပုစ္ဆာများ ဖြေရှင်းရာတွင် အကူအညီရယူရန် ၎င်းကို အသုံးပြုနိုင်သောကြောင့် ဖြစ်ပါသည်။)"
+          },
+          {
+            no: 14,
+            qEn: "If you were an AI scientist, what kind of AI machine would you like to invent?",
+            qMm: "သင်သာ AI သိပ္ပံပညာရှင်တစ်ဦး ဖြစ်ခဲ့မည်ဆိုလျှင် မည်သို့သော AI စက်ပစ္စည်းမျိုးကို တီထွင်လိုသနည်း။",
+            aEn: "Accept any relevant answer. (Sample: If I were an AI scientist, I would like to invent an AI medical robot that can detect and cure serious diseases early.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - ကျွန်ုပ်သာ AI သိပ္ပံပညာရှင်တစ်ဦး ဖြစ်ခဲ့မည်ဆိုလျှင် ပြင်းထန်သော ရောဂါများကို စောစီးစွာ ရှာဖွေကုသပေးနိုင်သည့် AI ဆေးဘက်ဆိုင်ရာ စက်ရုပ်တစ်ရုပ်ကို တီထွင်လိုပါသည်။)"
+          }
+        ]
+      },
+      {
+        id: "poem-2",
+        type: "poem",
+        shortLabel: "Poem 2",
+        badge: "POEM 2",
+        titleEn: "THE QUIET LIFE",
+        titleMm: "အေးချမ်းတိတ်ဆိတ်သော ဘဝ (ပြဋ္ဌာန်းကဗျာ - ၂)",
+        items: [
+          {
+            no: 1,
+            qEn: "What did the happy man possess in the first stanza?",
+            qMm: "ပထမ ကဗျာအပိုဒ်တွင် ပျော်ရွှင်သော လူသားသည် မည်သည့်အရာကို ပိုင်ဆိုင်ထားသနည်း။",
+            aEn: "In the first stanza, the happy man possessed a plot of land he had inherited from his grandfather.",
+            aMm: "ပထမ ကဗျာအပိုဒ်တွင် ပျော်ရွှင်သော လူသားသည် ၎င်း၏ အဘိုးထံမှ အမွေဆက်ခံရရှိထားသော မြေကွက်ငယ်တစ်ကွက်ကို ပိုင်ဆိုင်ထားပါသည်။"
+          },
+          {
+            no: 2,
+            qEn: "What things did the happy man get from his small piece of land?",
+            qMm: "ပျော်ရွှင်သော လူသားသည် ၎င်း၏ မြေကွက်ငယ်လေးမှ မည်သည့်အရာများကို ရရှိသနည်း။",
+            aEn: "From his small piece of land, the happy man got milk, bread, clothes, shade, and firewood.",
+            aMm: "ပျော်ရွှင်သော လူသားသည် ၎င်း၏ မြေကွက်ငယ်လေးမှ နွားနို့၊ ပေါင်မုန့်၊ အဝတ်အထည်၊ အရိပ်အာဝါသနှင့် ထင်းမီးတို့ကို ရရှိပါသည်။"
+          },
+          {
+            no: 3,
+            qEn: "Who can enjoy good health and find inner peace?",
+            qMm: "မည်သူတို့သည် ကျန်းမာရေးကောင်းမွန်မှုကို ခံစားရပြီး အတွင်းစိတ် အေးချမ်းမှုကို ရှာဖွေနိုင်သနည်း။",
+            aEn: "People who can relax by spending hours, days, and years can enjoy good health and find inner peace.",
+            aMm: "နာရီများ၊ နေ့ရက်များနှင့် နှစ်ကာလများကို အေးချမ်းသက်သာစွာ ကုန်ဆုံးနိုင်သူများသည် ကျန်းမာရေးကောင်းမွန်မှုကို ခံစားရပြီး အတွင်းစိတ် အေးချမ်းမှုကို ရှာဖွေနိုင်ကြသည်။"
+          },
+          {
+            no: 4,
+            qEn: "Why was the man able to get a sound sleep?",
+            qMm: "ထိုလူသည် အဘယ်ကြောင့် နှစ်နှစ်ခြိုက်ခြိုက် အိပ်ပျော်နိုင်ခဲ့သနည်း။",
+            aEn: "The man was able to get sound sleep because he knew how to balance work and recreation in life.",
+            aMm: "ထိုလူသည် ဘဝတွင် အလုပ်နှင့် အပန်းဖြေအနားယူမှုကို ဟန်ချက်ညီအောင် မည်သို့ နေထိုင်ရမည်ကို သိရှိသောကြောင့် နှစ်နှစ်ခြိုက်ခြိုက် အိပ်ပျော်နိုင်ခဲ့ခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 5,
+            qEn: "What kind of life did the man wish to live?",
+            qMm: "ထိုလူသည် မည်သို့သော ဘဝမျိုးဖြင့် နေထိုင်သွားလိုသနည်း။",
+            aEn: "The man wished to live a contented life with no anxiety whatsoever.",
+            aMm: "ထိုလူသည် စိုးရိမ်ပူပန်မှု တစ်စုံတစ်ရာမျှ မရှိဘဲ ရောင့်ရဲတင်းတိမ်သော ဘဝမျိုးဖြင့် နေထိုင်သွားလိုပါသည်။"
+          }
+        ]
+      },
+      {
+        id: "unit-7",
+        type: "unit",
+        shortLabel: "Unit 7",
+        badge: "UNIT 7",
+        titleEn: "POLLUTION: A HAZARD TO OUR ENVIRONMENT",
+        titleMm: "ညစ်ညမ်းမှု - ကျွန်ုပ်တို့ ပတ်ဝန်းကျင်အတွက် အန္တရာယ်တစ်ခု",
+        items: [
+          {
+            no: 1,
+            qEn: "Why are people experiencing hazardous environmental conditions?",
+            qMm: "လူသားများသည် အန္တရာယ်ရှိသော သဘာဝပတ်ဝန်းကျင် အခြေအနေများကို အဘယ်ကြောင့် ကြုံတွေ့ခံစားနေရသနည်း။",
+            aEn: "People are experiencing hazardous environmental conditions because they are inhaling polluted air, drinking impure water, and consuming contaminated foods now.",
+            aMm: "လူသားများသည် ယခုအခါ ညစ်ညမ်းသော လေကို ရှူရှိုက်နေရခြင်း၊ မသန့်ရှင်းသော ရေကို သောက်သုံးနေရခြင်းနှင့် အဆိပ်အတောက် ညစ်ညမ်းမှုပါသော အစားအစာများကို စားသုံးနေရခြင်းတို့ကြောင့် အန္တရာယ်ရှိသော သဘာဝပတ်ဝန်းကျင် အခြေအနေများကို ကြုံတွေ့ခံစားနေရခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 2,
+            qEn: "What is the result of the rise in the amount of greenhouse gases?",
+            qMm: "ဖန်လုံအိမ်ဓာတ်ငွေ့ ပမာဏ မြင့်တက်လာခြင်း၏ အကျိုးဆက်မှာ အဘယ်နည်း။",
+            aEn: "The result of the rise in the amount of greenhouse gases is that it makes the planet warmer.",
+            aMm: "ဖန်လုံအိမ်ဓာတ်ငွေ့ ပမာဏ မြင့်တက်လာခြင်း၏ အကျိုးဆက်မှာ ကမ္ဘာဂြိုဟ်ကို ပိုမိုပူနွေးလာစေခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 3,
+            qEn: "What are some sources of air pollution?",
+            qMm: "လေထုညစ်ညမ်းမှုကို ဖြစ်စေသော အရင်းအမြစ် အချို့မှာ အဘယ်နည်း။",
+            aEn: "Some sources of air pollution are human activities such as fuel burning, logging, and natural events such as wildfires and volcanic eruptions.",
+            aMm: "လေထုညစ်ညမ်းမှုကို ဖြစ်စေသော အရင်းအမြစ် အချို့မှာ လောင်စာဆီလောင်ကျွမ်းစေခြင်း၊ သစ်ခုတ်ခြင်းကဲ့သို့သော လူသားတို့၏ လုပ်ဆောင်ချက်များနှင့် တောမီးလောင်ခြင်း၊ မီးတောင်ပေါက်ကွဲခြင်းကဲ့သို့သော သဘာဝဖြစ်စဉ်များ ဖြစ်ကြသည်။"
+          },
+          {
+            no: 4,
+            qEn: "What is the function of the ozone layer?",
+            qMm: "အိုဇုန်းလွှာ၏ လုပ်ငန်းဆောင်တာမှာ အဘယ်နည်း။",
+            aEn: "The function of the ozone layer is to protect the earth from the harmful ultraviolet rays of the sun.",
+            aMm: "အိုဇုန်းလွှာ၏ လုပ်ငန်းဆောင်တာမှာ နေမှလာသော အန္တရာယ်ရှိသည့် ခရမ်းလွန်ရောင်ခြည်များမှ ကမ္ဘာမြေကို ကာကွယ်ပေးရန် ဖြစ်သည်။"
+          },
+          {
+            no: 5,
+            qEn: "How does water pollution occur?",
+            qMm: "ရေထုညစ်ညမ်းမှုသည် မည်သို့ ဖြစ်ပေါ်လာသနည်း။",
+            aEn: "Water pollution occurs when mining waste, agricultural and industrial runoff, and human and animal waste are dumped into water bodies such as lakes, rivers, seas, and oceans.",
+            aMm: "သတ္တုတွင်း စွန့်ပစ်ပစ္စည်းများ၊ စိုက်ပျိုးရေးနှင့် စက်မှုလုပ်ငန်း စွန့်ပစ်ရေဆိုးများနှင့် လူနှင့် တိရစ္ဆာန် စွန့်ပစ်အညစ်အကြေးများကို ရေကန်၊ မြစ်၊ ပင်လယ်နှင့် သမုဒ္ဒရာကဲ့သို့သော ရေပြင်များထဲသို့ စွန့်ပစ်သည့်အခါ ရေထုညစ်ညမ်းမှု ဖြစ်ပေါ်လာသည်။"
+          },
+          {
+            no: 6,
+            qEn: "Why is the fertility of the earth's soil being degraded?",
+            qMm: "ကမ္ဘာ့မြေဆီလွှာ၏ မြေဩဇာကောင်းမွန်မှုသည် အဘယ်ကြောင့် လျော့နည်းပျက်စီးနေရသနည်း။",
+            aEn: "The fertility of the earth's soil is being degraded because of the excessive use of fertilizers and pesticides in agriculture and disposing of the chemical wastes from the factories.",
+            aMm: "စိုက်ပျိုးရေးလုပ်ငန်းတွင် ဓာတ်မြေဩဇာနှင့် ပိုးသတ်ဆေးများ အလွန်အကျွံ အသုံးပြုခြင်းနှင့် စက်ရုံများမှ ဓာတုစွန့်ပစ်ပစ္စည်းများကို စွန့်ပစ်ခြင်းတို့ကြောင့် ကမ္ဘာ့မြေဆီလွှာ၏ မြေဩဇာကောင်းမွန်မှု လျော့နည်းပျက်စီးနေရခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 7,
+            qEn: "How does our body respond to loud noise?",
+            qMm: "ကျယ်လောင်သော ဆူညံသံများအပေါ် ကျွန်ုပ်တို့၏ ခန္ဓာကိုယ်က မည်သို့ တုံ့ပြန်သနည်း။",
+            aEn: "Our body responds to loud noise in a way that heartbeat and respiration accelerate, blood vessels constrict, the skin pales, and muscles tense.",
+            aMm: "ကျယ်လောင်သော ဆူညံသံများကြောင့် နှလုံးခုန်နှုန်းနှင့် အသက်ရှူနှုန်း မြန်ဆန်လာခြင်း၊ သွေးကြောများ ကျဉ်းမြောင်းလာခြင်း၊ အရေပြား ဖြူဖျော့လာခြင်းနှင့် ကြွက်သားများ တောင့်တင်းလာခြင်းတို့ဖြင့် ကျွန်ုပ်တို့၏ ခန္ဓာကိုယ်က တုံ့ပြန်ပါသည်။"
+          },
+          {
+            no: 8,
+            qEn: "Which animals are active during night time? What are they called?",
+            qMm: "မည်သည့်တိရစ္ဆာန်များသည် ညအချိန်တွင် ကျက်စားလှုပ်ရှားကြသနည်း။ ၎င်းတို့ကို မည်သို့ ခေါ်သနည်း။",
+            aEn: "Leopards, cats, snakes, bats, and owls are active during nighttime. They are called nocturnal.",
+            aMm: "ကျားသစ်များ၊ ကြောင်များ၊ မြွေများ၊ လင်းနို့များနှင့် ဇီးကွက်များသည် ညအချိန်တွင် ကျက်စားလှုပ်ရှားကြသည်။ ၎င်းတို့ကို ညကျက်စားသတ္တဝါများ (nocturnal) ဟု ခေါ်သည်။"
+          },
+          {
+            no: 9,
+            qEn: "Mention two possible solutions to reduce the effects of environmental pollution.",
+            qMm: "သဘာဝပတ်ဝန်းကျင် ညစ်ညမ်းမှု၏ ဆိုးကျိုးသက်ရောက်မှုများကို လျှော့ချရန် ဖြစ်နိုင်ခြေရှိသော ဖြေရှင်းနည်း နှစ်ခုကို ဖော်ပြပါ။",
+            aEn: "To reduce the effects of environmental pollution, people should reduce the use of fossil fuels and promote the use of friendly sources of energy, like the sun, wind, and water.",
+            aMm: "သဘာဝပတ်ဝန်းကျင် ညစ်ညမ်းမှု၏ ဆိုးကျိုးများကို လျှော့ချရန် လူသားများသည် ကျောက်ဖြစ်ရုပ်ကြွင်း လောင်စာများ အသုံးပြုမှုကို လျှော့ချသင့်ပြီး နေ၊ လေနှင့် ရေကဲ့သို့သော သဘာဝပတ်ဝန်းကျင်နှင့် သဟဇာတဖြစ်သည့် စွမ်းအင်အရင်းအမြစ်များ အသုံးပြုမှုကို မြှင့်တင်သင့်သည်။"
+          },
+          {
+            no: 10,
+            qEn: "What can happen if we do not do something to combat pollution?",
+            qMm: "ညစ်ညမ်းမှုကို တိုက်ဖျက်ရန် တစ်စုံတစ်ရာ မလုပ်ဆောင်ပါက မည်သို့ ဖြစ်လာနိုင်သနည်း။",
+            aEn: "If we do not do something to combat pollution, we will face dire consequences of it.",
+            aMm: "ညစ်ညမ်းမှုကို တိုက်ဖျက်ရန် တစ်စုံတစ်ရာ မလုပ်ဆောင်ပါက ၎င်း၏ ဆိုးရွားပြင်းထန်သော အကျိုးဆက်များကို ကျွန်ုပ်တို့ ရင်ဆိုင်ကြုံတွေ့ရမည် ဖြစ်သည်။"
+          }
+        ]
+      },
+      {
+        id: "unit-8",
+        type: "unit",
+        shortLabel: "Unit 8",
+        badge: "UNIT 8",
+        titleEn: "RENEWABLE ENERGY",
+        titleMm: "ပြန်လည်ပြည့်ဖြိုးမြဲ စွမ်းအင်",
+        items: [
+          {
+            no: 1,
+            qEn: "What are examples of fossil fuels and what are they used for?",
+            qMm: "ကျောက်ဖြစ်ရုပ်ကြွင်း လောင်စာ (fossil fuels) နမူနာများမှာ အဘယ်နည်း၊ ၎င်းတို့ကို မည်သည့်အရာများအတွက် အသုံးပြုကြသနည်း။",
+            aEn: "Examples of fossil fuels are coal, oil, and gas, and we use them for our cars, trains, planes, machines, appliances, and many other energy-consuming vehicles and devices.",
+            aMm: "ကျောက်ဖြစ်ရုပ်ကြွင်း လောင်စာ နမူနာများမှာ ကျောက်မီးသွေး၊ ရေနံနှင့် သဘာဝဓာတ်ငွေ့တို့ ဖြစ်ကြပြီး ၎င်းတို့ကို ကား၊ ရထား၊ လေယာဉ်၊ စက်ပစ္စည်း၊ အိမ်သုံးလျှပ်စစ်ပစ္စည်းများနှင့် အခြားစွမ်းအင်သုံး ယာဉ်နှင့် ကိရိယာများစွာအတွက် အသုံးပြုကြသည်။"
+          },
+          {
+            no: 2,
+            qEn: "Why is it essential for us to use renewable energy instead of burning fossil fuels?",
+            qMm: "ကျောက်ဖြစ်ရုပ်ကြွင်း လောင်စာများကို လောင်ကျွမ်းစေမည့်အစား ပြန်လည်ပြည့်ဖြိုးမြဲ စွမ်းအင်ကို အသုံးပြုရန် ကျွန်ုပ်တို့အတွက် အဘယ်ကြောင့် မရှိမဖြစ် အရေးကြီးသနည်း။",
+            aEn: "It is essential for us to use renewable energy instead of burning fossil fuels because the Earth is running out of fossil fuels, which means that there is a need for alternative sources of energy for use on a scale.",
+            aMm: "ကမ္ဘာမြေပေါ်တွင် ကျောက်ဖြစ်ရုပ်ကြွင်း လောင်စာများ ကုန်ခန်းလာပြီဖြစ်ရာ အတိုင်းအတာတစ်ခုအထိ ကျယ်ကျယ်ပြန့်ပြန့် အသုံးပြုနိုင်မည့် အခြားအစားထိုး စွမ်းအင်အရင်းအမြစ်များ လိုအပ်လာသောကြောင့် ကျောက်ဖြစ်ရုပ်ကြွင်း လောင်စာများ လောင်ကျွမ်းစေမည့်အစား ပြန်လည်ပြည့်ဖြိုးမြဲ စွမ်းအင်ကို အသုံးပြုရန် မရှိမဖြစ် အရေးကြီးပါသည်။"
+          },
+          {
+            no: 3,
+            qEn: "What are the two benefits of using renewable energy?",
+            qMm: "ပြန်လည်ပြည့်ဖြိုးမြဲ စွမ်းအင်ကို အသုံးပြုခြင်း၏ အကျိုးကျေးဇူး နှစ်ခုမှာ အဘယ်နည်း။",
+            aEn: "The two benefits of renewable energy are that these energy sources can never run out or are inexhaustible and they can be recovered or produced without causing CO2 emissions, air pollution, and global warming.",
+            aMm: "ပြန်လည်ပြည့်ဖြိုးမြဲ စွမ်းအင်၏ အကျိုးကျေးဇူး နှစ်ခုမှာ ဤစွမ်းအင်အရင်းအမြစ်များသည် မည်သည့်အခါမျှ ကုန်ခန်းသွားခြင်းမရှိခြင်း (အကန့်အသတ်မရှိ ရရှိနိုင်ခြင်း) နှင့် ကာဗွန်ဒိုင်အောက်ဆိုဒ် ဓာတ်ငွေ့ထုတ်လွှတ်မှု၊ လေထုညစ်ညမ်းမှုနှင့် ကမ္ဘာကြီးပူနွေးလာမှုတို့ကို မဖြစ်ပေါ်စေဘဲ ပြန်လည်ရယူ ထုတ်လုပ်နိုင်ခြင်းတို့ ဖြစ်ကြသည်။"
+          },
+          {
+            no: 4,
+            qEn: "What are the drawbacks of using hydropower?",
+            qMm: "ရေအားလျှပ်စစ်စွမ်းအင် (hydropower) အသုံးပြုခြင်း၏ အားနည်းချက် (ဆိုးကျိုး) များမှာ အဘယ်နည်း။",
+            aEn: "The drawbacks of using hydropower are that water turbines can have a negative effect on aquatic wildlife, building hydropower dams causes land behind the dams to flood, and the costs of installing hydropower systems are high.",
+            aMm: "ရေအားလျှပ်စစ်စွမ်းအင် အသုံးပြုခြင်း၏ အားနည်းချက်များမှာ ရေအားတာဘိုင်များသည် ရေနေသတ္တဝါများအပေါ် ဆိုးကျိုးသက်ရောက်နိုင်ခြင်း၊ ရေအားလျှပ်စစ်ဆည်များ တည်ဆောက်ခြင်းကြောင့် ဆည်နောက်ဘက်ရှိ မြေယာများ ရေလွှမ်းမိုးခံရခြင်းနှင့် ရေအားလျှပ်စစ်စနစ်များ တပ်ဆင်စရိတ် ကြီးမြင့်ခြင်းတို့ ဖြစ်ကြသည်။"
+          },
+          {
+            no: 5,
+            qEn: "How is the process of creating wind power different from that of hydropower?",
+            qMm: "လေအားလျှပ်စစ်စွမ်းအင် ထုတ်လုပ်သည့် လုပ်ငန်းစဉ်သည် ရေအားလျှပ်စစ်စွမ်းအင် ထုတ်လုပ်ပုံနှင့် မည်သို့ ကွာခြားသနည်း။",
+            aEn: "Unlike hydropower, the process of creating wind power is relatively cheap and is considered one of the most affordable forms of energy today.",
+            aMm: "ရေအားလျှပ်စစ်နှင့် မတူဘဲ လေအားလျှပ်စစ်စွမ်းအင် ထုတ်လုပ်သည့် လုပ်ငန်းစဉ်သည် ကုန်ကျစရိတ် အတော်အသင့် သက်သာပြီး ယနေ့ခေတ်တွင် စရိတ်အသက်သာဆုံး စွမ်းအင်ပုံစံများထဲမှ တစ်ခုအဖြစ် သတ်မှတ်ခံထားရသည်။"
+          },
+          {
+            no: 6,
+            qEn: "How is electricity generated from the sun?",
+            qMm: "နေရောင်ခြည်မှ လျှပ်စစ်ဓာတ်အားကို မည်သို့ ထုတ်လုပ်သနည်း။",
+            aEn: "Electricity is generated from the sun when sunlight hits the photovoltaic cells on specially designed panels.",
+            aMm: "အထူးဒီဇိုင်းထုတ်ထားသော ဆိုလာပြားများပေါ်ရှိ နေရောင်ခြည်စွမ်းအင်သုံး ဆဲလ်များ (photovoltaic cells) ပေါ်သို့ နေရောင်ခြည် ကျရောက်သည့်အခါ နေမှ လျှပ်စစ်ဓာတ်အား ထွက်ပေါ်လာပါသည်။"
+          },
+          {
+            no: 7,
+            qEn: "What are the benefits of using solar energy for the environment?",
+            qMm: "သဘာဝပတ်ဝန်းကျင်အတွက် နေရောင်ခြည်စွမ်းအင် (solar energy) အသုံးပြုခြင်း၏ အကျိုးကျေးဇူးများမှာ အဘယ်နည်း။",
+            aEn: "The benefits of using solar energy for the environment are that it helps control air pollution, it causes no noise, and the sunlight is a renewable source that will not get used up.",
+            aMm: "သဘာဝပတ်ဝန်းကျင်အတွက် နေရောင်ခြည်စွမ်းအင် အသုံးပြုခြင်း၏ အကျိုးကျေးဇူးများမှာ လေထုညစ်ညမ်းမှုကို ထိန်းချုပ်ပေးနိုင်ခြင်း၊ ဆူညံသံ လုံးဝမဖြစ်ပေါ်စေခြင်းနှင့် နေရောင်ခြည်သည် ကုန်ခန်းသွားခြင်းမရှိသော ပြန်လည်ပြည့်ဖြိုးမြဲ အရင်းအမြစ် ဖြစ်ခြင်းတို့ ဖြစ်ကြသည်။"
+          },
+          {
+            no: 8,
+            qEn: "What is biomass?",
+            qMm: "ဇီဝလောင်စာ (biomass) ဟူသည် အဘယ်နည်း။",
+            aEn: "Biomass is made from dead plant and animal materials.",
+            aMm: "ဇီဝလောင်စာကို သေဆုံးဆွေးမြေ့သွားသော အပင်နှင့် တိရစ္ဆာန် အကြွင်းအကျန်ပစ္စည်းများမှ ပြုလုပ်ထားခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 9,
+            qEn: "How long does it take to form fossil fuels?",
+            qMm: "ကျောက်ဖြစ်ရုပ်ကြွင်း လောင်စာများ ဖြစ်ပေါ်လာရန် အချိန်မည်မျှ ကြာမြင့်သနည်း။",
+            aEn: "It takes hundreds of millions of years to form fossil fuels.",
+            aMm: "ကျောက်ဖြစ်ရုပ်ကြွင်း လောင်စာများ ဖြစ်ပေါ်လာရန် နှစ်သန်းပေါင်း ရာနှင့်ချီ၍ ကြာမြင့်ပါသည်။"
+          },
+          {
+            no: 10,
+            qEn: "Where can the most active geothermal resources be found?",
+            qMm: "အသက်ဝင်လှုပ်ရှားမှု အရှိဆုံး ဘူမိအပူစွမ်းအင် (geothermal) အရင်းအမြစ်များကို မည်သည့်နေရာတွင် တွေ့ရှိနိုင်သနည်း။",
+            aEn: "The most active geothermal resources can be found near volcanoes.",
+            aMm: "အသက်ဝင်လှုပ်ရှားမှု အရှိဆုံး ဘူမိအပူစွမ်းအင် အရင်းအမြစ်များကို မီးတောင်များအနီးတွင် တွေ့ရှိနိုင်ပါသည်။"
+          }
+        ]
+      },
+      {
+        id: "unit-9",
+        type: "unit",
+        shortLabel: "Unit 9",
+        badge: "UNIT 9",
+        titleEn: "HELEN KELLER (Part I, II & III)",
+        titleMm: "ဟယ်လင်ကဲလား (အပိုင်း ၁၊ ၂ နှင့် ၃)",
+        items: [
+          {
+            no: 1,
+            part: "Part I",
+            qEn: "Where and when was Helen Keller born?",
+            qMm: "ဟယ်လင်ကဲလားကို မည်သည့်နေရာနှင့် မည်သည့်အချိန်တွင် မွေးဖွားခဲ့သနည်း။",
+            aEn: "Helen Keller was born in Tuscumbia, Alabama, on 27th June 1880.",
+            aMm: "ဟယ်လင်ကဲလားကို ၁၈၈၀ ပြည့်နှစ်၊ ဇွန်လ ၂၇ ရက်နေ့တွင် အလာဘားမားပြည်နယ်၊ တပ်စ်ကမ်ဘီယာမြို့၌ မွေးဖွားခဲ့သည်။"
+          },
+          {
+            no: 2,
+            part: "Part I",
+            qEn: "What happened to Helen after her illness?",
+            qMm: "ဖျားနာပြီးနောက် ဟယ်လင် မည်သို့ ဖြစ်သွားခဲ့သနည်း။",
+            aEn: "Helen became blind and deaf after her illness.",
+            aMm: "ဖျားနာပြီးနောက် ဟယ်လင်သည် မျက်စိမမြင်၊ နားမကြား ဖြစ်သွားခဲ့သည်။"
+          },
+          {
+            no: 3,
+            part: "Part I",
+            qEn: "What did Helen do to other children?",
+            qMm: "ဟယ်လင်သည် အခြားကလေးများအပေါ် မည်သို့ ပြုမူခဲ့သနည်း။",
+            aEn: "Helen fought with other children and sometimes hurt them.",
+            aMm: "ဟယ်လင်သည် အခြားကလေးများနှင့် ရန်ဖြစ်လေ့ရှိပြီး တစ်ခါတစ်ရံ ၎င်းတို့ကို ထိခိုက်နာကျင်စေခဲ့သည်။"
+          },
+          {
+            no: 4,
+            part: "Part I",
+            qEn: "What did the director of the Perkins Institute for the Blind ask Annie Sullivan?",
+            qMm: "ပါကင်စ် မျက်မမြင်ကျောင်း၏ ညွှန်ကြားရေးမှူးက အန်နီဆူလီဗန်ကို မည်သို့ မေးမြန်းခဲ့သနည်း။",
+            aEn: "The director of the Perkins Institute for the Blind asked Annie Sullivan if she would like to become Helen's teacher.",
+            aMm: "ပါကင်စ် မျက်မမြင်ကျောင်း၏ ညွှန်ကြားရေးမှူးက အန်နီဆူလီဗန်အား ဟယ်လင်၏ ဆရာမ ဖြစ်လိုပါသလားဟု မေးမြန်းခဲ့သည်။"
+          },
+          {
+            no: 5,
+            part: "Part I",
+            qEn: "What did the director of the Institute think Annie could do?",
+            qMm: "ကျောင်း၏ ညွှန်ကြားရေးမှူးက အန်နီသည် မည်သည့်အရာကို လုပ်ဆောင်နိုင်မည်ဟု ထင်မြင်ခဲ့သနည်း။",
+            aEn: "The director of the Institute thought Annie could teach language to Helen.",
+            aMm: "ကျောင်း၏ ညွှန်ကြားရေးမှူးက အန်နီသည် ဟယ်လင်အား ဘာသာစကား သင်ကြားပေးနိုင်လိမ့်မည်ဟု ထင်မြင်ခဲ့သည်။"
+          },
+          {
+            no: 6,
+            part: "Part II",
+            qEn: "What made Annie feel excited?",
+            qMm: "မည်သည့်အရာက အန်နီကို စိတ်လှုပ်ရှား တက်ကြွစေခဲ့သနည်း။",
+            aEn: "The idea of teaching a deaf-blind child made Annie feel excited.",
+            aMm: "နားမကြား မျက်မမြင် ကလေးတစ်ဦးကို စာသင်ကြားပေးရမည့် အတွေးက အန်နီကို စိတ်လှုပ်ရှား တက်ကြွစေခဲ့သည်။"
+          },
+          {
+            no: 7,
+            part: "Part II",
+            qEn: "What did Helen do to Annie's suitcase?",
+            qMm: "ဟယ်လင်သည် အန်နီ၏ ခရီးဆောင်လက်ဆွဲအိတ်ကို မည်သို့ ပြုလုပ်ခဲ့သနည်း။",
+            aEn: "Helen grabbed Annie's suitcase and immediately pulled everything out of it.",
+            aMm: "ဟယ်လင်သည် အန်နီ၏ ခရီးဆောင်လက်ဆွဲအိတ်ကို ဆွဲယူပြီး အထဲရှိ ပစ္စည်းအားလုံးကို ချက်ချင်း ဆွဲထုတ်ပစ်ခဲ့သည်။"
+          },
+          {
+            no: 8,
+            part: "Part II",
+            qEn: "How did Annie teach Helen language?",
+            qMm: "အန်နီသည် ဟယ်လင်ကို ဘာသာစကား မည်သို့ သင်ကြားပေးခဲ့သနည်း။",
+            aEn: "Annie taught Helen language by spelling into Helen's hand, using a special alphabet.",
+            aMm: "အန်နီသည် အထူးအက္ခရာစနစ်ကို အသုံးပြု၍ ဟယ်လင်၏ လက်ဖဝါးပေါ်တွင် စာလုံးပေါင်းရေးပြခြင်းဖြင့် ဘာသာစကား သင်ကြားပေးခဲ့သည်။"
+          },
+          {
+            no: 9,
+            part: "Part II",
+            qEn: "According to the author, what does language mean to Helen?",
+            qMm: "စာရေးသူ၏ အဆိုအရ ဟယ်လင်အတွက် ဘာသာစကားသည် မည်သည့်အရာကို ဆိုလိုသနည်း။",
+            aEn: "According to the author, language means the door to the world for Helen.",
+            aMm: "စာရေးသူ၏ အဆိုအရ ဟယ်လင်အတွက် ဘာသာစကားသည် ကမ္ဘာကြီးဆီသို့ ဖွင့်လှစ်ပေးသော တံခါးပေါက် ဖြစ်သည်။"
+          },
+          {
+            no: 10,
+            part: "Part II",
+            qEn: "Why did Annie want the Kellers to leave her alone with Helen?",
+            qMm: "အန်နီသည် ကဲလားမိသားစုအား သူမနှင့် ဟယ်လင်တို့ နှစ်ဦးတည်း ထားခဲ့ပေးရန် အဘယ်ကြောင့် တောင်းဆိုခဲ့သနည်း။",
+            aEn: "Annie wanted the Kellers to leave her alone with Helen because she could not teach her anything if they just let her do whatever she wanted.",
+            aMm: "မိဘများက ဟယ်လင်အား သူမလုပ်ချင်ရာ လုပ်ခွင့်ပေးထားမည်ဆိုပါက အန်နီအနေဖြင့် မည်သည့်အရာကိုမျှ သင်ကြားပေးနိုင်မည် မဟုတ်သောကြောင့် ဟယ်လင်နှင့် သူမကို နှစ်ဦးတည်း ထားခဲ့ပေးရန် တောင်းဆိုခဲ့ခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 11,
+            part: "Part III",
+            qEn: "Where did Annie want to live with Helen? Why?",
+            qMm: "အန်နီသည် ဟယ်လင်နှင့်အတူ မည်သည့်နေရာတွင် နေထိုင်လိုသနည်း။ အဘယ်ကြောင့်နည်း။",
+            aEn: "Annie wanted to live with Helen in the guesthouse in the Kellers' garden because she wanted Helen to depend on her for her food, her clothes, everything.",
+            aMm: "ဟယ်လင်သည် အစားအစာ၊ အဝတ်အစားနှင့် အရာရာတိုင်းအတွက် သူမအပေါ်တွင်သာ မှီခိုအားထားစေလိုသောကြောင့် အန်နီသည် ကဲလားမိသားစု၏ ဥယျာဉ်ထဲရှိ ဧည့်ဂေဟာတွင် ဟယ်လင်နှင့်အတူ နေထိုင်လိုခဲ့ခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 12,
+            part: "Part III",
+            qEn: "What does Helen's first word 'Wah-Wah' mean?",
+            qMm: "ဟယ်လင်၏ ပထမဆုံး စကားလုံးဖြစ်သော 'Wah-Wah' သည် မည်သို့ အဓိပ္ပာယ်ရသနည်း။",
+            aEn: "Helen's first word 'Wah-Wah' means 'water'.",
+            aMm: "ဟယ်လင်၏ ပထမဆုံး စကားလုံးဖြစ်သော 'Wah-Wah' သည် 'ရေ' (water) ဟု အဓိပ္ပာယ်ရသည်။"
+          },
+          {
+            no: 13,
+            part: "Part III",
+            qEn: "Why does the author say \"The world was hers\"?",
+            qMm: "စာရေးသူက \"ကမ္ဘာကြီးသည် သူမ၏ အပိုင်ဖြစ်သွားပြီ\" (\"The world was hers\") ဟု အဘယ်ကြောင့် ဆိုရသနည်း။",
+            aEn: "The author says \"The world was hers\" because Helen had a key to language.",
+            aMm: "ဟယ်လင်သည် ဘာသာစကား၏ သော့ချက်ကို ရရှိသွားပြီ ဖြစ်သောကြောင့် စာရေးသူက \"ကမ္ဘာကြီးသည် သူမ၏ အပိုင်ဖြစ်သွားပြီ\" ဟု ဆိုရခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 14,
+            part: "Part III",
+            qEn: "What was Helen able to do later?",
+            qMm: "နောက်ပိုင်းတွင် ဟယ်လင်သည် မည်သည့်အရာများကို လုပ်ဆောင်နိုင်ခဲ့သနည်း။",
+            aEn: "Helen was able to speak, read, and write later.",
+            aMm: "နောက်ပိုင်းတွင် ဟယ်လင်သည် စကားပြောခြင်း၊ စာဖတ်ခြင်းနှင့် စာရေးခြင်းတို့ကို လုပ်ဆောင်နိုင်ခဲ့သည်။"
+          },
+          {
+            no: 15,
+            part: "Part III",
+            qEn: "Do you think it would be easy to teach language to a blind and deaf person? Why?",
+            qMm: "မျက်မမြင် နားမကြားသူ တစ်ဦးအား ဘာသာစကား သင်ကြားပေးရန် လွယ်ကူမည်ဟု သင်ထင်ပါသလား။ အဘယ်ကြောင့်နည်း။",
+            aEn: "Accept any relevant answer. (Sample answer: I don't think so because it is hard to teach language to a blind and deaf person.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - မျက်မမြင် နားမကြားသူ တစ်ဦးအား ဘာသာစကား သင်ကြားပေးရန် အလွန်ခက်ခဲသောကြောင့် လွယ်ကူမည်ဟု ကျွန်ုပ်မထင်ပါ။)"
+          }
+        ]
+      },
+      {
+        id: "poem-3",
+        type: "poem",
+        shortLabel: "Poem 3",
+        badge: "POEM 3",
+        titleEn: "THE ROAD NOT TAKEN",
+        titleMm: "မလျှောက်ခဲ့သော လမ်း (ပြဋ္ဌာန်းကဗျာ - ၃)",
+        items: [
+          {
+            no: 1,
+            qEn: "How many stanzas are there in the poem? How many lines are there in each stanza?",
+            qMm: "ဤကဗျာတွင် ကဗျာအပိုဒ် ဘယ်နှစ်ပိုဒ် ပါရှိသနည်း။ အပိုဒ်တစ်ပိုဒ်စီတွင် စာကြောင်း ဘယ်နှစ်ကြောင်းစီ ပါရှိသနည်း။",
+            aEn: "There are four stanzas, and each stanza consists of five lines in the poem.",
+            aMm: "ဤကဗျာတွင် ကဗျာအပိုဒ် လေးပိုဒ် ပါရှိပြီး အပိုဒ်တစ်ပိုဒ်စီတွင် စာကြောင်း ငါးကြောင်းစီ ပါဝင်ပါသည်။"
+          },
+          {
+            no: 2,
+            qEn: "How many roads are mentioned in the poem? What is the poet's dilemma?",
+            qMm: "ကဗျာထဲတွင် လမ်းဘယ်နှစ်လမ်း အကြောင်း ဖော်ပြထားသနည်း။ ကဗျာဆရာ၏ ဝေခွဲမရဖြစ်မှု (dilemma) ကား အဘယ်နည်း။",
+            aEn: "Two roads are mentioned in the poem. The poet's dilemma is that he does not know which road to choose to move forward.",
+            aMm: "ကဗျာထဲတွင် လမ်းနှစ်လမ်းအကြောင်း ဖော်ပြထားသည်။ ကဗျာဆရာ၏ ဝေခွဲမရဖြစ်မှုမှာ ရှေ့ဆက်လျှောက်လှမ်းရန် မည်သည့်လမ်းကို ရွေးချယ်ရမည်မှန်း မသိခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 3,
+            qEn: "Where did these roads diverge?",
+            qMm: "ဤလမ်းနှစ်သွယ်သည် မည်သည့်နေရာတွင် ခွဲထွက်သွားသနည်း။",
+            aEn: "These two roads diverged in a yellow wood.",
+            aMm: "ဤလမ်းနှစ်သွယ်သည် ရွက်ဝါတောအုပ်တစ်ခုအတွင်း၌ ခွဲထွက်သွားပါသည်။"
+          },
+          {
+            no: 4,
+            qEn: "Which road did the poet take? Why?",
+            qMm: "ကဗျာဆရာသည် မည်သည့်လမ်းကို ရွေးချယ်လျှောက်လှမ်းခဲ့သနည်း။ အဘယ်ကြောင့်နည်း။",
+            aEn: "The poet took the road that was just as fair and appeared to have a better claim because it was grassy and wanted wear.",
+            aMm: "အခြားလမ်းနည်းတူ သာယာလှပပြီး မြက်ပင်များထူထပ်ကာ လူသွားလူလာနည်းပါးပုံရသဖြင့် ပိုမိုသင့်လျော်ပုံပေါ်သော လမ်းကို ကဗျာဆရာ ရွေးချယ်လျှောက်လှမ်းခဲ့သည်။"
+          },
+          {
+            no: 5,
+            qEn: "What is the connotative meaning of the word 'road' used in the poem?",
+            qMm: "ကဗျာထဲတွင် သုံးနှုန်းထားသော 'road' (လမ်း) ဟူသော စကားလုံး၏ တင်စားအဓိပ္ပာယ် (connotative meaning) မှာ အဘယ်နည်း။",
+            aEn: "The connotative meaning of the word 'road' used in the poem means 'life and choices one has to make in life'.",
+            aMm: "ကဗျာထဲတွင် သုံးနှုန်းထားသော 'road' ဟူသော စကားလုံး၏ တင်စားအဓိပ္ပာယ်မှာ 'ဘဝနှင့် ဘဝတွင် လူတစ်ဦး ရွေးချယ်ရမည့် ရွေးချယ်မှုများ' ဟု အဓိပ္ပာယ်ရသည်။"
+          },
+          {
+            no: 6,
+            qEn: "How did the poet know that the road was less traveled by?",
+            qMm: "ထိုလမ်းသည် လူအသွားအလာ နည်းပါးသော လမ်းဖြစ်ကြောင်း ကဗျာဆရာ မည်သို့ သိရှိခဲ့သနည်း။",
+            aEn: "The poet knew that the road was less traveled by because no step had trodden it black.",
+            aMm: "မည်သူ၏ ခြေရာကမျှ သစ်ရွက်ကြွေများကို မည်းညစ်သွားအောင် နင်းလျှောက်ထားခြင်း မရှိသောကြောင့် ထိုလမ်းသည် လူအသွားအလာ နည်းပါးသော လမ်းဖြစ်ကြောင်း ကဗျာဆရာ သိရှိခဲ့သည်။"
+          },
+          {
+            no: 7,
+            qEn: "What is the message of the poet in 'The Road Not Taken'?",
+            qMm: "'The Road Not Taken' ကဗျာတွင် ကဗျာဆရာ ပေးလိုသော သတင်းစကားမှာ အဘယ်နည်း။",
+            aEn: "The message of the poet is that people are more inclined to justify their past choices even when justification is unnecessary.",
+            aMm: "ကဗျာဆရာ ပေးလိုသော သတင်းစကားမှာ လူတို့သည် အကြောင်းပြချက်ပေးရန် မလိုအပ်သည့်တိုင် မိမိတို့၏ အတိတ်က ရွေးချယ်မှုများ မှန်ကန်ကြောင်း ဖြေရှင်းချက်ပေးလိုစိတ် ပိုများတတ်ကြသည် ဟူ၍ ဖြစ်သည်။"
+          }
+        ]
+      },
+      {
+        id: "unit-10",
+        type: "unit",
+        shortLabel: "Unit 10",
+        badge: "UNIT 10",
+        titleEn: "WHY IMPROVE COMMUNICATION SKILLS?",
+        titleMm: "ဆက်သွယ်ပြောဆိုမှု စွမ်းရည်ကို အဘယ်ကြောင့် မြှင့်တင်သင့်သနည်း",
+        items: [
+          {
+            no: 1,
+            qEn: "What is the purpose of using indirectness in communication?",
+            qMm: "ဆက်သွယ်ပြောဆိုရာတွင် သွယ်ဝိုက်ပြောဆိုခြင်း (indirectness) ကို အသုံးပြုရခြင်း၏ ရည်ရွယ်ချက်မှာ အဘယ်နည်း။",
+            aEn: "The purpose of using indirectness in communication is to communicate different shades of meaning including the opposite of what is said.",
+            aMm: "ဆက်သွယ်ပြောဆိုရာတွင် သွယ်ဝိုက်ပြောဆိုခြင်းကို အသုံးပြုရခြင်း၏ ရည်ရွယ်ချက်မှာ ပြောလိုက်သည့် စကား၏ ဆန့်ကျင်ဘက်အဓိပ္ပာယ် အပါအဝင် မတူညီသော အဓိပ္ပာယ်အရိပ်အမြွက် အမျိုးမျိုးကို ဆက်သွယ်ပြောကြားရန် ဖြစ်သည်။"
+          },
+          {
+            no: 2,
+            qEn: "According to the passage, communication skills are regarded as a vital life skill in the 21st century. Give one reason for this statement.",
+            qMm: "စာပိုဒ်အရ ၂၁ ရာစုတွင် ဆက်သွယ်ပြောဆိုမှု စွမ်းရည်ကို မရှိမဖြစ် အရေးပါသော ဘဝကျွမ်းကျင်မှုတစ်ခုအဖြစ် သတ်မှတ်ထားသည်။ ဤအဆိုအတွက် အကြောင်းပြချက် တစ်ခုပေးပါ။",
+            aEn: "According to the passage, communication skills are regarded as a vital life skill in the 21st century because it would be extremely difficult to fulfill even our most basic needs and wants, as anyone who has had the experience of traveling in a foreign country whose language he or she does not know will attest to.",
+            aMm: "စာပိုဒ်အရ ဆက်သွယ်ပြောဆိုမှု စွမ်းရည်မရှိပါက ကျွန်ုပ်တို့၏ အခြေခံအကျဆုံး လိုအပ်ချက်နှင့် ဆန္ဒများကိုပင် ဖြည့်ဆည်းရန် အလွန်ခက်ခဲမည် ဖြစ်ကြောင်း မိမိဘာသာစကား နားမလည်သည့် နိုင်ငံခြားတိုင်းပြည်သို့ ခရီးသွားဖူးသူတိုင်း သက်သေထူနိုင်သောကြောင့် ၂၁ ရာစုတွင် ဆက်သွယ်ပြောဆိုမှု စွမ်းရည်ကို မရှိမဖြစ် ဘဝကျွမ်းကျင်မှုတစ်ခုအဖြစ် သတ်မှတ်ထားခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 3,
+            qEn: "Why are communication skills important in our social dealings?",
+            qMm: "ကျွန်ုပ်တို့၏ လူမှုဆက်ဆံရေး နယ်ပယ်တွင် ဆက်သွယ်ပြောဆိုမှု စွမ်းရည်သည် အဘယ်ကြောင့် အရေးကြီးသနည်း။",
+            aEn: "Communication skills are important in our social dealings because they can improve the relationship or worsen it.",
+            aMm: "ဆက်သွယ်ပြောဆိုမှု စွမ်းရည်သည် လူမှုဆက်ဆံရေးကို ပိုမိုကောင်းမွန်စေနိုင်သကဲ့သို့ ပိုမိုဆိုးရွားသွားစေနိုင်သောကြောင့် လူမှုဆက်ဆံရေး နယ်ပယ်တွင် အရေးကြီးပါသည်။"
+          },
+          {
+            no: 4,
+            qEn: "Why does a person with a higher position need more expertise in communication?",
+            qMm: "ရာထူးအဆင့်မြင့်သူ တစ်ဦးသည် ဆက်သွယ်ပြောဆိုမှုတွင် ကျွမ်းကျင်မှု ပိုမိုလိုအပ်ရခြင်းမှာ အဘယ်ကြောင့်နည်း။",
+            aEn: "A person with a higher position needs more expertise in communication as he or she has to interact with a wide spectrum of people, including those from other countries and cultures, in different situations.",
+            aMm: "ရာထူးအဆင့်မြင့်သူ တစ်ဦးသည် မတူညီသော အခြေအနေအမျိုးမျိုးတွင် အခြားနိုင်ငံနှင့် ယဉ်ကျေးမှုများမှ လူများအပါအဝင် နယ်ပယ်အသီးသီးမှ လူအမျိုးမျိုးနှင့် ဆက်ဆံပြောဆိုရသောကြောင့် ဆက်သွယ်ပြောဆိုမှုတွင် ကျွမ်းကျင်မှု ပိုမိုလိုအပ်ပါသည်။"
+          },
+          {
+            no: 5,
+            qEn: "How do most of the young people in cities spend their time?",
+            qMm: "မြို့ပြနေ လူငယ်အများစုသည် ၎င်းတို့၏ အချိန်များကို မည်သို့ ကုန်ဆုံးလေ့ရှိကြသနည်း။",
+            aEn: "Most of the young people in cities spend their time more with their cell phones playing games, and surfing the net, than talking with other people.",
+            aMm: "မြို့ပြနေ လူငယ်အများစုသည် အခြားသူများနှင့် စကားပြောဆိုခြင်းထက် လက်ကိုင်ဖုန်းများဖြင့် ဂိမ်းကစားခြင်းနှင့် အင်တာနက်အသုံးပြုခြင်းတို့ဖြင့်သာ အချိန်ကုန်ဆုံးလေ့ရှိကြသည်။"
+          },
+          {
+            no: 6,
+            qEn: "According to the writer, what are the two reasons why young people need to be trained?",
+            qMm: "စာရေးသူ၏ အဆိုအရ လူငယ်များကို လေ့ကျင့်သင်ကြားပေးရန် လိုအပ်သည့် အကြောင်းရင်း နှစ်ခုမှာ အဘယ်နည်း။",
+            aEn: "According to the writer, the two reasons why young people need to be trained are to overcome their shyness and reticence to talk with persons of different generations and to make appropriate use of the polite forms traditionally used in conversing with older persons and more formal contexts.",
+            aMm: "စာရေးသူ၏ အဆိုအရ လူငယ်များကို လေ့ကျင့်သင်ကြားပေးရန် လိုအပ်သည့် အကြောင်းရင်း နှစ်ခုမှာ မတူညီသော မျိုးဆက်များမှ လူများနှင့် စကားပြောဆိုရာတွင် ရှက်ရွံ့မှုနှင့် နှုတ်နည်းမှုတို့ကို ကျော်လွှားနိုင်ရန်နှင့် သက်ကြီးရွယ်အိုများနှင့် စကားပြောဆိုရာတွင်လည်းကောင်း၊ ပိုမိုတရားဝင်သော အခမ်းအနား အခြေအနေများတွင်လည်းကောင်း အစဉ်အလာအရ သုံးစွဲသည့် ယဉ်ကျေးသော အသုံးအနှုန်းများကို သင့်လျော်စွာ အသုံးပြုတတ်စေရန်တို့ ဖြစ်ကြသည်။"
+          },
+          {
+            no: 7,
+            qEn: "What is the best place to train young people to develop communication skills?",
+            qMm: "လူငယ်များအား ဆက်သွယ်ပြောဆိုမှု စွမ်းရည် ဖွံ့ဖြိုးတိုးတက်စေရန် လေ့ကျင့်ပေးဖို့ အကောင်းဆုံးနေရာမှာ မည်သည့်နေရာနည်း။",
+            aEn: "The best place to train young people to develop communication skills is the home.",
+            aMm: "လူငယ်များအား ဆက်သွယ်ပြောဆိုမှု စွမ်းရည် ဖွံ့ဖြိုးတိုးတက်စေရန် လေ့ကျင့်ပေးဖို့ အကောင်းဆုံးနေရာမှာ အိမ် ဖြစ်ပါသည်။"
+          },
+          {
+            no: 8,
+            qEn: "Why do parents need to talk with their children as often as possible?",
+            qMm: "မိဘများသည် ၎င်းတို့၏ သားသမီးများနှင့် တတ်နိုင်သမျှ မကြာခဏ စကားပြောဆိုရန် အဘယ်ကြောင့် လိုအပ်သနည်း။",
+            aEn: "Parents need to talk with their children as often as possible not only to stay connected with them but also to develop their language skills.",
+            aMm: "မိဘများသည် သားသမီးများနှင့် ရင်းနှီးချိတ်ဆက်မှု ရှိနေစေရန်သာမက ၎င်းတို့၏ ဘာသာစကား စွမ်းရည် ဖွံ့ဖြိုးတိုးတက်စေရန်အတွက်ပါ သားသမီးများနှင့် တတ်နိုင်သမျှ မကြာခဏ စကားပြောဆိုရန် လိုအပ်ပါသည်။"
+          },
+          {
+            no: 9,
+            qEn: "What are the advantages of parental talk?",
+            qMm: "မိဘများက သားသမီးများနှင့် စကားပြောဆိုခြင်း၏ အကျိုးကျေးဇူးများမှာ အဘယ်နည်း။",
+            aEn: "The advantages of parental talk are that children can enrich their stock of vocabulary and sentence patterns and at the same time, develop critical thinking, satisfy their curiosity about their surroundings and expand their knowledge about the world around them.",
+            aMm: "မိဘများက သားသမီးများနှင့် စကားပြောဆိုခြင်း၏ အကျိုးကျေးဇူးများမှာ ကလေးများအနေဖြင့် ဝေါဟာရနှင့် ဝါကျတည်ဆောက်ပုံ ကြွယ်ဝလာခြင်းနှင့် တစ်ပြိုင်နက်တည်းတွင် ဝေဖန်ပိုင်းခြား တွေးခေါ်နိုင်စွမ်း ဖွံ့ဖြိုးလာခြင်း၊ ပတ်ဝန်းကျင်အပေါ် စူးစမ်းလိုစိတ် ပြည့်ဝလာခြင်းနှင့် ကမ္ဘာလောကကြီးအကြောင်း ဗဟုသုတ တိုးပွားလာခြင်းတို့ ဖြစ်ကြသည်။"
+          },
+          {
+            no: 10,
+            qEn: "Why are we required to use polite language in talking with other people?",
+            qMm: "အခြားသူများနှင့် စကားပြောဆိုရာတွင် ယဉ်ကျေးသော ဘာသာစကားကို အသုံးပြုရန် အဘယ်ကြောင့် လိုအပ်သနည်း။",
+            aEn: "We are required to use polite language in talking with other people to show our regard for the audience and to create rapport.",
+            aMm: "နားထောင်သူ ပရိသတ်အပေါ် လေးစားမှုကို ပြသရန်နှင့် ရင်းနှီးနွေးထွေးသော ဆက်ဆံရေး တည်ဆောက်ရန်အတွက် အခြားသူများနှင့် စကားပြောဆိုရာတွင် ယဉ်ကျေးသော ဘာသာစကားကို အသုံးပြုရန် လိုအပ်ပါသည်။"
+          }
+        ]
+      },
+      {
+        id: "unit-11",
+        type: "unit",
+        shortLabel: "Unit 11",
+        badge: "UNIT 11",
+        titleEn: "A DAY'S WAIT",
+        titleMm: "တစ်နေ့တာ စောင့်ဆိုင်းခြင်း",
+        items: [
+          {
+            no: 1,
+            qEn: "What is the setting of the short story 'A Day's Wait'?",
+            qMm: "'A Day's Wait' ဝတ္ထုတို၏ ဇာတ်အိမ်တည်ရာ နေရာ (setting) မှာ အဘယ်နည်း။",
+            aEn: "The setting of the short story 'A Day's Wait' is in a room with open windows.",
+            aMm: "'A Day's Wait' ဝတ္ထုတို၏ ဇာတ်အိမ်တည်ရာ နေရာမှာ ပြတင်းပေါက်များ ဖွင့်ထားသော အခန်းတစ်ခန်းအတွင်း ဖြစ်သည်။"
+          },
+          {
+            no: 2,
+            qEn: "How did the boy look when his father saw him?",
+            qMm: "ဖခင်ဖြစ်သူ မြင်တွေ့လိုက်ချိန်တွင် ကောင်လေး၏ ပုံပန်းသွင်ပြင် မည်သို့ ရှိနေသနည်း။",
+            aEn: "The boy was shivering, and his face was white when his father saw him.",
+            aMm: "ဖခင်ဖြစ်သူ မြင်တွေ့လိုက်ချိန်တွင် ကောင်လေးသည် တုန်ယင်နေပြီး ၎င်း၏ မျက်နှာမှာ ဖြူဖျော့နေပါသည်။"
+          },
+          {
+            no: 3,
+            qEn: "How did the father know his son had a high temperature?",
+            qMm: "သားဖြစ်သူ ကိုယ်အပူချိန် မြင့်မားနေကြောင်း ဖခင်က မည်သို့ သိရှိခဲ့သနည်း။",
+            aEn: "The father knew his son had a high temperature by putting his hand on his forehead.",
+            aMm: "ဖခင်သည် သားဖြစ်သူ၏ နဖူးပေါ်သို့ လက်တင်ကြည့်ခြင်းဖြင့် ကိုယ်အပူချိန် မြင့်မားနေကြောင်း သိရှိခဲ့သည်။"
+          },
+          {
+            no: 4,
+            qEn: "What medicines did the doctor give to the boy?",
+            qMm: "ဆရာဝန်သည် ကောင်လေးအား မည်သည့်ဆေးဝါးများ ပေးခဲ့သနည်း။",
+            aEn: "The doctor gave the boy three different medicines: one was to bring down the fever, another a purgative, and the third to overcome an acid condition.",
+            aMm: "ဆရာဝန်သည် ကောင်လေးအား မတူညီသော ဆေးဝါး သုံးမျိုး ပေးခဲ့သည် - တစ်မျိုးမှာ အဖျားကျဆေး၊ နောက်တစ်မျိုးမှာ ဝမ်းနုတ်ဆေးနှင့် တတိယတစ်မျိုးမှာ အက်ဆစ်ဓာတ်လွန်ကဲမှုကို သက်သာစေသော ဆေးတို့ ဖြစ်ကြသည်။"
+          },
+          {
+            no: 5,
+            qEn: "Why didn't the boy follow what his father was reading to him?",
+            qMm: "ဖခင်ဖြစ်သူ ဖတ်ပြနေသော စာအကြောင်းကို ကောင်လေးသည် အဘယ်ကြောင့် အာရုံစိုက် နားမထောင်နိုင်ခဲ့သနည်း။",
+            aEn: "The boy didn't follow what his father was reading to him because he did not want his father to stay beside him.",
+            aMm: "ဖခင်ဖြစ်သူကို မိမိအနားတွင် မနေစေလိုသောကြောင့် ဖခင်ဖတ်ပြနေသော စာအကြောင်းကို ကောင်လေး အာရုံစိုက် နားမထောင်နိုင်ခဲ့ခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 6,
+            qEn: "Where did the father go when the boy was resting in bed?",
+            qMm: "ကောင်လေး အိပ်ရာထဲတွင် အနားယူနေစဉ် ဖခင်ဖြစ်သူ မည်သည့်နေရာသို့ သွားခဲ့သနည်း။",
+            aEn: "The father went hunting when the boy was resting in bed.",
+            aMm: "ကောင်လေး အိပ်ရာထဲတွင် အနားယူနေစဉ် ဖခင်ဖြစ်သူ အမဲလိုက်ရန် ထွက်သွားခဲ့သည်။"
+          },
+          {
+            no: 7,
+            qEn: "Why did the boy refuse to let anyone come into the room?",
+            qMm: "ကောင်လေးသည် အခန်းထဲသို့ မည်သူ့ကိုမျှ ဝင်ခွင့်မပြုရန် အဘယ်ကြောင့် ငြင်းဆန်ခဲ့သနည်း။",
+            aEn: "The boy refused to let anyone come into the room because he did not want them to get what he had or suffer like him.",
+            aMm: "မိမိခံစားနေရသော ရောဂါမျိုး အခြားသူများထံ ကူးစက်ခံစားရမည်ကို မလိုလားသောကြောင့် ကောင်လေးသည် အခန်းထဲသို့ မည်သူ့ကိုမျှ ဝင်ခွင့်မပြုရန် ငြင်းဆန်ခဲ့ခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 8,
+            qEn: "How did the father explain to his son about the two different thermometers?",
+            qMm: "မတူညီသော သာမိုမီတာ နှစ်မျိုးအကြောင်းကို ဖခင်က သားဖြစ်သူအား မည်သို့ ရှင်းပြခဲ့သနည်း။",
+            aEn: "The father explained to his son about the two different thermometers by telling the difference between the two kinds of thermometers - the different temperatures in Celsius and Fahrenheit.",
+            aMm: "စင်တီဂရိတ် (Celsius) နှင့် ဖာရင်ဟိုက် (Fahrenheit) အပူချိန် အတိုင်းအတာ မတူညီပုံ ခြားနားချက်ကို ပြောပြခြင်းဖြင့် မတူညီသော သာမိုမီတာ နှစ်မျိုးအကြောင်းကို ဖခင်က သားဖြစ်သူအား ရှင်းပြခဲ့သည်။"
+          },
+          {
+            no: 9,
+            qEn: "If you were in the place of the boy, how would you react?",
+            qMm: "သင်သာ ထိုကောင်လေးနေရာတွင် ရှိနေခဲ့မည်ဆိုလျှင် မည်သို့ တုံ့ပြန်မိမည်နည်း။",
+            aEn: "Accept any relevant answer. (Sample: If I were in the place of the boy, I would ask my father or the doctor about my temperature instead of keeping my fear to myself.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - ကျွန်ုပ်သာ ထိုကောင်လေးနေရာတွင် ရှိနေခဲ့မည်ဆိုလျှင် ကြောက်ရွံ့စိတ်ကို တစ်ဦးတည်း မျိုသိပ်မထားဘဲ ဖခင် သို့မဟုတ် ဆရာဝန်ကို ကိုယ်အပူချိန်အကြောင်း မေးမြန်းမိမည် ဖြစ်ပါသည်။)"
+          },
+          {
+            no: 10,
+            qEn: "What do you understand by the title of the story 'A Day's Wait'?",
+            qMm: "'A Day's Wait' ဟူသော ဝတ္ထုခေါင်းစဉ်ကို သင်မည်သို့ နားလည်သဘောပေါက်သနည်း။",
+            aEn: "The story's title 'A Day's Wait' is about the day when the boy spent waiting to die.",
+            aMm: "'A Day's Wait' ဟူသော ဝတ္ထုခေါင်းစဉ်မှာ ကောင်လေးသည် သေဆုံးရမည့်အချိန်ကို စောင့်ဆိုင်းရင်း ကုန်ဆုံးခဲ့ရသော တစ်နေ့တာအကြောင်း ဖြစ်ပါသည်။"
+          }
+        ]
+      },
+      {
+        id: "unit-12",
+        type: "unit",
+        shortLabel: "Unit 12",
+        badge: "UNIT 12",
+        titleEn: "INTERCULTURAL COMMUNICATION",
+        titleMm: "ယဉ်ကျေးမှုပေါင်းစုံ ဆက်သွယ်ပြောဆိုခြင်း",
+        items: [
+          {
+            no: 1,
+            qEn: "Why is intercultural communication important in the 21st Century World?",
+            qMm: "၂၁ ရာစု ကမ္ဘာကြီးတွင် ယဉ်ကျေးမှုပေါင်းစုံ ဆက်သွယ်ပြောဆိုခြင်း (intercultural communication) သည် အဘယ်ကြောင့် အရေးကြီးသနည်း။",
+            aEn: "Intercultural communication is important in the 21st Century World because there has been more contact among people who are from different religious, social, ethnic, and educational backgrounds.",
+            aMm: "၂၁ ရာစု ကမ္ဘာကြီးတွင် မတူညီသော ဘာသာရေး၊ လူမှုရေး၊ လူမျိုးရေးနှင့် ပညာရေး နောက်ခံအသီးသီးမှ လူများအကြား ထိတွေ့ဆက်ဆံမှု ပိုမိုများပြားလာသောကြောင့် ယဉ်ကျေးမှုပေါင်းစုံ ဆက်သွယ်ပြောဆိုခြင်းသည် အရေးကြီးပါသည်။"
+          },
+          {
+            no: 2,
+            qEn: "What is intercultural communication?",
+            qMm: "ယဉ်ကျေးမှုပေါင်းစုံ ဆက်သွယ်ပြောဆိုခြင်း (intercultural communication) ဟူသည် အဘယ်နည်း။",
+            aEn: "Intercultural communication is a discipline that studies communication across different cultures and social groups, or how culture affects communication.",
+            aMm: "ယဉ်ကျေးမှုပေါင်းစုံ ဆက်သွယ်ပြောဆိုခြင်းဆိုသည်မှာ မတူညီသော ယဉ်ကျေးမှုနှင့် လူမှုအုပ်စုများအကြား ဆက်သွယ်ပြောဆိုပုံ သို့မဟုတ် ယဉ်ကျေးမှုက ဆက်သွယ်ပြောဆိုမှုအပေါ် မည်သို့ အကျိုးသက်ရောက်ပုံကို လေ့လာသည့် ပညာရပ်နယ်ပယ်တစ်ခု ဖြစ်သည်။"
+          },
+          {
+            no: 3,
+            qEn: "Why did Japanese colleagues avoid saying 'no' directly to Megan when she asked for some suggestions on her lecture?",
+            qMm: "မီဂန် (Megan) က သူမ၏ ဟောပြောပို့ချချက်အပေါ် အကြံပြုချက်အချို့ တောင်းခံသည့်အခါ ဂျပန်လုပ်ဖော်ကိုင်ဖက်များသည် 'no' (မကောင်းဘူး/ငြင်းပယ်ခြင်း) ဟု တိုက်ရိုက်ပြောဆိုခြင်းကို အဘယ်ကြောင့် ရှောင်ရှားခဲ့ကြသနည်း။",
+            aEn: "Japanese colleagues avoided saying 'no' directly to Megan when she asked for some suggestions on her lecture because they felt that saying 'no' directly would make Megan embarrassed or even make her lose face.",
+            aMm: "မီဂန်ကို 'no' ဟု တိုက်ရိုက်ငြင်းပယ်ပြောဆိုလိုက်ပါက သူမကို ရှက်ရွံ့စေနိုင်သည် သို့မဟုတ် မျက်နှာပျက် အရှက်ရစေနိုင်သည်ဟု ဂျပန်လုပ်ဖော်ကိုင်ဖက်များက ခံစားမိသောကြောင့် တိုက်ရိုက်ပြောဆိုခြင်းကို ရှောင်ရှားခဲ့ကြခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 4,
+            qEn: "Why was Jose hesitant to respond to Emma's request for a date?",
+            qMm: "အမ်မာ (Emma) ၏ ချိန်းတွေ့ရန် တောင်းဆိုမှုကို ဟိုဆေး (Jose) က တုံ့ပြန်ရန် အဘယ်ကြောင့် တွန့်ဆုတ်နေခဲ့သနည်း။",
+            aEn: "Jose was hesitant to respond to Emma's request for a date because in his homeland Brazil, it is unusual for a woman to start asking for a date.",
+            aMm: "ဟိုဆေး၏ မွေးရပ်မြေ ဘရာဇီးနိုင်ငံတွင် အမျိုးသမီးတစ်ဦးက စတင်၍ ချိန်းတွေ့ရန် တောင်းဆိုခြင်းသည် ထုံးစံမရှိသော အရာဖြစ်သောကြောင့် အမ်မာ၏ တောင်းဆိုမှုကို တုံ့ပြန်ရန် တွန့်ဆုတ်နေခဲ့ခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 5,
+            qEn: "Does the gesture 'holding up the index finger' mean the same in Italy and in the U.S? Why?",
+            qMm: "'လက်ညှိုးထောင်ပြသည့် ကိုယ်အမူအရာ' သည် အီတလီနိုင်ငံနှင့် အမေရိကန်ပြည်ထောင်စုတို့တွင် အဓိပ္ပာယ် တူညီပါသလား။ အဘယ်ကြောင့်နည်း။",
+            aEn: "The gesture 'holding up the index finger' does not mean the same in Italy and in the U.S. because in the U.S., it means \"We are No. 1\", while it is an offensive manner in Italy.",
+            aMm: "'လက်ညှိုးထောင်ပြသည့် ကိုယ်အမူအရာ' သည် အီတလီနှင့် အမေရိကန်တို့တွင် အဓိပ္ပာယ် မတူညီပါ။ အဘယ်ကြောင့်ဆိုသော် အမေရိကန်ပြည်ထောင်စုတွင် \"ကျွန်ုပ်တို့သည် နံပါတ် (၁) ဖြစ်သည်\" ဟု အဓိပ္ပာယ်ရသော်လည်း အီတလီနိုင်ငံတွင်မူ ရိုင်းပျစော်ကားသော အမူအရာ ဖြစ်သောကြောင့် ဖြစ်သည်။"
+          },
+          {
+            no: 6,
+            qEn: "Why was Lee Yoo-Mi not happy with the name which her Myanmar friend used to call her?",
+            qMm: "မြန်မာသူငယ်ချင်းက သူမကို ခေါ်ဝေါ်သည့် နာမည်နှင့်ပတ်သက်၍ လီယူမီ (Lee Yoo-Mi) သည် အဘယ်ကြောင့် မပျော်ရွှင်ခဲ့သနည်း။",
+            aEn: "Lee Yoo-Mi was not happy with the name which her Myanmar friend used to call her because she felt a bit uncomfortable when her friend used her family name 'Lee'.",
+            aMm: "သူမ၏ မြန်မာသူငယ်ချင်းက သူမ၏ မျိုးရိုးအမည်ဖြစ်သော 'Lee' ကို အသုံးပြု၍ ခေါ်ဝေါ်သည့်အခါ အနည်းငယ် စိတ်အနှောင့်အယှက် ဖြစ်မိသောကြောင့် လီယူမီ မပျော်ရွှင်ခဲ့ခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 7,
+            qEn: "According to the author, how can we get to a better world?",
+            qMm: "စာရေးသူ၏ အဆိုအရ ပိုမိုကောင်းမွန်သော ကမ္ဘာကြီးဆီသို့ ကျွန်ုပ်တို့ မည်သို့ ရောက်ရှိနိုင်သနည်း။",
+            aEn: "According to the author, we can get to a better world by raising intercultural awareness among us.",
+            aMm: "စာရေးသူ၏ အဆိုအရ ကျွန်ုပ်တို့အကြား ယဉ်ကျေးမှုပေါင်းစုံ နားလည်သိမြင်မှု (intercultural awareness) ကို မြှင့်တင်ခြင်းအားဖြင့် ပိုမိုကောင်းမွန်သော ကမ္ဘာကြီးဆီသို့ ရောက်ရှိနိုင်ပါသည်။"
+          },
+          {
+            no: 8,
+            qEn: "When you have a misunderstanding caused by cultural differences, how will you handle it?",
+            qMm: "ယဉ်ကျေးမှု ကွဲပြားခြားနားမှုကြောင့် အထင်အမြင် လွဲမှားမှုတစ်ခု ကြုံတွေ့ရသည့်အခါ သင်မည်သို့ ကိုင်တွယ်ဖြေရှင်းမည်နည်း။",
+            aEn: "Accept any relevant answer. (Sample: When I have a misunderstanding caused by cultural differences, I will stay calm, listen respectfully to the other person's perspective, and explain my cultural background politely.)",
+            aMm: "ဆီလျော်သော အဖြေမှန်သမျှ လက်ခံနိုင်သည်။ (နမူနာအဖြေ - ယဉ်ကျေးမှု ကွဲပြားခြားနားမှုကြောင့် အထင်အမြင် လွဲမှားမှုတစ်ခု ကြုံတွေ့ရသည့်အခါ စိတ်ကိုတည်ငြိမ်အောင်ထားပြီး တစ်ဖက်သား၏ အမြင်ကို လေးစားစွာ နားထောင်ကာ မိမိ၏ ယဉ်ကျေးမှုနောက်ခံကို ယဉ်ကျေးစွာ ရှင်းပြမည် ဖြစ်ပါသည်။)"
+          }
+        ]
+      },
+      {
+        id: "poem-4",
+        type: "poem",
+        shortLabel: "Poem 4",
+        badge: "POEM 4",
+        titleEn: "WINDY NIGHTS",
+        titleMm: "လေထန်သော ညများ (ပြဋ္ဌာန်းကဗျာ - ၄)",
+        items: [
+          {
+            no: 1,
+            qEn: "What is the poem about?",
+            qMm: "ဤကဗျာသည် မည်သည့်အကြောင်းအရာကို ရေးဖွဲ့ထားသနည်း။",
+            aEn: "The poem is about a man riding a horse on a windy night.",
+            aMm: "ဤကဗျာသည် လေထန်သော ညတစ်ညတွင် မြင်းစီးသွားနေသည့် လူတစ်ဦးအကြောင်းကို ရေးဖွဲ့ထားခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 2,
+            qEn: "What is the man doing late in the night?",
+            qMm: "ညဉ့်နက်သန်းခေါင်အချိန်တွင် ထိုလူသည် မည်သည့်အရာကို လုပ်ဆောင်နေသနည်း။",
+            aEn: "The man was riding by late in the night.",
+            aMm: "ညဉ့်နက်သန်းခေါင်အချိန်တွင် ထိုလူသည် မြင်းစီး၍ ဖြတ်သန်းသွားလာနေပါသည်။"
+          },
+          {
+            no: 3,
+            qEn: "What is meant by 'when the fires are out'?",
+            qMm: "'when the fires are out' ဆိုသည်မှာ မည်သို့ အဓိပ္ပာယ်ရသနည်း။",
+            aEn: "The line \"when the fires are out?\" means that all the lights are extinguished by the blowing wind.",
+            aMm: "\"when the fires are out\" ဟူသော ကဗျာစာကြောင်း၏ အဓိပ္ပာယ်မှာ တိုက်ခတ်နေသော လေပြင်းကြောင့် မီးရောင်အားလုံး ငြိမ်းသတ်သွားချိန်ဟု ဆိုလိုပါသည်။"
+          },
+          {
+            no: 4,
+            qEn: "What is the high wind hinting at?",
+            qMm: "ပြင်းထန်စွာ တိုက်ခတ်နေသော လေပြင်းသည် မည်သည့်အရာကို အရိပ်အမြွက် ပြသနေသနည်း။",
+            aEn: "The high wind is hinting at a storm approaching.",
+            aMm: "ပြင်းထန်စွာ တိုက်ခတ်နေသော လေပြင်းသည် မုန်တိုင်းတစ်ခု ချဉ်းကပ်ဝင်ရောက်လာတော့မည်ကို အရိပ်အမြွက် ပြသနေပါသည်။"
+          },
+          {
+            no: 5,
+            qEn: "Why are the trees crying aloud?",
+            qMm: "သစ်ပင်များသည် အဘယ်ကြောင့် အော်ဟစ်ငိုကြွေးနေကြသနည်း။",
+            aEn: "The trees are crying aloud because they are afraid of the storm.",
+            aMm: "သစ်ပင်များသည် မုန်တိုင်းကို ကြောက်ရွံ့သောကြောင့် အော်ဟစ်ငိုကြွေးနေကြခြင်း ဖြစ်သည်။"
+          },
+          {
+            no: 6,
+            qEn: "What happens to the ships at sea on a windy night?",
+            qMm: "လေထန်သော ညတစ်ညတွင် ပင်လယ်ပြင်ရှိ သင်္ဘောများ မည်သို့ ဖြစ်ကြသနည်း။",
+            aEn: "The ships are tossed at sea on a windy night.",
+            aMm: "လေထန်သော ညတစ်ညတွင် ပင်လယ်ပြင်ရှိ သင်္ဘောများသည် လှိုင်းလေဒဏ်ကြောင့် လူးလှိမ့်ခံနေရပါသည်။"
+          },
+          {
+            no: 7,
+            qEn: "How many times is the word 'gallop' repeated? Why?",
+            qMm: "'gallop' (ဒုန်းစိုင်းပြေးသည်) ဟူသော စကားလုံးကို ဘယ်နှစ်ကြိမ် ထပ်ကျော့သုံးနှုန်းထားသနည်း။ အဘယ်ကြောင့်နည်း။",
+            aEn: "The word 'gallop' is repeated five times for emphasis.",
+            aMm: "အလေးအနက်ထား ဖော်ပြလိုသောကြောင့် 'gallop' ဟူသော စကားလုံးကို ငါးကြိမ်တိုင်တိုင် ထပ်ကျော့သုံးနှုန်းထားပါသည်။"
+          },
+          {
+            no: 8,
+            qEn: "What is the rhyme scheme of the poem?",
+            qMm: "ဤကဗျာ၏ ကာရန်စနစ် (rhyme scheme) မှာ အဘယ်နည်း။",
+            aEn: "The rhyme scheme of the poem is ABABCC.",
+            aMm: "ဤကဗျာ၏ ကာရန်စနစ်မှာ ABABCC ဖြစ်ပါသည်။"
+          },
+          {
+            no: 9,
+            qEn: "What is a six-line stanza called?",
+            qMm: "စာကြောင်း ခြောက်ကြောင်းပါသော ကဗျာအပိုဒ်ကို မည်သို့ ခေါ်သနည်း။",
+            aEn: "A six-line stanza is called a sestet.",
+            aMm: "စာကြောင်း ခြောက်ကြောင်းပါသော ကဗျာအပိုဒ်ကို 'sestet' ဟု ခေါ်ပါသည်။"
+          },
+          {
+            no: 10,
+            qEn: "What message does the poet want to give to the reader in the poem?",
+            qMm: "ကဗျာဆရာသည် ဤကဗျာမှတစ်ဆင့် စာဖတ်သူအား မည်သည့် သတင်းစကားကို ပေးလိုသနည်း။",
+            aEn: "The poet wants to give the message that riding on a horse has the wandering man enough courage to continue his journey even though the weather is unfavorable.",
+            aMm: "ကဗျာဆရာသည် ရာသီဥတု ဆိုးရွားနေသည့်တိုင်အောင် ခရီးသွားသူသည် မိမိ၏ ခရီးစဉ်ကို ဆက်လက်နှင်နိုင်ရန် လုံလောက်သော သတ္တိရှိကြောင်း သတင်းစကား ပေးလိုခြင်း ဖြစ်သည်။"
+          }
+        ]
+      }
+    ];
+
+    // Application State
+    let activeFilter = "all"; // "all" | "unit" | "poem"
+    let activeChapterId = CHAPTERS_DATA[0].id;
+    let showMyanmar = true;
+    let hideAnswersMode = false;
+    let revealedCardIds = new Set();
+    let searchQuery = "";
+
+    // DOM Elements
+    const chapterSelect = document.getElementById("chapterSelect");
+    const chapterPills = document.getElementById("chapterPills");
+    const qaContainer = document.getElementById("qaContainer");
+    const emptyState = document.getElementById("emptyState");
+    const chapterBadge = document.getElementById("chapterBadge");
+    const questionCountBadge = document.getElementById("questionCountBadge");
+    const chapterTitleEn = document.getElementById("chapterTitleEn");
+    const chapterTitleMm = document.getElementById("chapterTitleMm");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const toggleMmBtn = document.getElementById("toggleMmBtn");
+    const toggleMmText = document.getElementById("toggleMmText");
+    const mmDot = document.getElementById("mmDot");
+    const toggleQuizBtn = document.getElementById("toggleQuizBtn");
+    const toggleQuizText = document.getElementById("toggleQuizText");
+    const prevChapterBtn = document.getElementById("prevChapterBtn");
+    const nextChapterBtn = document.getElementById("nextChapterBtn");
+    const prevChapterLabel = document.getElementById("prevChapterLabel");
+    const nextChapterLabel = document.getElementById("nextChapterLabel");
+    const toast = document.getElementById("toast");
+
+    // Get filtered chapters list based on activeFilter
+    function getFilteredChapters() {
+      if (activeFilter === "all") return CHAPTERS_DATA;
+      return CHAPTERS_DATA.filter((ch) => ch.type === activeFilter);
+    }
+
+    // Show subtle toast notification
+    let toastTimer = null;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 1800);
+    }
+
+    // Copy text safely using fallback textarea
+    function copyToClipboard(text) {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast("မေးခွန်းနှင့် အဖြေကို ကူးယူပြီးပါပြီ!");
+      } catch (err) {
+        showToast("ကူးယူ၍ မရနိုင်ပါ");
+      }
+    }
+
+    // Render Chapter Selector Dropdown & Scrollable Pills
+    function renderChapterNavigation() {
+      const filtered = getFilteredChapters();
+
+      // Ensure activeChapterId is inside filtered list
+      if (!filtered.some((c) => c.id === activeChapterId)) {
+        activeChapterId = filtered[0].id;
+      }
+
+      // Populate Dropdown
+      chapterSelect.innerHTML = filtered
+        .map(
+          (ch) =>
+            `<option value="${ch.id}" ${ch.id === activeChapterId ? "selected" : ""}>${ch.shortLabel}: ${ch.titleEn}</option>`
+        )
+        .join("");
+
+      // Populate Horizontal Pills
+      chapterPills.innerHTML = filtered
+        .map((ch) => {
+          const isActive = ch.id === activeChapterId;
+          const isPoem = ch.type === "poem";
+          const activeClasses = isPoem
+            ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+            : "bg-emerald-600 text-white border-emerald-600 shadow-sm";
+          const inactiveClasses =
+            "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900";
+
+          return `
+            <button type="button"
+                    data-chapter-id="${ch.id}"
+                    class="chapter-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition active:scale-95 ${
+                      isActive ? activeClasses : inactiveClasses
+                    }">
+              ${ch.shortLabel}
+            </button>
+          `;
+        })
+        .join("");
+
+      // Scroll active pill into view gently
+      const activePillEl = chapterPills.querySelector(`[data-chapter-id="${activeChapterId}"]`);
+      if (activePillEl) {
+        activePillEl.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
+
+      // Update Prev / Next Chapter Buttons
+      const currentIdx = filtered.findIndex((c) => c.id === activeChapterId);
+      const prevCh = currentIdx > 0 ? filtered[currentIdx - 1] : null;
+      const nextCh = currentIdx < filtered.length - 1 ? filtered[currentIdx + 1] : null;
+
+      prevChapterBtn.disabled = !prevCh;
+      prevChapterLabel.textContent = prevCh ? `ယခင် (${prevCh.shortLabel})` : "ယခင်အခန်း";
+
+      nextChapterBtn.disabled = !nextCh;
+      nextChapterLabel.textContent = nextCh ? `နောက်အခန်း (${nextCh.shortLabel})` : "နောက်အခန်း";
+    }
+
+    // Render Active Chapter Q&A Cards
+    function renderChapterContent() {
+      const chapter = CHAPTERS_DATA.find((c) => c.id === activeChapterId) || CHAPTERS_DATA[0];
+      const isPoem = chapter.type === "poem";
+
+      // Update Chapter Banner
+      chapterBadge.textContent = chapter.badge;
+      chapterBadge.className = isPoem
+        ? "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70"
+        : "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70";
+
+      chapterTitleEn.textContent = chapter.titleEn;
+      chapterTitleMm.textContent = chapter.titleMm;
+      chapterTitleMm.className = isPoem
+        ? "text-xs sm:text-sm font-medium text-indigo-700 mt-0.5"
+        : "text-xs sm:text-sm font-medium text-emerald-700 mt-0.5";
+
+      // Filter items by search query (within active chapter)
+      const q = searchQuery.trim().toLowerCase();
+      const filteredItems = q
+        ? chapter.items.filter(
+            (item) =>
+              item.qEn.toLowerCase().includes(q) ||
+              item.qMm.toLowerCase().includes(q) ||
+              item.aEn.toLowerCase().includes(q) ||
+              item.aMm.toLowerCase().includes(q)
+          )
+        : chapter.items;
+
+      questionCountBadge.textContent = `မေးခွန်း ${filteredItems.length} ခု`;
+
+      if (filteredItems.length === 0) {
+        qaContainer.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      qaContainer.innerHTML = filteredItems
+        .map((item) => {
+          const cardKey = `${chapter.id}-${item.no}`;
+          const isAnswerHidden = hideAnswersMode && !revealedCardIds.has(cardKey);
+          const partBadge = item.part
+            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200/80">${item.part}</span>`
+            : "";
+
+          return `
+            <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm hover:border-slate-300 transition">
+              <!-- Question Header Row -->
+              <div class="flex items-start justify-between gap-2.5 mb-2.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-lg text-xs font-extrabold ${
+                    isPoem ? "bg-indigo-600 text-white" : "bg-emerald-600 text-white"
+                  }">
+                    Q${item.no}
+                  </span>
+                  ${partBadge}
+                </div>
+
+                <!-- Copy Button -->
+                <button type="button"
+                        data-copy-key="${cardKey}"
+                        title="မေးခွန်းနှင့် အဖြေ ကူးယူရန်"
+                        class="copy-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition active:scale-95">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+
+              <!-- Question English -->
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+                ${item.qEn}
+              </h3>
+
+              <!-- Question Myanmar Translation -->
+              <p class="${
+                showMyanmar ? "block" : "hidden"
+              } text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                ${item.qMm}
+              </p>
+
+              <!-- Divider -->
+              <div class="my-3.5 border-t border-slate-100"></div>
+
+              <!-- Answer Section -->
+              ${
+                isAnswerHidden
+                  ? `
+                <button type="button"
+                        data-reveal-key="${cardKey}"
+                        class="reveal-btn w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-dashed border-slate-300 hover:border-emerald-300 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <span>အဖြေကြည့်ရန် နှိပ်ပါ (Show Answer)</span>
+                </button>
+              `
+                  : `
+                <div class="rounded-xl bg-slate-50/90 border border-slate-200/60 p-3 sm:p-4">
+                  <div class="flex items-start gap-2">
+                    <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-200/80 text-slate-700 mt-0.5 shrink-0">
+                      Ans
+                    </span>
+                    <div class="space-y-2 flex-1">
+                      <p class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">
+                        ${item.aEn}
+                      </p>
+                      <p class="${
+                        showMyanmar ? "block" : "hidden"
+                      } text-xs sm:text-sm text-emerald-800 bg-emerald-50/70 border-l-2 border-emerald-500 pl-2.5 py-1 rounded-r-lg leading-relaxed">
+                        ${item.aMm}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              `
+              }
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // Select a Chapter and Scroll Smoothly to Top of Content
+    function selectChapter(chapterId, shouldScroll = true) {
+      activeChapterId = chapterId;
+      revealedCardIds.clear();
+      renderChapterNavigation();
+      renderChapterContent();
+      if (shouldScroll) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // Event Listeners: Filter Tabs (All / Units / Poems)
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+
+        // Update active button styling
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.remove("bg-white", "text-slate-900", "shadow-sm");
+          b.classList.add("text-slate-600");
+        });
+        btn.classList.add("bg-white", "text-slate-900", "shadow-sm");
+        btn.classList.remove("text-slate-600");
+
+        renderChapterNavigation();
+        renderChapterContent();
+      });
+    });
+
+    // Event Listener: Dropdown Select
+    chapterSelect.addEventListener("change", (e) => {
+      selectChapter(e.target.value, true);
+    });
+
+    // Event Delegation: Horizontal Pills
+    chapterPills.addEventListener("click", (e) => {
+      const pill = e.target.closest(".chapter-pill");
+      if (pill) {
+        selectChapter(pill.dataset.chapterId, true);
+      }
+    });
+
+    // Event Delegation: Copy & Reveal Answer Buttons inside Q&A Cards
+    qaContainer.addEventListener("click", (e) => {
+      const revealBtn = e.target.closest(".reveal-btn");
+      if (revealBtn) {
+        revealedCardIds.add(revealBtn.dataset.revealKey);
+        renderChapterContent();
+        return;
+      }
+
+      const copyBtn = e.target.closest(".copy-btn");
+      if (copyBtn) {
+        const key = copyBtn.dataset.copyKey;
+        const chapter = CHAPTERS_DATA.find((c) => c.id === activeChapterId);
+        const itemNo = parseInt(key.split("-").pop(), 10);
+        const item = chapter?.items.find((i) => i.no === itemNo);
+        if (chapter && item) {
+          const formattedText = `[${chapter.shortLabel}: ${chapter.titleEn}]\nQ${item.no}. ${item.qEn}\n(${item.qMm})\n\nAns: ${item.aEn}\n(${item.aMm})`;
+          copyToClipboard(formattedText);
+        }
+      }
+    });
+
+    // Event Listener: Search Input
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
+      renderChapterContent();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderChapterContent();
+    });
+
+    // Event Listener: Toggle Myanmar Translation
+    toggleMmBtn.addEventListener("click", () => {
+      showMyanmar = !showMyanmar;
+      if (showMyanmar) {
+        toggleMmBtn.className =
+          "flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition active:scale-95";
+        mmDot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        toggleMmText.textContent = "မြန်မာပြန် ပြထားသည်";
+      } else {
+        toggleMmBtn.className =
+          "flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition active:scale-95";
+        mmDot.className = "w-2 h-2 rounded-full bg-slate-400";
+        toggleMmText.textContent = "မြန်မာပြန် ဖျောက်ထားသည်";
+      }
+      renderChapterContent();
+    });
+
+    // Event Listener: Toggle Self-Test (Hide Answers) Mode
+    toggleQuizBtn.addEventListener("click", () => {
+      hideAnswersMode = !hideAnswersMode;
+      revealedCardIds.clear();
+      if (hideAnswersMode) {
+        toggleQuizBtn.className =
+          "flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition active:scale-95";
+        toggleQuizText.textContent = "အဖြေအားလုံး ပြန်ပြရန်";
+      } else {
+        toggleQuizBtn.className =
+          "flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition active:scale-95";
+        toggleQuizText.textContent = "အဖြေဖျောက်ကျက်ရန်";
+      }
+      renderChapterContent();
+    });
+
+    // Event Listeners: Previous / Next Chapter Footer Buttons
+    prevChapterBtn.addEventListener("click", () => {
+      const filtered = getFilteredChapters();
+      const idx = filtered.findIndex((c) => c.id === activeChapterId);
+      if (idx > 0) {
+        selectChapter(filtered[idx - 1].id, true);
+      }
+    });
+
+    nextChapterBtn.addEventListener("click", () => {
+      const filtered = getFilteredChapters();
+      const idx = filtered.findIndex((c) => c.id === activeChapterId);
+      if (idx < filtered.length - 1) {
+        selectChapter(filtered[idx + 1].id, true);
+      }
+    });
+
+    // Initial Render on Page Load
+    renderChapterNavigation();
+    renderChapterContent();
+  </script>
+</body>
+</html>
