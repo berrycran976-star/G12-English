@@ -1,1 +1,2638 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 12 English • Grammar Notes (Units 1–12 &amp; Extra)</title>
 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans Myanmar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Myanmar"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-amber-100 selection:text-amber-900">
+
+  <div>
+    <!-- Top Hero Header Banner -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 text-white shadow-md">
+      <!-- Subtle Amber Decorative Glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[220px] rounded-full bg-amber-500/15 blur-3xl"></div>
+
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-7 sm:py-9">
+        <!-- Top Back Navigation Bar -->
+        <div class="flex items-center justify-between mb-4 sm:mb-6">
+          <a href="index.html"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-medium text-white backdrop-blur-sm transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>ပင်မစာမျက်နှာသို့</span>
+          </a>
+
+          <span class="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+            Units 1–12 + Reported Speech &amp; Passive ပြည့်စုံပြီး
+          </span>
+        </div>
+
+        <!-- Page Title & Subtitle -->
+        <div class="text-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 border border-white/15 mb-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span class="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-indigo-200">
+              GRADE 12 ENGLISH • COMPLETE GRAMMAR &amp; DIAGRAMS
+            </span>
+          </div>
+
+          <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white mb-1.5">
+            Grammar Notes &amp; Visual Diagrams
+          </h1>
+          <p class="max-w-xl mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Unit (၁) မှ (၁၂) အထိ သဒ္ဒါစည်းမျဉ်းများ၊ Reported Speech၊ Active/Passive Voice၊ Visual Diagrams နှင့် ဖြေဆိုနည်း Keys များ
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Unit Selector & Study Controls -->
+    <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+      <div class="max-w-4xl mx-auto px-3.5 sm:px-6 py-3 space-y-2.5">
+
+        <!-- Row 1: Category Filter Pills + Quick Jump Dropdown -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Filter Pills -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/60 text-xs font-semibold">
+            <button type="button" data-filter="all"
+                    class="grammar-filter-btn px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition">
+              အားလုံး (14)
+            </button>
+            <button type="button" data-filter="unit"
+                    class="grammar-filter-btn px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">
+              Units (1–12)
+            </button>
+            <button type="button" data-filter="extra"
+                    class="grammar-filter-btn px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">
+              Extra (2)
+            </button>
+          </div>
+
+          <!-- Quick Select Dropdown -->
+          <div class="flex-1 sm:flex-initial min-w-[200px]">
+            <label for="unitSelect" class="sr-only">သဒ္ဒါခေါင်းစဉ် ရွေးချယ်ရန်</label>
+            <select id="unitSelect"
+                    class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 2: Horizontal Scrollable Topic Pills -->
+        <div id="unitPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Row 3: Bilingual Explanation Toggle -->
+        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+          <span class="text-[11px] sm:text-xs text-slate-500 font-medium">
+            အခန်းတစ်ခုချင်းစီကို နှိပ်၍ လေ့လာပါ
+          </span>
+          <button id="toggleMmBtn" type="button"
+                  class="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition active:scale-95">
+            <span class="w-2 h-2 rounded-full bg-amber-500" id="mmDot"></span>
+            <span id="toggleMmText">မြန်မာရှင်းလင်းချက် ပြထားသည်</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grammar Content Area -->
+    <main class="max-w-4xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-7 pb-12">
+
+      <!-- Active Unit Header Card -->
+      <section id="unitBanner" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span id="unitCodeBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/80">
+              UNIT 10 • 10C GRAMMAR
+            </span>
+            <span id="unitStatusBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Visual Diagram + Keys
+            </span>
+          </div>
+          <span id="unitLessonName" class="text-xs font-medium text-slate-500">
+            Lesson: Why Improve Communication Skills?
+          </span>
+        </div>
+
+        <h2 id="unitTitleEn" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+          Purpose: to / in order to / so as to / so that / in order that
+        </h2>
+        <p id="unitTitleMm" class="text-xs sm:text-sm font-medium text-amber-700 mt-0.5">
+          ရည်ရွယ်ချက်ပြ စကားစုနှင့် ဝါကျငယ်များ
+        </p>
+      </section>
+
+      <!-- Dynamic Unit Body Container -->
+      <div id="unitContentContainer" class="space-y-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Bottom Previous / Next Topic Navigation -->
+      <nav aria-label="Topic Navigation" class="mt-8 pt-5 border-t border-slate-200 flex items-center justify-between gap-3">
+        <button id="prevUnitBtn" type="button"
+                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 disabled:opacity-40 disabled:pointer-events-none shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span id="prevUnitLabel">ယခင်အခန်း</span>
+        </button>
+
+        <button id="nextUnitBtn" type="button"
+                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-950 text-xs sm:text-sm font-semibold text-white hover:bg-indigo-900 disabled:opacity-40 disabled:pointer-events-none shadow-sm transition active:scale-95">
+          <span id="nextUnitLabel">နောက်အခန်း</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    ကူးယူပြီးပါပြီ!
+  </div>
+
+  <!-- Minimalist Footer -->
+  <footer class="py-5 px-4 text-center border-t border-slate-200/60 bg-white/50">
+    <p class="text-[11px] sm:text-xs text-slate-400">
+      Grade 12 English Interactive Portal • Complete Grammar Notes (Units 1–12, Reported Speech &amp; Passive Voice)
+    </p>
+  </footer>
+
+  <!-- Complete Grammar Units + Extra Topics Data & Visual Diagrams -->
+  <script>
+    // =========================================================================
+    // 1. CUSTOM VISUAL DIAGRAMS FOR ALL 14 TOPICS (UNITS 1–12 + EXTRA 2)
+    // =========================================================================
+    const UNIT_DIAGRAMS = {
+      "unit-1": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL DIAGRAM</span>
+            <span class="text-xs font-semibold text-slate-500">Modal Strength Meter &amp; Sentence Formula</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            စွမ်းအားပြ ဒီဂရီပြဇယား (Modal Force &amp; Rule Diagram)
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-3.5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-base font-extrabold text-emerald-800">CAN / CAN'T</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">50% Ability / Option</span>
+              </div>
+              <div class="w-full h-2 bg-emerald-200 rounded-full mb-2.5">
+                <div class="w-1/2 h-2 bg-emerald-600 rounded-full"></div>
+              </div>
+              <ul class="text-xs text-slate-700 space-y-1 font-medium">
+                <li>• ခွင့်ပြုချက် (Permission)</li>
+                <li>• ရုပ်ပိုင်းစွမ်းရည် (Ability)</li>
+                <li>• ကျွမ်းကျင်မှု (Skill)</li>
+                <li>• ဖြစ်နိုင်ချေ (Possibility)</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/60 p-3.5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-base font-extrabold text-indigo-800">SHOULD / SHOULDN'T</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white">75% Advice / Duty</span>
+              </div>
+              <div class="w-full h-2 bg-indigo-200 rounded-full mb-2.5">
+                <div class="w-3/4 h-2 bg-indigo-600 rounded-full"></div>
+              </div>
+              <ul class="text-xs text-slate-700 space-y-1 font-medium">
+                <li>• ကျိုးကြောင်းဆီလျော်မှု (Reasonable)</li>
+                <li>• အကြံဉာဏ်ပေးခြင်း (Advice)</li>
+                <li>• လုပ်သင့်သော တာဝန် (Duty)</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border-2 border-rose-200 bg-rose-50/60 p-3.5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-base font-extrabold text-rose-800">MUST / MUSTN'T</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white">100% Strict / Law</span>
+              </div>
+              <div class="w-full h-2 bg-rose-200 rounded-full mb-2.5">
+                <div class="w-full h-2 bg-rose-600 rounded-full"></div>
+              </div>
+              <ul class="text-xs text-slate-700 space-y-1 font-medium">
+                <li>• မဖြစ်မနေ လိုအပ်မှု (Necessity)</li>
+                <li>• ဆိုးကျိုးသတိပေးမှု (Or else...)</li>
+                <li>• <strong>MUSTN'T</strong> = တားမြစ်ချက် (Prohibition)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 text-white p-3.5 sm:p-4 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 font-bold">Subject</span>
+            <span class="text-amber-400 font-extrabold">➔</span>
+            <span class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 font-extrabold">can / should / must</span>
+            <span class="text-amber-400 font-extrabold">➔</span>
+            <span class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-extrabold">V₁ (Bare Infinitive)</span>
+            <span class="text-[11px] text-rose-300 font-semibold ml-1">(No -s / -ed / -ing / to)</span>
+          </div>
+        </article>
+      `,
+
+      "unit-2": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL FLOWCHART</span>
+            <span class="text-xs font-semibold text-slate-500">Relative Pronoun Decision Tree</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            Relative Pronoun ရွေးချယ်နည်း လမ်းညွှန်ပုံစံ (Decision Flowchart)
+          </h3>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-4">
+            <div class="text-center">
+              <span class="inline-block px-4 py-2 rounded-xl bg-indigo-950 text-white text-xs sm:text-sm font-extrabold shadow-sm">
+                အဆင့် (၁) အထူးပြုခံရမည့် မူရင်းနာမ် (Noun) ကို ကြည့်ပါ
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-xl bg-white border-2 border-emerald-300 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">လူ (Person) ဖြစ်လျှင်</span>
+                  <span class="text-[11px] text-emerald-700 font-semibold">ဖြုတ်လိုက်သော နာမ်စားကို စစ်ပါ</span>
+                </div>
+                <div class="space-y-2 text-xs">
+                  <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
+                    <span>ပြုလုပ်သူ (he, she, they) ➔ <strong>+ Verb</strong></span>
+                    <span class="px-2.5 py-0.5 rounded bg-emerald-700 text-white font-extrabold">WHO</span>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
+                    <span>ခံရသူ (him, her, them) ➔ <strong>+ Sub + V</strong></span>
+                    <span class="px-2.5 py-0.5 rounded bg-emerald-700 text-white font-extrabold">WHOM</span>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
+                    <span>ပိုင်ဆိုင်သူ (his, her, their) ➔ <strong>+ Noun</strong></span>
+                    <span class="px-2.5 py-0.5 rounded bg-emerald-700 text-white font-extrabold">WHOSE</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-white border-2 border-indigo-300 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">လူမဟုတ် (Thing / Animal) ဖြစ်လျှင်</span>
+                  <span class="text-[11px] text-indigo-700 font-semibold">it / they / them</span>
+                </div>
+                <div class="space-y-2 text-xs">
+                  <div class="p-2.5 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-2">
+                    <span>Defining (ကော်မာ မပါသော ဝါကျ)</span>
+                    <span class="px-2.5 py-0.5 rounded bg-indigo-700 text-white font-extrabold">WHICH / THAT</span>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200 flex items-center justify-between gap-2">
+                    <span>Non-defining (ကော်မာ <strong>, ...,</strong> ပါသော ဝါကျ)</span>
+                    <span class="px-2.5 py-0.5 rounded bg-rose-600 text-white font-extrabold">WHICH (No 'that')</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `,
+
+      "unit-3": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL DIAGRAMS</span>
+            <span class="text-xs font-semibold text-slate-500">Participles, Cleft Spotlight &amp; Inversion</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            Unit 3 သဒ္ဒါ (၃) မျိုး ပုံပြလမ်းညွှန် (Visual Blueprints)
+          </h3>
+
+          <div class="rounded-xl bg-emerald-50/60 border border-emerald-200 p-3.5 space-y-2">
+            <span class="text-xs font-extrabold text-emerald-800 block">၁။ Participle Phrase အချိန်ပြ ပြောင်းလဲပုံ</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-white border border-emerald-200 text-center">
+                <span class="font-bold text-emerald-700 block">Active (ကိုယ်တိုင်လုပ်)</span>
+                <span class="text-slate-800 font-extrabold mt-1 block">V-ing + ... , Sub + V</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white border border-emerald-200 text-center">
+                <span class="font-bold text-amber-700 block">Passive (ပြုလုပ်ခံရ)</span>
+                <span class="text-slate-800 font-extrabold mt-1 block">V₃ (Ved/en) + ... , Sub + V</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white border border-emerald-200 text-center">
+                <span class="font-bold text-indigo-700 block">Completed (ပြီးစီးကြောင်း)</span>
+                <span class="text-slate-800 font-extrabold mt-1 block">Having + V₃ + ... , Sub + V</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl bg-indigo-50/60 border border-indigo-200 p-3.5 space-y-2">
+              <span class="text-xs font-extrabold text-indigo-800 block">၂။ Cleft Sentence အလေးပေး မီးမောင်း</span>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="px-2 py-1 rounded bg-indigo-700 text-white font-bold">It is (V₁) / It was (V₂)</span>
+                <span class="font-bold">+</span>
+                <span class="px-2 py-1 rounded bg-amber-200 text-amber-950 font-extrabold">အလေးပြုစကားစု</span>
+                <span class="font-bold">+</span>
+                <span class="px-2 py-1 rounded bg-emerald-700 text-white font-bold">who (လူ) / that (အရာ)</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-rose-50/60 border border-rose-200 p-3.5 space-y-2">
+              <span class="text-xs font-extrabold text-rose-800 block">၃။ Not only ဝါကျအစ Inversion ဇယား</span>
+              <div class="text-xs space-y-1 text-slate-800 font-semibold">
+                <div class="flex justify-between bg-white px-2.5 py-1 rounded border border-rose-200">
+                  <span>V₁ ➔ <strong>do</strong> + Sub + V₁</span>
+                  <span class="text-rose-600">V₁+s ➔ <strong>does</strong> + Sub + V₁</span>
+                </div>
+                <div class="bg-white px-2.5 py-1 rounded border border-rose-200 text-center">
+                  V₂ ➔ <strong>did</strong> + Sub + V₁ <span class="text-slate-500 font-normal">(but also ပိုင်းတွင် H.V မလို)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `,
+
+      "unit-4": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL MIND-MAP</span>
+            <span class="text-xs font-semibold text-slate-500">Adjective + Preposition Hub</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            Adjective + Preposition တွဲဖက်ပုံ မြေပုံ (Visual Mind-Map)
+          </h3>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
+              <span class="px-3 py-1.5 rounded-xl bg-indigo-950 text-white font-extrabold">Adjective</span>
+              <span class="font-bold text-slate-500">+</span>
+              <span class="px-3 py-1.5 rounded-xl bg-amber-500 text-white font-extrabold">Preposition</span>
+              <span class="font-bold text-slate-500">+</span>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold">Noun / Pronoun / V-ing</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                <span class="font-extrabold text-emerald-800 block">OF</span>
+                <span class="text-slate-700">envious of, afraid of, proud of, aware of</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200">
+                <span class="font-extrabold text-indigo-800 block">AT</span>
+                <span class="text-slate-700">good at, bad at, surprised at, amazed at</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                <span class="font-extrabold text-amber-800 block">WITH</span>
+                <span class="text-slate-700">angry with (sb), pleased with, bored with</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+                <span class="font-extrabold text-rose-800 block">ABOUT</span>
+                <span class="text-slate-700">worried about, excited about, serious about</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200">
+                <span class="font-extrabold text-purple-800 block">FOR</span>
+                <span class="text-slate-700">famous for, good for, responsible for</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-teal-50 border border-teal-200">
+                <span class="font-extrabold text-teal-800 block">TO / IN / FROM</span>
+                <span class="text-slate-700">polite to, interested in, different from</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `,
+
+      "unit-5": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL MAP &amp; FORMULAS</span>
+            <span class="text-xs font-semibold text-slate-500">9 Adverbial Clauses &amp; Transformation</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            Adverbial Clauses (၉) မျိုးနှင့် အရေးကြီး ပုံသေနည်းပြဇယား
+          </h3>
+
+          <div class="grid grid-cols-3 gap-2 text-center text-[11px] sm:text-xs">
+            <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200">
+              <strong class="text-emerald-800 block">1. Time (အချိန်)</strong>
+              <span class="text-slate-600">when, after, before, until, while</span>
+            </div>
+            <div class="p-2 rounded-xl bg-indigo-50 border border-indigo-200">
+              <strong class="text-indigo-800 block">2. Place (နေရာ)</strong>
+              <span class="text-slate-600">where, wherever</span>
+            </div>
+            <div class="p-2 rounded-xl bg-amber-50 border border-amber-200">
+              <strong class="text-amber-800 block">3. Manner (အမူအရာ)</strong>
+              <span class="text-slate-600">as, as if, as though</span>
+            </div>
+            <div class="p-2 rounded-xl bg-purple-50 border border-purple-200">
+              <strong class="text-purple-800 block">4. Comparison</strong>
+              <span class="text-slate-600">than, (not) as...as</span>
+            </div>
+            <div class="p-2 rounded-xl bg-rose-50 border border-rose-200">
+              <strong class="text-rose-800 block">5. Reason (အကြောင်း)</strong>
+              <span class="text-slate-600">because, as, since</span>
+            </div>
+            <div class="p-2 rounded-xl bg-teal-50 border border-teal-200">
+              <strong class="text-teal-800 block">6. Purpose (ရည်ရွယ်ချက်)</strong>
+              <span class="text-slate-600">so that, in order that</span>
+            </div>
+            <div class="p-2 rounded-xl bg-sky-50 border border-sky-200">
+              <strong class="text-sky-800 block">7. Result (ရလဒ်)</strong>
+              <span class="text-slate-600">so...that, such...that</span>
+            </div>
+            <div class="p-2 rounded-xl bg-orange-50 border border-orange-200">
+              <strong class="text-orange-800 block">8. Condition (အခြေအနေ)</strong>
+              <span class="text-slate-600">if, unless, as long as</span>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-100 border border-slate-300">
+              <strong class="text-slate-800 block">9. Contrast (ဆန့်ကျင်)</strong>
+              <span class="text-slate-600">although, though, even though</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-xl bg-indigo-950 text-white space-y-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Formula A: SO ... THAT (လွန်း...လို့)</span>
+              <p class="text-xs sm:text-sm font-extrabold">Sub + V + <span class="text-amber-300">so + Adj / Adv + that</span> + Sub + V</p>
+              <p class="text-[11px] text-slate-300">Purpose (ရည်ရွယ်ချက်) ဆိုလျှင် ➔ <strong>so that + Sub + V</strong></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-950 text-white space-y-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block">Formula B: SUCH ... THAT (ဒီလိုကြောင့်)</span>
+              <p class="text-xs sm:text-sm font-extrabold"><span class="text-emerald-300">Such + (a/an) + Adj + N + that</span> + Sub + V</p>
+              <p class="text-[11px] text-slate-300">ရေတွက်မရနာမ် / အများကိန်း / ရာသီဥတု ဆိုလျှင် <strong>a/an မထည့်ရ</strong></p>
+            </div>
+          </div>
+        </article>
+      `,
+
+      "unit-6": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL POSITION DIAGRAM</span>
+            <span class="text-xs font-semibold text-slate-500">Comma Rule &amp; 3 Wh-Patterns</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            No Matter Clause နေရာချထားပုံနှင့် Comma စည်းမျဉ်းပြဇယား
+          </h3>
+
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border-2 border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-extrabold">No matter + Wh-clause</span>
+                <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-extrabold text-xs">, (Comma လိုသည်)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-800 font-bold">Main Clause</span>
+              </div>
+              <span class="text-[11px] font-bold text-emerald-800">ရှေ့မှာထားလျှင် Comma ခြားပါ</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-indigo-50/70 border-2 border-indigo-300 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-800 font-bold">Main Clause</span>
+                <span class="px-2 py-0.5 rounded bg-slate-700 text-white font-extrabold text-xs">No Comma (မလိုပါ)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-700 text-white font-extrabold">no matter + Wh-clause</span>
+              </div>
+              <span class="text-[11px] font-bold text-indigo-800">နောက်မှာထားလျှင် Comma မလိုပါ</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-extrabold text-indigo-700 block mb-1">Group 1 (Direct Wh-)</span>
+              <p class="font-semibold text-slate-800">who, what, where, when, whether + <strong>Sub + V₁</strong></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-extrabold text-amber-700 block mb-1">Group 2 (+ Noun)</span>
+              <p class="font-semibold text-slate-800">what, whose, which, how many/much + <strong>N + Sub + V₁</strong></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-extrabold text-rose-700 block mb-1">Group 3 (+ Adj / Adv)</span>
+              <p class="font-semibold text-slate-800">how + <strong>Adj / Adv + Sub + V₁</strong></p>
+            </div>
+          </div>
+        </article>
+      `,
+
+      "unit-7": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL FLOW DIAGRAM</span>
+            <span class="text-xs font-semibold text-slate-500">Cause ⇄ Effect Directional Arrows</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            အကြောင်းတရား (Cause) နှင့် အကျိုးရလဒ် (Effect) ဦးတည်ချက်ပြဇယား
+          </h3>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 p-3 rounded-xl bg-white border-2 border-emerald-300 text-xs sm:text-sm">
+              <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-extrabold shrink-0">CAUSE (အကြောင်းပြချက်)</span>
+              <div class="text-center">
+                <span class="block font-extrabold text-emerald-700">causes / leads to / results in / brings about ➔</span>
+                <span class="text-[11px] text-slate-500">(ဖြစ်စေသည် — ရှေ့က Cause၊ နောက်က Effect)</span>
+              </div>
+              <span class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-900 font-extrabold shrink-0">EFFECT (အကျိုးရလဒ်)</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 p-3 rounded-xl bg-white border-2 border-indigo-300 text-xs sm:text-sm">
+              <span class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-900 font-extrabold shrink-0">EFFECT (အကျိုးရလဒ်)</span>
+              <div class="text-center">
+                <span class="block font-extrabold text-indigo-700">results from / is caused by ➔</span>
+                <span class="text-[11px] text-slate-500">(မှ ဖြစ်ပေါ်လာသည် — ရှေ့က Effect၊ နောက်က Cause)</span>
+              </div>
+              <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-extrabold shrink-0">CAUSE (အကြောင်းပြချက်)</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <span class="font-extrabold text-amber-900 block mb-1">+ Clause (Sub + V) လိုက်ရမည့် စကားဆက်များ</span>
+              <p class="text-slate-700 font-semibold">because / as / since + <strong>Sub + V</strong></p>
+            </div>
+            <div class="p-3 rounded-xl bg-purple-50 border border-purple-200">
+              <span class="font-extrabold text-purple-900 block mb-1">+ Noun / Noun Phrase / V-ing လိုက်ရမည့် စကားဆက်များ</span>
+              <p class="text-slate-700 font-semibold">because of / due to / owing to / as a result of + <strong>Noun</strong></p>
+            </div>
+          </div>
+        </article>
+      `,
+
+      "unit-8": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL LADDER DIAGRAM</span>
+            <span class="text-xs font-semibold text-slate-500">4 Conditionals &amp; Fact-Reversal Key</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            Conditionals (၄) မျိုး လှေကားထစ်ပြဇယားနှင့် ပြောင်းပြန်လှန်နည်း
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border-l-4 border-slate-600">
+              <span class="font-extrabold text-slate-800 block">0. Zero Conditional (100% အမှန်တရား)</span>
+              <span class="font-bold text-indigo-900 block mt-1">If + Sub + V₁ , Sub + V₁</span>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/70 border-l-4 border-emerald-600">
+              <span class="font-extrabold text-emerald-800 block">1. First Conditional (တကယ်ဖြစ်နိုင်ခြေ)</span>
+              <span class="font-bold text-indigo-900 block mt-1">If + Sub + V₁ , Sub + will + V₁</span>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50/70 border-l-4 border-amber-600">
+              <span class="font-extrabold text-amber-800 block">2. Second Conditional (ပစ္စုပ္ပန် စိတ်ကူးယဉ်)</span>
+              <span class="font-bold text-indigo-900 block mt-1">If + Sub + V₂ (were) , Sub + would + V₁</span>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50/70 border-l-4 border-rose-600">
+              <span class="font-extrabold text-rose-800 block">3. Third Conditional (အတိတ် နောင်တ)</span>
+              <span class="font-bold text-indigo-900 block mt-1">If + Sub + had + V₃ , Sub + would have + V₃</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-indigo-950 text-white p-3.5 sm:p-4 space-y-2 text-xs">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">
+              စာမေးပွဲ ဝါကျပြောင်းနည်း ရွှေစည်းမျဉ်း (Key 2 &amp; Key 5 Diagram)
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="p-2 rounded-lg bg-white/10 border border-white/15 text-center">
+                <span class="text-slate-300 block">ပေးထားသော V = <strong>V₁</strong></span>
+                <span class="text-amber-300 font-extrabold">➔ 2nd Conditional သုံး</span>
+              </div>
+              <div class="p-2 rounded-lg bg-white/10 border border-white/15 text-center">
+                <span class="text-slate-300 block">ပေးထားသော V = <strong>V₂</strong></span>
+                <span class="text-emerald-300 font-extrabold">➔ 3rd Conditional သုံး</span>
+              </div>
+              <div class="p-2 rounded-lg bg-white/10 border border-white/15 text-center">
+                <span class="text-slate-300 block">အဟုတ် (+) ⇄ အငြင်း (-)</span>
+                <span class="text-rose-300 font-extrabold">➔ ပြောင်းပြန်လှန်ပေးပါ</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `,
+
+      "unit-9": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL SPLIT DIAGRAM</span>
+            <span class="text-xs font-semibold text-slate-500">O + Bare vs. O + to-Infinitive</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            Verb + Object + Infinitive ခွဲခြားပြဇယား (Venn &amp; Split Diagram)
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-stretch text-xs">
+            <div class="rounded-2xl bg-emerald-50/80 border-2 border-emerald-300 p-3.5 space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-700 text-white font-extrabold">
+                O + Bare Infinitive (V₁)
+              </span>
+              <p class="text-[11px] text-emerald-900 font-semibold">('to' လုံးဝ မထည့်ရပါ)</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded bg-white border border-emerald-200 font-bold text-slate-800">observe</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-emerald-200 font-bold text-slate-800">watch</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-emerald-200 font-bold text-slate-800">see</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-emerald-200 font-bold text-slate-800">listen to</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-emerald-200 font-bold text-slate-800">hear</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-emerald-200 font-bold text-slate-800">feel</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-emerald-200 font-bold text-slate-800">let</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-emerald-200 font-bold text-slate-800">notice</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-emerald-200 font-bold text-slate-800">have</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-emerald-200 font-bold text-slate-800">make</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-amber-50 border-2 border-amber-400 p-3.5 flex flex-col justify-center items-center text-center space-y-2">
+              <span class="px-3 py-1 rounded-full bg-amber-500 text-white font-extrabold text-xs">
+                BOTH (နှစ်မျိုးလုံး ရသည်)
+              </span>
+              <span class="text-xl font-extrabold text-slate-900">HELP</span>
+              <p class="text-[11px] text-slate-700 leading-relaxed">
+                help + Obj + <strong>carry</strong> (V₁)<br/>
+                (သို့မဟုတ်)<br/>
+                help + Obj + <strong>to carry</strong> (to + V₁)
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-indigo-50/80 border-2 border-indigo-300 p-3.5 space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-700 text-white font-extrabold">
+                O + to-Infinitive (to + V₁)
+              </span>
+              <p class="text-[11px] text-indigo-900 font-semibold">('to + V₁' ထည့်ပေးရမည်)</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded bg-white border border-indigo-200 font-bold text-slate-800">warn</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-indigo-200 font-bold text-slate-800">remind</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-indigo-200 font-bold text-slate-800">tell</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-indigo-200 font-bold text-slate-800">allow</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-indigo-200 font-bold text-slate-800">advise</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-indigo-200 font-bold text-slate-800">get</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-indigo-200 font-bold text-slate-800">ask</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-indigo-200 font-bold text-slate-800">order</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-indigo-200 font-bold text-slate-800">train</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-indigo-200 font-bold text-slate-800">expect</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `,
+
+      "unit-10": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL SPLIT DIAGRAM</span>
+            <span class="text-xs font-semibold text-slate-500">Purpose: Phrase vs. Clause</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            ရည်ရွယ်ချက်ပြ (Purpose) ပုံစံ ၂ မျိုး ခွဲခြားပြဇယား
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <!-- Group A: Infinitive Phrase -->
+            <div class="rounded-2xl bg-emerald-50/80 border-2 border-emerald-300 p-4 space-y-2.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-700 text-white text-xs font-extrabold">
+                ၁။ + V-infinitive (V₁) လိုက်ပုံ
+              </span>
+              <div class="p-3 rounded-xl bg-white border border-emerald-200 font-extrabold text-slate-900 space-y-1">
+                <div>• to + V₁ <span class="text-rose-600 text-xs font-bold">(အငြင်း: not to + V₁)</span></div>
+                <div>• in order to + V₁ <span class="text-rose-600 text-xs font-bold">(in order not to + V₁)</span></div>
+                <div>• so as to + V₁ <span class="text-rose-600 text-xs font-bold">(so as not to + V₁)</span></div>
+              </div>
+              <p class="text-[11px] text-emerald-900 font-semibold">
+                💡 Subject ဖြုတ်ပြီး မူရင်းကြိယာ (V₁) တိုက်ရိုက်ထည့်ပါ။
+              </p>
+            </div>
+
+            <!-- Group B: Purpose Clause -->
+            <div class="rounded-2xl bg-indigo-50/80 border-2 border-indigo-300 p-4 space-y-2.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-700 text-white text-xs font-extrabold">
+                ၂။ + Sub + V (Clause) လိုက်ပုံ
+              </span>
+              <div class="p-3 rounded-xl bg-white border border-indigo-200 font-extrabold text-slate-900 space-y-1">
+                <div>• so that + Sub + V</div>
+                <div>• in order that + Sub + V</div>
+                <div class="text-indigo-700 pt-1 border-t border-indigo-100 text-xs">
+                  H.V မပါလျှင် ➔ <strong>so that + Sub + can / could + V₁</strong>
+                </div>
+              </div>
+              <p class="text-[11px] text-indigo-900 font-semibold">
+                💡 ကျန်ဝါကျက V₁ ဆိုလျှင် <strong>can</strong> ရေး၊ V₂ ဆိုလျှင် <strong>could</strong> ရေးပါ။
+              </p>
+            </div>
+          </div>
+        </article>
+      `,
+
+      "unit-11": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL DUAL DIAGRAM</span>
+            <span class="text-xs font-semibold text-slate-500">As if / As though &amp; Introductory Phrases</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            As if / As though Tense ဇယား နှင့် Introductory Phrases (၃) မျိုး
+          </h3>
+
+          <!-- As if / As though Tense Matrix -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border-2 border-amber-300 space-y-1.5">
+              <span class="px-2 py-0.5 rounded bg-amber-600 text-white font-extrabold text-[11px]">Main Clause = Sub + V₁ (Present)</span>
+              <p class="font-extrabold text-slate-900 pt-1">➔ As if / As though + Sub + <span class="text-rose-700">V₂ / (be) were</span></p>
+              <p class="font-extrabold text-slate-900">➔ As if / As though + Sub + <span class="text-indigo-700">has / have + V₃</span></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-rose-50/80 border-2 border-rose-300 space-y-1.5">
+              <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-extrabold text-[11px]">Main Clause = Sub + V₂ (Past)</span>
+              <p class="font-extrabold text-slate-900 pt-1">➔ As if / As though + Sub + <span class="text-rose-700">V₂</span></p>
+              <p class="font-extrabold text-slate-900">➔ As if / As though + Sub + <span class="text-indigo-700">had + V₃</span></p>
+            </div>
+          </div>
+
+          <!-- Introductory Phrase 3 Types -->
+          <div class="rounded-xl bg-slate-900 text-white p-3.5 sm:p-4 space-y-2.5 text-xs">
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
+              <span class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 font-extrabold">Introductory Phrase</span>
+              <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-extrabold">, (Comma ခြားပါ)</span>
+              <span class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-extrabold">Sub + V ............</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px]">
+              <div class="p-2 rounded-lg bg-white/10 border border-white/15">
+                <strong class="text-amber-300 block">1. Prepositional Phrase</strong>
+                <span class="text-slate-300">in, on, at, after, before... + N</span>
+              </div>
+              <div class="p-2 rounded-lg bg-white/10 border border-white/15">
+                <strong class="text-emerald-300 block">2. Participle Phrase</strong>
+                <span class="text-slate-300">V-ing / V₃ + ...</span>
+              </div>
+              <div class="p-2 rounded-lg bg-white/10 border border-white/15">
+                <strong class="text-sky-300 block">3. Infinitive Phrase</strong>
+                <span class="text-slate-300">To + V₁ + ...</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `,
+
+      "unit-12": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL MATCHING DIAGRAM</span>
+            <span class="text-xs font-semibold text-slate-500">Relative Pronouns &amp; Relative Adverbs</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            Relative Pronouns &amp; Relative Adverbs (where, when, why) ပုံပြဇယား
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="rounded-2xl bg-emerald-50/80 border-2 border-emerald-300 p-3.5 text-center space-y-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white font-extrabold">WHERE (နေရာ)</span>
+              <p class="font-extrabold text-slate-900 pt-1">N (နေရာ) + <span class="text-emerald-700">where</span> + Sub + V</p>
+              <p class="text-[11px] text-slate-600">e.g. the village <strong>where</strong> I was born</p>
+            </div>
+
+            <div class="rounded-2xl bg-indigo-50/80 border-2 border-indigo-300 p-3.5 text-center space-y-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-700 text-white font-extrabold">WHEN (အချိန်)</span>
+              <p class="font-extrabold text-slate-900 pt-1">N (အချိန်) + <span class="text-indigo-700">when</span> + Sub + V</p>
+              <p class="text-[11px] text-slate-600">e.g. the season <strong>when</strong> roses bloom</p>
+            </div>
+
+            <div class="rounded-2xl bg-rose-50/80 border-2 border-rose-300 p-3.5 text-center space-y-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-700 text-white font-extrabold">WHY (အကြောင်းပြချက်)</span>
+              <p class="font-extrabold text-slate-900 pt-1">N (အကြောင်းပြချက်) + <span class="text-rose-700">why</span> + Sub + V</p>
+              <p class="text-[11px] text-slate-600">e.g. the reason <strong>why</strong> he left early</p>
+            </div>
+          </div>
+        </article>
+      `,
+
+      "extra-reported": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL 4-STEP PIPELINE</span>
+            <span class="text-xs font-semibold text-slate-500">Direct Speech ➔ Reported Speech</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            Reported Speech ပြောင်းလဲခြင်း အဆင့် (၄) ဆင့် လမ်းညွှန်ပုံစံ
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-900 text-white space-y-1">
+              <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-extrabold text-[10px]">STEP 1</span>
+              <strong class="block text-amber-300">Reporting Verb &amp; Link</strong>
+              <p class="text-slate-300 text-[11px]">said to ➔ told / asked / told (+ to V₁), မျက်တောင်ဖွင့်/ပိတ် (" ") ဖြုတ်ပါ။</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-emerald-50 border-2 border-emerald-300 space-y-1">
+              <span class="px-2 py-0.5 rounded bg-emerald-700 text-white font-extrabold text-[10px]">STEP 2</span>
+              <strong class="block text-emerald-900">Verb Tense Backshift</strong>
+              <p class="text-slate-700 text-[11px]">V₁ ➔ V₂ | V₂ ➔ had+V₃ | am/is/are ➔ was/were | will ➔ would</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-indigo-50 border-2 border-indigo-300 space-y-1">
+              <span class="px-2 py-0.5 rounded bg-indigo-700 text-white font-extrabold text-[10px]">STEP 3</span>
+              <strong class="block text-indigo-900">Pronoun Shift</strong>
+              <p class="text-slate-700 text-[11px]"><strong>I / We</strong> ➔ Speaker ကိုကြည့် | <strong>You</strong> ➔ Listener ကိုကြည့်</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-rose-50 border-2 border-rose-300 space-y-1">
+              <span class="px-2 py-0.5 rounded bg-rose-700 text-white font-extrabold text-[10px]">STEP 4</span>
+              <strong class="block text-rose-900">Time &amp; Place Shift</strong>
+              <p class="text-slate-700 text-[11px]">now ➔ then | today ➔ that day | here ➔ there | tomorrow ➔ the next day</p>
+            </div>
+          </div>
+
+          <!-- Sub-You vs Obj-You Visual Formula -->
+          <div class="rounded-xl bg-indigo-950 text-white p-3.5 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
+            <span class="text-amber-300 font-bold">You ခွဲခြားနည်း:</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-600 font-extrabold">(Sub) You</span>
+            <span class="font-bold">+</span>
+            <span class="px-2.5 py-1 rounded bg-slate-700 font-bold">Verb</span>
+            <span class="font-bold">+</span>
+            <span class="px-2.5 py-1 rounded bg-rose-600 font-extrabold">(Obj) You</span>
+            <span class="text-[11px] text-slate-300">(Verb ရှေ့က You = Sub / Verb နောက်က You = Obj)</span>
+          </div>
+        </article>
+      `,
+
+      "extra-passive": `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-950 text-amber-300">VISUAL X-SWAP DIAGRAM</span>
+            <span class="text-xs font-semibold text-slate-500">Active Voice ➔ Passive Voice</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            Active မှ Passive Voice နေရာလဲလှယ်ပုံ ပြဇယား (X-Cross Transformation)
+          </h3>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+            <!-- Active Row -->
+            <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+              <span class="px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-900 font-extrabold w-1/3 text-center">
+                1. Subject (ပြုလုပ်သူ)
+              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-900 font-extrabold w-1/3 text-center">
+                2. Verb (Active)
+              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold w-1/3 text-center">
+                3. Object (ခံရသူ)
+              </span>
+            </div>
+
+            <!-- Cross Arrows Indicator -->
+            <div class="flex items-center justify-around text-xs font-extrabold text-indigo-700">
+              <span>↘ နောက်ဆုံးပို့ (by + Sub)</span>
+              <span>⬇ Be + V₃ ပြောင်း</span>
+              <span>↙ ရှေ့ဆုံးပို့ (New Sub)</span>
+            </div>
+
+            <!-- Passive Row -->
+            <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white font-extrabold w-1/3 text-center shadow-sm">
+                Object (ရှေ့ရောက်)
+              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-indigo-950 text-amber-300 font-extrabold w-1/3 text-center shadow-sm">
+                Be + V₃ (Past Participle)
+              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-rose-700 text-white font-extrabold w-1/3 text-center shadow-sm">
+                by + Subject
+              </span>
+            </div>
+          </div>
+        </article>
+      `
+    };
+
+    // =========================================================================
+    // 2. COMPLETE GRAMMAR UNITS DATA (UNITS 1–12 + REPORTED SPEECH + PASSIVE)
+    // =========================================================================
+    const GRAMMAR_UNITS = [
+      // =======================================================================
+      // UNIT 1: MODAL AUXILIARIES (CAN, SHOULD, MUST)
+      // =======================================================================
+      {
+        id: "unit-1",
+        category: "unit",
+        unitNo: 1,
+        shortLabel: "Unit 1",
+        code: "UNIT 1 • 1C GRAMMAR",
+        lessonName: "Good Manners",
+        titleEn: "Modal Auxiliaries: can, should, must",
+        titleMm: "အကူကြိယာများ (can, should, must) အသုံးပြုပုံ",
+        overviewMm: "Modal Auxiliary Verbs (can, should, must) များသည် ပင်မကြိယာ (v-inf / V₁) ၏ ရှေ့တွင် လိုက်၍ ခွင့်ပြုချက်၊ ရုပ်ပိုင်းဆိုင်ရာစွမ်းရည်၊ ကျွမ်းကျင်မှု၊ ဖြစ်နိုင်ချေ၊ အကြံပေးချက်၊ တာဝန်ဝတ္တရားနှင့် တားမြစ်ချက်တို့ကို ဖော်ပြရန် အသုံးပြုပါသည်။",
+        structures: [
+          {
+            label: "1. Can — ဝါကျတည်ဆောက်ပုံ ၃ မျိုး (Affirmative / Negative / Interrogative)",
+            formula: "Aff: Sub + can + v-inf | Neg: Sub + cannot / can't + v-inf | Int: Can + sub + v-inf...?",
+            exampleEn: "Can I use your phone? — Yes, you can. / No, you can't.",
+            exampleMm: "ကျွန်ုပ် သင့်ဖုန်းကို သုံးလို့ ရမလား။ — ဟုတ်ကဲ့၊ ရပါတယ်။ / မရပါဘူး။"
+          },
+          {
+            label: "2. Should — ဝါကျတည်ဆောက်ပုံ ၃ မျိုး (Affirmative / Negative / Interrogative)",
+            formula: "Aff: Sub + should + v-inf | Neg: Sub + should not / shouldn't + v-inf | Int: Should + sub + v-inf...?",
+            exampleEn: "You should respect your elders and shouldn't speak rudely.",
+            exampleMm: "သင်သည် လူကြီးသူမများကို လေးစားသင့်ပြီး ရိုင်းပျစွာ မပြောဆိုသင့်ပါ။"
+          },
+          {
+            label: "3. Must — ဝါကျတည်ဆောက်ပုံ ၃ မျိုး (Affirmative / Negative / Interrogative)",
+            formula: "Aff: Sub + must + v-inf | Neg: Sub + must not / mustn't + v-inf | Int: Must + sub + v-inf...?",
+            exampleEn: "Students must wear uniforms and mustn't bring mobile phones to school.",
+            exampleMm: "ကျောင်းသားများသည် ကျောင်းဝတ်စုံ ဝတ်ဆင်ရမည်ဖြစ်ပြီး ကျောင်းသို့ လက်ကိုင်ဖုန်း လုံးဝ မယူဆောင်ရပါ။"
+          }
+        ],
+        goldenNoteMm: "အထူးသတိပြုရန် - Modal Verbs (can, should, must) များနောက်တွင် အမြဲတမ်း မူရင်းကြိယာ (v-inf / V₁) ကိုသာ ထည့်ရမည်။ (-s, -es, -ed, -ing နှင့် to လုံးဝ မထည့်ရပါ။)",
+        comparisonTable: {
+          title: "Can, Should နှင့် Must တို့၏ အသုံးပြုပုံ နှိုင်းယှဉ်ဇယား (Quick Comparison)",
+          headers: ["Can", "Should", "Must"],
+          rows: [
+            [
+              "ခွင့်ပြုချက် တောင်းဆိုရန် နဲ့ ပေးရန် (Permission)",
+              "လုပ်ရပ်က လိုအပ်တယ်လို့ ထင်တဲ့အခါ (သို့) ကျိုးကြောင်းဆီလျော်တယ်လို့ ထင်တဲ့အခါ",
+              "လက်ရှိအချိန်မှာ တာဝန်ဝတ္တရားနဲ့ လိုအပ်မှုကို ပြောဖို့ရန် (Obligation & Necessity)"
+            ],
+            [
+              "ရုပ်ပိုင်းဆိုင်ရာ စွမ်းရည်ကို ဖော်ပြရန် (Physical Ability)",
+              "တာဝန်ဝတ္တရားနဲ့ အကြံပေးမှုကို ဖော်ပြဖို့ရန် (Duty & Advice)",
+              "မကောင်းတဲ့ အကျိုးဆက်နဲ့ ပတ်သက်ပြီး ပြောဖို့ရန် (Negative Consequence)"
+            ],
+            [
+              "ရရှိထားသော ကျွမ်းကျင်မှုတစ်ခုကို ဖော်ပြရန် (Acquired Skill)",
+              "—",
+              "တားမြစ်ချက် (သို့) ခွင့်မပြုသော တစ်စုံတစ်ခုကို ပြောဖို့ရန် 'mustn't + v-inf' ကို သုံးပါတယ်။"
+            ],
+            [
+              "ဖြစ်နိုင်ချေကို ဖော်ပြဖို့ရန် (Possibility)",
+              "—",
+              "—"
+            ]
+          ]
+        },
+        sections: [
+          {
+            badge: "1. CAN / CANNOT (CAN'T)",
+            color: "emerald",
+            headingEn: "Uses of 'Can' & 'Can't' (၄ မျိုး)",
+            headingMm: "'Can' နှင့် 'Can't' အသုံးပြုပုံ အသေးစိတ်",
+            rules: [
+              {
+                useTitle: "(၁) ခွင့်ပြုချက် တောင်းဆိုရန် နဲ့ ပေးရန် (To ask for and give permission)",
+                descMm: "တစ်စုံတစ်ရာ ပြုလုပ်ရန် ခွင့်တောင်းသည့်အခါနှင့် ခွင့်ပြုပေးသည့်အခါတွင် သုံးသည်။",
+                exEn: "Can I borrow your dictionary for a while? — Yes, you can.",
+                exMm: "ခဏလောက် သင့်အဘိဓာန် ငှားလို့ရမလား။ — ဟုတ်ကဲ့၊ ရပါတယ်။"
+              },
+              {
+                useTitle: "(၂) ရုပ်ပိုင်းဆိုင်ရာ စွမ်းရည်ကို ဖော်ပြရန် (To express physical ability)",
+                descMm: "လူ သို့မဟုတ် သတ္တဝါတစ်ဦး၏ ကိုယ်ကာယ လုပ်ဆောင်နိုင်စွမ်းကို ပြောရာတွင် သုံးသည်။",
+                exEn: "My grandfather is eighty years old, but he can still walk without a stick.",
+                exMm: "ကျွန်ုပ်၏ အဘိုးသည် အသက် ၈၀ ရှိပြီဖြစ်သော်လည်း တုတ်ကောက်မပါဘဲ လမ်းလျှောက်နိုင်သေးသည်။"
+              },
+              {
+                useTitle: "(၃) ရရှိထားသော ကျွမ်းကျင်မှုတစ်ခုကို ဖော်ပြရန် (To express an acquired skill)",
+                descMm: "လေ့ကျင့်သင်ယူမှုဖြင့် တတ်မြောက်ထားသော အတတ်ပညာ/ကျွမ်းကျင်မှုကို ပြောရာတွင် သုံးသည်။",
+                exEn: "She can speak three languages fluently: Myanmar, English, and Japanese.",
+                exMm: "သူမသည် မြန်မာ၊ အင်္ဂလိပ်နှင့် ဂျပန် ဘာသာစကား သုံးမျိုးကို ကျွမ်းကျင်စွာ ပြောဆိုနိုင်သည်။"
+              },
+              {
+                useTitle: "(၄) ဖြစ်နိုင်ချေကို ဖော်ပြဖို့ရန် (To express possibility)",
+                descMm: "အခြေအနေတစ်ခု ဖြစ်နိုင်ခြေ ရှိကြောင်းကို ဖော်ပြရာတွင် သုံးသည်။",
+                exEn: "Learning good manners at home can help children become polite citizens.",
+                exMm: "အိမ်တွင် အမူအကျင့်ကောင်းများ သင်ယူခြင်းသည် ကလေးများအား ယဉ်ကျေးသော နိုင်ငံသားများ ဖြစ်လာစေရန် ကူညီပေးနိုင်သည်။"
+              }
+            ]
+          },
+          {
+            badge: "2. SHOULD / SHOULDN'T",
+            color: "indigo",
+            headingEn: "Uses of 'Should' & 'Shouldn't' (၂ မျိုး)",
+            headingMm: "'Should' နှင့် 'Shouldn't' အသုံးပြုပုံ အသေးစိတ်",
+            rules: [
+              {
+                useTitle: "(၁) လုပ်ရပ်က လိုအပ်တယ် / ကျိုးကြောင်းဆီလျော်တယ်လို့ ထင်တဲ့အခါ",
+                descMm: "လုပ်ဆောင်သင့်သော အပြုအမူ ဖြစ်ကြောင်း ယူဆသည့်အခါ သုံးသည်။",
+                exEn: "If we accidentally hurt someone, we should say 'I'm sorry.'",
+                exMm: "ကျွန်ုပ်တို့သည် တစ်စုံတစ်ဦးကို မတော်တဆ ထိခိုက်နာကျင်စေမိပါက 'တောင်းပန်ပါတယ်' ဟု ပြောသင့်သည်။"
+              },
+              {
+                useTitle: "(၂) တာဝန်ဝတ္တရားနဲ့ အကြံပေးမှုကို ဖော်ပြဖို့ရန် (Duty & Giving Advice)",
+                descMm: "အကြံဉာဏ်ပေးသည့်အခါနှင့် မလုပ်သင့်ကြောင်း တားမြစ်အကြံပေးရာ (shouldn't) တွင် သုံးသည်။",
+                exEn: "You should eat a balanced diet, and you shouldn't skip breakfast.",
+                exMm: "သင်သည် မျှတသော အစားအစာကို စားသင့်ပြီး မနက်စာကို မစားဘဲ မနေသင့်ပါ။"
+              }
+            ]
+          },
+          {
+            badge: "3. MUST / MUSTN'T",
+            color: "rose",
+            headingEn: "Uses of 'Must' & 'Mustn't' (၃ မျိုး)",
+            headingMm: "'Must' နှင့် 'Mustn't' အသုံးပြုပုံ အသေးစိတ်",
+            rules: [
+              {
+                useTitle: "(၁) လက်ရှိအချိန်မှာ တာဝန်ဝတ္တရားနဲ့ လိုအပ်မှုကို ပြောဖို့ရန်",
+                descMm: "ပစ္စုပ္ပန်တွင် မဖြစ်မနေ လိုက်နာလုပ်ဆောင်ရမည့် စည်းကမ်းနှင့် တာဝန်များအတွက် သုံးသည်။",
+                exEn: "Passengers must fasten their seat belts during take-off and landing.",
+                exMm: "ခရီးသည်များသည် လေယာဉ်အတက်နှင့် အဆင်းပြုလုပ်စဉ် ထိုင်ခုံခါးပတ်များကို မဖြစ်မနေ ပတ်ထားရမည်။"
+              },
+              {
+                useTitle: "(၂) မကောင်းတဲ့ အကျိုးဆက်နဲ့ ပတ်သက်ပြီး ပြောဖို့ရန် (Negative Consequence)",
+                descMm: "မလုပ်ပါက ဆိုးကျိုး (or else / otherwise) ဖြစ်လာမည်ကို သတိပေးရာတွင် သုံးသည်။",
+                exEn: "You must study hard, or else you will fail the examination.",
+                exMm: "သင် စာကြိုးစားရမည်၊ သို့မဟုတ်ပါက စာမေးပွဲ ကျရှုံးလိမ့်မည်။"
+              },
+              {
+                useTitle: "(၃) တားမြစ်ချက် / ခွင့်မပြုသော အရာကို ပြောဖို့ရန် ('mustn't + v-inf')",
+                descMm: "စည်းကမ်းအရ လုံးဝခွင့်မပြုသော တားမြစ်ချက်များအတွက် mustn't + v-inf ကို သုံးသည်။",
+                exEn: "Visitors mustn't take photographs inside the museum.",
+                exMm: "ဧည့်သည်များသည် ပြတိုက်အတွင်း၌ ဓာတ်ပုံ လုံးဝ မရိုက်ရပါ။"
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            no: 1,
+            type: "Fill in the blank (can / should / must / mustn't)",
+            q: "You _______ enter the laboratory without wearing a safety coat. It is strictly forbidden.",
+            ans: "mustn't",
+            expMm: "'strictly forbidden' (လုံးဝတားမြစ်ထားသည်) ဟု ပါသောကြောင့် တားမြစ်ချက်ပြ mustn't ကို သုံးရပါမည်။"
+          },
+          {
+            no: 2,
+            type: "Fill in the blank (can / should / must / mustn't)",
+            q: "A: I always feel tired in the morning.  B: You _______ go to bed earlier and get enough sleep.",
+            ans: "should",
+            expMm: "အကြံဉာဏ်ပေးခြင်း (Giving advice) ဖြစ်သောကြောင့် should ကို သုံးရပါမည်။"
+          },
+          {
+            no: 3,
+            type: "Rewrite the sentence",
+            q: "It is against the rules for students to bring mobile phones to school. (Use 'mustn't')",
+            ans: "Students mustn't bring mobile phones to school.",
+            expMm: "'It is against the rules' ကို ဖြုတ်ပြီး mustn't + V₁ (bring) ဖြင့် ပြန်ရေးရပါမည်။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // UNIT 2: RELATIVE CLAUSES (WHO, WHOM, WHOSE, WHICH, THAT)
+      // =======================================================================
+      {
+        id: "unit-2",
+        category: "unit",
+        unitNo: 2,
+        shortLabel: "Unit 2",
+        code: "UNIT 2 • 2C GRAMMAR",
+        lessonName: "Key to Happiness",
+        titleEn: "Relative Clauses (Defining & Non-defining)",
+        titleMm: "ဆက်စပ်ဝါကျငယ်များ (who, whom, whose, which, that)",
+        overviewMm: "နာမ် (Noun) တစ်ခုကို အထူးပြုဖော်ပြရန် who, whom, whose, which, that တို့ဖြင့် ချိတ်ဆက်ရေးသားသော Relative Clauses ဖြစ်ပါသည်။ အဓိပ္ပာယ်ပြည့်စုံရန် မရှိမဖြစ် လိုအပ်သော Defining Relative Clause နှင့် အပိုသတင်းအချက်အလက် ပေးသော Non-defining Relative Clause ဟူ၍ (၂) မျိုးရှိပါသည်။",
+        structures: [
+          {
+            label: "1. Defining Relative Clause (မရှိမဖြစ် အထူးပြု ဝါကျငယ် — ကော်မာ မထည့်ရ)",
+            formula: "N + who / whom / whose / which / that + ...",
+            exampleEn: "The news that he told you is not true.",
+            exampleMm: "သူသင့်ကို ပြောပြခဲ့သော သတင်းသည် မမှန်ပါ။"
+          },
+          {
+            label: "2. Non-defining Relative Clause (အပိုအထူးပြု ဝါကျငယ် — ရှေ့နောက် ကော်မာ ခံရမည်)",
+            formula: "Proper Noun / Specific N , who / whom / whose / which + ... , Main Verb ...",
+            exampleEn: "This movie, which I watched last night, has caught the attention of the media.",
+            exampleMm: "ကျွန်တော် မနေ့ညက ကြည့်ခဲ့တဲ့ ဒီရုပ်ရှင်က မီဒီယာတွေရဲ့ အာရုံစိုက်မှုကို ခံရတယ်။"
+          }
+        ],
+        goldenNoteMm: "အထူးသတိပြုရန် - Non-defining Relative Clause (ကော်မာပါသော ဝါကျ) မှာ who, whom, whose, which ကိုသုံးလို့ရတယ်။ 'that' ကို လုံးဝ သုံးလို့မရပါ။",
+        sections: [
+          {
+            badge: "5 GOLDEN PATTERNS",
+            color: "emerald",
+            headingEn: "Relative Pronoun ရွေးချယ်နည်း ပုံသေနည်း (၅) ချက်",
+            headingMm: "Pattern: N + Relative Pronoun",
+            rules: [
+              {
+                useTitle: "✓ N လူ (ပြုလုပ်သူ Subject) + who + V",
+                descMm: "အထူးပြုခံရသော နာမ်သည် လူဖြစ်ပြီး ဖြုတ်လိုက်သည့် နာမ်စားက ပြုလုပ်သူ (he, she, they) ဖြစ်လျှင် who နောက်၌ Verb တိုက်ရိုက်လိုက်သည်။",
+                exEn: "The girl who won the first prize is my cousin.",
+                exMm: "ပထမဆု ရရှိခဲ့သော မိန်းကလေးသည် ကျွန်ုပ်၏ ဝမ်းကွဲညီမ ဖြစ်သည်။"
+              },
+              {
+                useTitle: "✓ N လူ (ခံရသူ Object) + whom + Sub + V",
+                descMm: "အထူးပြုခံရသော နာမ်သည် လူဖြစ်ပြီး ဖြုတ်လိုက်သည့် နာမ်စားက ခံရသူ (him, her, them) ဖြစ်လျှင် whom နောက်၌ Subject + Verb လိုက်သည်။",
+                exEn: "The teacher whom all students respect is retiring next month.",
+                exMm: "ကျောင်းသားအားလုံး လေးစားကြသော ဆရာသည် လာမည့်လတွင် အငြိမ်းစားယူတော့မည်။"
+              },
+              {
+                useTitle: "✓ N လူ (ပိုင်ဆိုင်သူ Possessive) + whose + N",
+                descMm: "ပိုင်ဆိုင်မှုပြ နာမ်စား (his, her, their, its) နေရာတွင် whose သုံးပြီး နောက်တွင် ပိုင်ဆိုင်သည့် နာမ် (Noun) ကပ်လိုက်ရသည်။",
+                exEn: "I met a boy whose father is a famous doctor.",
+                exMm: "ဖခင်ဖြစ်သူမှာ နာမည်ကြီး ဆရာဝန်တစ်ဦးဖြစ်သော ကောင်လေးတစ်ယောက်နှင့် ကျွန်ုပ် တွေ့ဆုံခဲ့သည်။"
+              },
+              {
+                useTitle: "✓ N လူမဟုတ် + which / that + Sub + V  (သို့)  + V",
+                descMm: "အရာဝတ္ထု၊ တိရစ္ဆာန် ဖြစ်ပြီး ဖြုတ်လိုက်သည့် နာမ်စား (it, them) နေရာတွင် which သို့မဟုတ် that ကို အသုံးပြုရသည်။",
+                exEn: "I brought the dictionary that Nilar wanted.",
+                exMm: "နီလာ လိုချင်တဲ့ အဘိဓာန်စာအုပ်ကို ကျွန်တော် ယူလာခဲ့တယ်။"
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            no: 1,
+            type: "Join the sentences using 'who'",
+            q: "A girl won the essay competition. She is my classmate.",
+            ans: "The girl who won the essay competition is my classmate.",
+            expMm: "'She' ကိုဖြုတ်၊ 'A girl' ကို တိကျသွားသဖြင့် 'The girl' ပြောင်း၊ ပြုလုပ်သူလူဖြစ်၍ 'who' ထည့်ပြီး ကျန်တာဆက်ရေးရပါမည်။"
+          },
+          {
+            no: 2,
+            type: "Join the sentences using 'whose'",
+            q: "I talked to a woman. Her car had broken down on the road.",
+            ans: "I talked to a woman whose car had broken down on the road.",
+            expMm: "ပိုင်ဆိုင်မှုပြ နာမ်စား 'Her' ကို ဖြုတ်ပြီး ၎င်းနေရာတွင် 'whose' ကို အစားထိုးထည့်ရပါမည်။"
+          },
+          {
+            no: 3,
+            type: "Non-defining Relative Clause",
+            q: "Bagan is an ancient city. Thousands of tourists visit it every year.",
+            ans: "Bagan, which thousands of tourists visit every year, is an ancient city.",
+            expMm: "Bagan သည် တစ်ခုတည်းသော မြို့နာမည်ဖြစ်၍ Non-defining clause ဖြစ်သည်။ ရှေ့နောက် ကော်မာ (,) ခံပြီး 'which' ကို သုံးရမည်။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // UNIT 3: PARTICIPLE PHRASES, CLEFT SENTENCES & NOT ONLY...BUT ALSO
+      // =======================================================================
+      {
+        id: "unit-3",
+        category: "unit",
+        unitNo: 3,
+        shortLabel: "Unit 3",
+        code: "UNIT 3 • 3C GRAMMAR",
+        lessonName: "Diet and Nutrition",
+        titleEn: "Participle Phrases, Cleft Sentences & Not only ... but also",
+        titleMm: "Participle Phrases၊ It is/was ... who/that နှင့် Not only ... but also",
+        overviewMm: "Unit 3 တွင် အရေးကြီးသော ဝါကျတည်ဆောက်ပုံ (၃) မျိုး ပါဝင်ပါသည် — (၁) Participle Phrases ဖြင့် ဝါကျပေါင်းစပ်ခြင်း၊ (၂) It is / It was ... who / that ဖြင့် အလေးအနက်ထား ရေးသားခြင်း (Cleft Sentences) နှင့် (၃) Not only ... but also ... (ပုံမှန်ပုံစံနှင့် ဝါကျအစ Inversion ပုံစံ) တို့ ဖြစ်ကြသည်။",
+        structures: [
+          {
+            label: "Pattern (A): Participle Phrases",
+            formula: "Participle phrase (V-ing / V3 / Having + V3) .......................... , Sub + V ..........................",
+            exampleEn: "Having finished the exam, she felt very happy.",
+            exampleMm: "စာမေးပွဲပြီးသွားသောကြောင့် သူမ အရမ်းပျော်တယ်။"
+          },
+          {
+            label: "Pattern (B): Cleft Sentences (အလေးအနက်ထား ဖော်ပြခြင်း)",
+            formula: "It is / It was + N / N phrase / Adverbial phrase + who / that ....................",
+            exampleEn: "It was in the mathematics competition that my daughter won the first prize.",
+            exampleMm: "ကျွန်မသမီး ပထမဆုရခဲ့တာက သင်္ချာပြိုင်ပွဲမှာ ဖြစ်ပါတယ်။"
+          },
+          {
+            label: "Pattern (C): Not only ... but also ... (ဝါကျအစ Inversion ပုံစံ)",
+            formula: "Not only + H.V (do/does/did/is/was...) + Sub + M.V ...... , but + Sub + (H.V) + also + M.V ......",
+            exampleEn: "Not only did he win the prize, but he also broke the school record.",
+            exampleMm: "သူသည် ဆုရရှိခဲ့ရုံသာမက ကျောင်းစံချိန်ကိုပါ ချိုးနိုင်ခဲ့သည်။"
+          }
+        ],
+        goldenNoteMm: "Not only ဝါကျအစတွင် သုံးသောအခါ — ပထမဝါကျပိုင်းမှ Verb သည် V₁ ဖြစ်လျှင် do၊ V₁+s/es ဖြစ်လျှင် does၊ V₂ ဖြစ်လျှင် did ကို Subject ရှေ့တွင် ထည့်ပေးရမည်။",
+        sections: [
+          {
+            badge: "PARTICIPLE PHRASES & CLEFT SENTENCES",
+            color: "emerald",
+            headingEn: "Participle Phrases နှင့် Cleft Sentences ပြောင်းနည်း Keys",
+            headingMm: "အဆင့်ဆင့် ပြောင်းလဲနည်း",
+            rules: [
+              {
+                useTitle: "Participle Phrase Key (1) – (5)",
+                descMm: "• ပြုလုပ်ကြောင်း ➔ V-ing | ပြုလုပ်ခံရကြောင်း ➔ V3 | ပြုလုပ်ပြီးစီးကြောင်း ➔ having + V3\n• စကားဆက် (After, When, Because, As) ဖြုတ်ပြီး Comma (,) ခြားပါ။ ဒုတိယ Sub သည် နာမ်စားဖြစ်နေလျှင် ပထမ Sub နာမ်အရင်း ပြန်ထည့်ပါ။",
+                exEn: "Because Mg Mg felt tired, he went to bed early. ➔ Feeling tired, Mg Mg went to bed early.",
+                exMm: "မောင်မောင် ပင်ပန်းနေသောကြောင့် စောစော အိပ်ရာဝင်ခဲ့သည်။"
+              },
+              {
+                useTitle: "Cleft Sentence Key (1) – (5)",
+                descMm: "• V1 ဖြစ်လျှင် It is / V2 ဖြစ်လျှင် It was ရေး ➔ အလေးပြုစကားစု ထည့် ➔ လူဖြစ်လျှင် who / လူမဟုတ်လျှင် that ဖြင့် ဆက်ပါ။",
+                exEn: "It was in the mathematics competition that my daughter won the first prize.",
+                exMm: "ကျွန်မသမီး ပထမဆုရခဲ့တာက သင်္ချာပြိုင်ပွဲမှာ ဖြစ်ပါတယ်။"
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            no: 1,
+            type: "Participle Phrase",
+            q: "Because Daw Mya did not know the way, she asked a policeman for help.",
+            ans: "Not knowing the way, Daw Mya asked a policeman for help.",
+            expMm: "အငြင်းဝါကျ ဖြစ်သောကြောင့် 'Not + V-ing' ဖြင့် စရေးပြီး ဒုတိယဝါကျမှ 'she' နေရာတွင် နာမ်အရင်း 'Daw Mya' ကို အစားထိုးပေးရပါမည်။"
+          },
+          {
+            no: 2,
+            type: "Cleft Sentence",
+            q: "Annie Sullivan taught Helen Keller how to communicate. (Emphasize 'Annie Sullivan')",
+            ans: "It was Annie Sullivan who taught Helen Keller how to communicate.",
+            expMm: "'taught' သည် V2 ဖြစ်၍ 'It was' သုံးပြီး လူဖြစ်သောကြောင့် 'who' ဖြင့် ဆက်ရပါမည်။"
+          },
+          {
+            no: 3,
+            type: "Not only ... but also (Inversion)",
+            q: "Trees provide us with shade. They also prevent soil erosion. (Begin with 'Not only')",
+            ans: "Not only do trees provide us with shade, but they also prevent soil erosion.",
+            expMm: "'provide' သည် V1 ဖြစ်သောကြောင့် 'Not only do trees provide...' ဟု ရေးရပါမည်။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // UNIT 4: ADJECTIVES WITH PREPOSITIONS
+      // =======================================================================
+      {
+        id: "unit-4",
+        category: "unit",
+        unitNo: 4,
+        shortLabel: "Unit 4",
+        code: "UNIT 4 • 4C GRAMMAR",
+        lessonName: "Emotional Well-being",
+        titleEn: "Adjectives with Prepositions",
+        titleMm: "ဝိဘတ်များနှင့် တွဲဖက်သုံးရသော နာမဝိသေသနများ",
+        overviewMm: "\"When we study adjectives, it is a good idea to study the prepositions that go with them.\" — အင်္ဂလိပ်စာတွင် Adjective အချို့သည် သတ်မှတ်ထားသော Preposition (of, at, with, about, for, to, in, from) များနှင့်သာ တွဲဖက်အသုံးပြုရပါသည်။",
+        structures: [
+          {
+            label: "Pattern (1): Followed by a Noun or Pronoun",
+            formula: "Subject + Be / Linking Verb + Adjective + Preposition + Noun / Pronoun",
+            exampleEn: "If you are envious of someone, you are likely to experience negative emotions.",
+            exampleMm: "သင်သည် တစ်စုံတစ်ဦးအပေါ် မနာလိုဝန်တိုစိတ် ဖြစ်ပေါ်ပါက အပျက်သဘောဆောင်သော စိတ်ခံစားချက်များ ကြုံတွေ့ရနိုင်ခြေ ရှိပါသည်။"
+          },
+          {
+            label: "Pattern (2): Followed by a Verb (V-ing)",
+            formula: "Subject + Be + Adjective + Preposition + V-ing (Gerund)",
+            exampleEn: "She is very good at managing her stress during examinations.",
+            exampleMm: "သူမသည် စာမေးပွဲကာလအတွင်း စိတ်ဖိစီးမှုကို ထိန်းချုပ်စီမံရာတွင် အလွန်တော်သည်။"
+          }
+        ],
+        goldenNoteMm: "အထူးသတိပြုရန် - Preposition (of, at, in, with, about, for, to, from) များနောက်တွင် ကြိယာ (Verb) လိုက်ပါက အမြဲတမ်း V-ing (Gerund) ပုံစံသို့ ပြောင်းပေးရမည်။",
+        prepositionGroups: [
+          {
+            prep: "+ OF",
+            color: "emerald",
+            items: [
+              { adj: "envious of", mm: "မနာလိုဝန်တိုဖြစ်သော", ex: "We shouldn't be envious of others' success." },
+              { adj: "afraid of / scared of", mm: "ကြောက်ရွံ့သော", ex: "The trees are afraid of the approaching storm." },
+              { adj: "proud of", mm: "ဂုဏ်ယူသော", ex: "Her parents are very proud of her achievement." },
+              { adj: "aware of", mm: "သတိပြုမိသော / သိရှိသော", ex: "People should be aware of the dangers of pollution." }
+            ]
+          },
+          {
+            prep: "+ AT / WITH / ABOUT / FOR",
+            color: "indigo",
+            items: [
+              { adj: "good at / surprised at", mm: "တော်သော / အံ့ဩသော", ex: "Kyaw Thura wants to be good at English." },
+              { adj: "angry with / pleased with", mm: "စိတ်ဆိုးသော / ကျေနပ်သော", ex: "Annie was never angry with Helen for her mistakes." },
+              { adj: "excited about / worried about", mm: "စိတ်လှုပ်ရှားသော / စိုးရိမ်သော", ex: "Annie felt excited about teaching a deaf-blind child." },
+              { adj: "famous for / responsible for", mm: "ကျော်ကြားသော / တာဝန်ရှိသော", ex: "Elders are responsible for imparting good manners to children." }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            no: 1,
+            type: "Choose the correct preposition",
+            q: "If you are envious _______ someone, you are more likely to experience negative emotions.",
+            ans: "of",
+            expMm: "Unit 2 နှင့် Unit 4 ပြဋ္ဌာန်းစာအုပ်ပါ အသုံးအနှုန်းအရ 'envious of' ဖြစ်ပါသည်။"
+          },
+          {
+            no: 2,
+            type: "Choose the correct preposition",
+            q: "Eating too much processed food is bad _______ our health because it contains high sodium.",
+            ans: "for",
+            expMm: "ကျန်းမာရေးအတွက် ဆိုးကျိုးရှိကြောင်း ပြောလိုသဖြင့် 'bad for' ကို သုံးရပါမည်။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // UNIT 5: SUBORDINATING CONJUNCTIONS IN ADVERBIAL CLAUSES
+      // =======================================================================
+      {
+        id: "unit-5",
+        category: "unit",
+        unitNo: 5,
+        shortLabel: "Unit 5",
+        code: "UNIT 5 • 5C GRAMMAR",
+        lessonName: "Colours",
+        titleEn: "Subordinating Conjunctions in Adverbial Clauses",
+        titleMm: "ကြိယာဝိသေသန ဝါကျငယ်သုံး စကားဆက်များ (၉ မျိုးနှင့် ဝါကျပြောင်းနည်း)",
+        overviewMm: "Adverbial Clauses များသည် ပင်မဝါကျ (Main Clause) ၏ အချိန်၊ နေရာ၊ အမူအရာ၊ နှိုင်းယှဉ်မှု၊ အကြောင်းပြချက်၊ ရည်ရွယ်ချက်၊ ရလဒ်၊ အခြေအနေ နှင့် ဆန့်ကျင်ဘက် သဘောတရား (၉) မျိုးကို အထူးပြုဖော်ပြရန် Subordinating Conjunctions များဖြင့် ချိတ်ဆက်ရေးသားသော ဝါကျငယ်များ ဖြစ်ကြသည်။",
+        structures: [
+          {
+            label: "1. As soon as ⇄ No sooner ... than (ဖြစ်လျှင်ဖြစ်ခြင်း / နှင့်တစ်ပြိုင်နက်)",
+            formula: "As soon as + Sub + V2 / had + V3 ...... , Sub + V ......  ⇄  No sooner + did/had + Sub + V1/V3 ...... than Sub + V ......",
+            exampleEn: "No sooner did the teacher enter the room than the students stood up.",
+            exampleMm: "ဆရာ အခန်းထဲ ဝင်လာလျှင်ဝင်လာခြင်း ကျောင်းသားများ မတ်တပ်ရပ်ကြသည်။"
+          },
+          {
+            label: "2. Although ⇄ In spite of (သော်လည်း / လင့်ကစား)",
+            formula: "Although + Sub + V ...... , Sub + V ......  ⇄  In spite of + (Possessive) + V-ing / Noun phrase ...... , Sub + V ......",
+            exampleEn: "In spite of raining heavily, they went out.",
+            exampleMm: "မိုးသည်းထန်စွာ ရွာသော်လည်း သူတို့ အပြင်ထွက်ခဲ့ကြသည်။"
+          },
+          {
+            label: "3. so + Adj/Adv + that  ⇄  such + (a/an) + Adj + N + that (ရလဒ်ပြ)",
+            formula: "Sub + V + so + Adj/Adv + that + Sub + V  ⇄  Sub + V + such + (a/an) + Adj + N + that + Sub + V",
+            exampleEn: "It was such strong wind that the trees cried aloud.",
+            exampleMm: "လေပြင်းသည် အလွန်ပြင်းထန်လွန်းသဖြင့် သစ်ပင်များ အော်ဟစ်ငိုကြွေးကြသည်။"
+          }
+        ],
+        goldenNoteMm: "အထူးခွဲခြားသိရန် — Purpose (ရည်ရွယ်ချက်) ကို ပြောချင်ရင် 'so that + Sub + V...' ကို သုံးရပြီး၊ Result (ရလဒ်) ကို ပြောချင်ရင် 'so + Adj/Adv + that...' ကို သုံးရပါမည်။",
+        comparisonTable: {
+          title: "Subordinating Conjunctions (၉) မျိုးနှင့် မြန်မာအဓိပ္ပာယ် ဇယားချုပ်",
+          headers: ["Category (အမျိုးအစား)", "Subordinating Conjunctions", "မြန်မာအဓိပ္ပာယ်"],
+          rows: [
+            ["1. Time (အချိန်ပြ)", "when, by the time, after, before, as, as soon as, since, once, until, till, while, whenever", "သောအခါ၊ ပြီးနောက်၊ မတိုင်မီ၊ ဖြစ်လျှင်ဖြစ်ခြင်း၊ ကတည်းက၊ ထိအောင်၊ စဉ်တွင်"],
+            ["2. Place (နေရာပြ)", "where, wherever", "နေရာ၊ နေရာတိုင်း / ဘယ်နေရာပဲဖြစ်ဖြစ်"],
+            ["3. Manner (အမူအရာပြ)", "as, as if, as though", "ကဲ့သို့၊ သကဲ့သို့၊ သလို"],
+            ["4. Comparison (နှိုင်းယှဉ်မှုပြ)", "than, (not) as .... as", "......ထက်၊ .....ကဲ့သို့ (မ) / .....လောက် (မ)"],
+            ["5. Reason (အကြောင်းပြ)", "because, as, since", "သောကြောင့်၊ အဘယ်ကြောင့်ဆိုသော်"],
+            ["6. Purpose (ရည်ရွယ်ချက်ပြ)", "so that, in order that, in case", "အလို့ငှာ၊ သို့မှသာ"],
+            ["7. Result (ရလဒ်ပြ)", "so ..... that, such ..... that", "လွန်း......လို့ (so...that)၊ ဒီလိုကြောင့် (such...that)"],
+            ["8. Condition (အခြေအနေပြ)", "If, unless, provided that, providing that, as long as", "လျှင် (If)၊ မ......လျှင် (unless)၊ လျှင် (as long as)"],
+            ["9. Contrast (ဆန့်ကျင်ဘက်ပြ)", "although, though, even though", "သော်လည်း၊ လည်း"]
+          ]
+        },
+        sections: [
+          {
+            badge: "RULES 1 – 9",
+            color: "emerald",
+            headingEn: "ဝါကျပြောင်းနည်း စည်းမျဉ်းများ (အမှတ် ၁ မှ ၉)",
+            headingMm: "As soon as / No sooner, If / Unless, Although / In spite of, So...that / Such...that",
+            rules: [
+              {
+                useTitle: "Note 4 & 5: As soon as ⇄ No sooner ... than | If ⇄ Unless [Unless = If + not]",
+                descMm: "• No sooner + did + Sub + V1 ... than Sub + V...  |  No sooner + had + Sub + V3 ... than Sub + V...\n• Unless + Sub + V..., Sub + V... (If အပိုင်းမှ အငြင်း 'not' ကို ဖြုတ်ပြီး Unless ထည့်ရမည်)",
+                exEn: "No sooner did the bell ring than the students rushed out. / Unless you work hard, you will fail.",
+                exMm: "ခေါင်းလောင်းထိုးသည်နှင့် တစ်ပြိုင်နက် ကျောင်းသားများ အပြင်သို့ ပြေးထွက်ကြသည်။"
+              },
+              {
+                useTitle: "Note 8 & 9: Although ⇄ In spite of | so + Adj + that ⇄ such + (a/an) + Adj + N + that",
+                descMm: "• Sub တူလျှင် In spite of + Ving..., Sub + V... | Sub မတူလျှင် In spite of + Sub (Possessive) + Ving..., Sub + V...\n• such + (a/an) + Adj + N + that — ရာသီဥတု၊ ရေတွက်မရနာမ် (water, wind, weather)၊ အများကိန်းနာမ်ဖြစ်လျှင် a/an မရေးရ။",
+                exEn: "It was such bad weather that we could not go out.",
+                exMm: "ရာသီဥတု အလွန်ဆိုးရွားလွန်းသဖြင့် ကျွန်ုပ်တို့ အပြင်မထွက်နိုင်ခဲ့ကြပါ။"
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            no: 1,
+            type: "No sooner ... than",
+            q: "As soon as the bell rang, the students rushed out of the classroom. (Begin with 'No sooner')",
+            ans: "No sooner did the bell ring than the students rushed out of the classroom.",
+            expMm: "'rang' သည် V2 ဖြစ်၍ 'No sooner did + Sub + V₁ (ring) + than...' ပုံစံဖြင့် ရေးရပါမည်။"
+          },
+          {
+            no: 2,
+            type: "In spite of",
+            q: "Although U Ba is very old, he still works actively in his garden. (Use 'In spite of')",
+            ans: "In spite of being very old, U Ba still works actively in his garden.",
+            expMm: "Subject (U Ba / he) တူညီသောကြောင့် 'In spite of + V-ing (being very old)' သုံးပြီး ဒုတိယဝါကျတွင် နာမ်အရင်း 'U Ba' ကို ပြန်ရေးပါ။"
+          },
+          {
+            no: 3,
+            type: "such ... that",
+            q: "The problem was so difficult that nobody could solve it. (Use 'such ... that')",
+            ans: "It was such a difficult problem that nobody could solve it.",
+            expMm: "'difficult' သည် 'အ' သံမထွက်သဖြင့် 'a' သုံးကာ 'such a difficult problem that...' ဟု ပြောင်းရေးရပါမည်။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // UNIT 6: NO MATTER + WH-WORDS
+      // =======================================================================
+      {
+        id: "unit-6",
+        category: "unit",
+        unitNo: 6,
+        shortLabel: "Unit 6",
+        code: "UNIT 6 • 6C GRAMMAR",
+        lessonName: "Artificial Intelligence",
+        titleEn: "No matter + Wh-words (No matter clause)",
+        titleMm: "'မည်သို့ပင် ဖြစ်စေကာမူ' အဓိပ္ပာယ်ရသော No matter + Wh-words",
+        overviewMm: "No matter နှင့် စတင်သော ဝါကျငယ်ကို No matter clause ဟု ခေါ်ပါသည်။ မည်သူပင်ဖြစ်စေ၊ မည်သည့်အရာပင်ဖြစ်စေ၊ မည်မျှပင် ခက်ခဲစေကာမူ အကျိုးရလဒ် ပြောင်းလဲသွားမည် မဟုတ်ကြောင်း ဖော်ပြလိုသည့်အခါ အသုံးပြုပါသည်။",
+        structures: [
+          {
+            label: "Pattern (1): Direct Wh-words (who, what, where, when, whether)",
+            formula: "No matter + who / what / where / when / whether + Sub + V1 ...... , Sub + V ......",
+            exampleEn: "No matter where you go, you should always remember your homeland.",
+            exampleMm: "သင် ဘယ်နေရာပဲသွားသွား သင့်မွေးရပ်မြေကို အမြဲသတိရသင့်သည်။"
+          },
+          {
+            label: "Pattern (2): Followed by a Noun (what, whose, which, how many, how much + N)",
+            formula: "No matter + what / whose / which / how many / how much + N + Sub + V1 ...... , Sub + V ......",
+            exampleEn: "No matter how much money he has, he is never satisfied.",
+            exampleMm: "သူ့မှာ ပိုက်ဆံ ဘယ်လောက်ပဲရှိရှိ သူ ဘယ်တော့မှ ရောင့်ရဲတင်းတိမ်ခြင်း မရှိပါ။"
+          },
+          {
+            label: "Pattern (3): Followed by an Adjective or Adverb (how + Adj / Adv)",
+            formula: "No matter + how + Adj / Adv + Sub + V1 ............ , Sub + V ..................",
+            exampleEn: "No matter how difficult the exam is, we will try our best to pass it.",
+            exampleMm: "စာမေးပွဲ ဘယ်လောက်ပဲခက်ခက် အောင်မြင်ဖို့ ကျွန်ုပ်တို့ အကောင်းဆုံး ကြိုးစားကြမည်။"
+          }
+        ],
+        goldenNoteMm: "Comma စည်းမျဉ်း — No matter clause ကို ဝါကျရှေ့ဆုံးက ထားလျှင် clause (၂) ခုကြားမှာ Comma (,) ခြားရမည်။ No matter clause ကို နောက်မှာထားလျှင် Comma (,) ခြားဖို့ မလိုပါ။",
+        sections: [
+          {
+            badge: "5 GOLDEN KEYS",
+            color: "indigo",
+            headingEn: "No matter clause ဝါကျပြောင်းနည်း Key (၁) မှ (၅)",
+            headingMm: "စာမေးပွဲ မေးခွန်းများကို အဆင့်ဆင့် ပြောင်းလဲဖြေဆိုပုံ",
+            rules: [
+              {
+                useTitle: "Key (1) – Key (5)",
+                descMm: "• It does not matter, I don't care, Although, Even though, Wherever တို့ကို ဖြုတ်ပြီး ၎င်းနှင့်တွဲသော ဝါကျပိုင်းကို no matter နောက်မှာရေးပါ။\n• ရှေ့ကထားလျှင် Comma (,) ခြားပါ။ နောက်မှာထားလျှင် Comma ခြားဖို့မလိုပါ။",
+                exEn: "You are not allowed to pass the gate no matter who you are.",
+                exMm: "မင်းဘယ်သူပဲဖြစ်ဖြစ် ဂိတ်တံခါးကနေ ဖြတ်သန်းခွင့် မပြုဘူး။"
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            no: 1,
+            type: "Rewrite using 'No matter how'",
+            q: "Although the task is very hard, we will complete it on time. (Use 'No matter how')",
+            ans: "No matter how hard the task is, we will complete it on time.",
+            expMm: "'Although' နှင့် 'very' ကို ဖြုတ်ပြီး 'No matter how + Adj (hard) + Sub (the task) + V (is),' ဟု ရေးရပါမည်။"
+          },
+          {
+            no: 2,
+            type: "Rewrite using 'no matter where'",
+            q: "Wherever you hide, the police will find you. (Use 'no matter where' at the end)",
+            ans: "The police will find you no matter where you hide.",
+            expMm: "No matter clause ကို ဝါကျနောက်ပိုင်းတွင် ထားသဖြင့် Comma (,) ခြားရန် မလိုပါ။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // UNIT 7: VERBS OF CAUSE AND EFFECT & LINKING WORDS
+      // =======================================================================
+      {
+        id: "unit-7",
+        category: "unit",
+        unitNo: 7,
+        shortLabel: "Unit 7",
+        code: "UNIT 7 • 7C GRAMMAR",
+        lessonName: "Pollution: A Hazard to Our Environment",
+        titleEn: "Verbs of Cause and Effect & Linking Words",
+        titleMm: "အကြောင်းနှင့် အကျိုးပြ ကြိယာများနှင့် စကားဆက်များ",
+        overviewMm: "အကြောင်းတရား (Cause) နှင့် အကျိုးရလဒ် (Effect) တို့ကို ချိတ်ဆက်ဖော်ပြရန် Cause-and-Effect Verbs ('cause', 'lead to', 'result in', 'bring about', 'result from') နှင့် Linking Words (because, because of, due to, as a result, consequently) တို့ကို အသုံးပြုရပါသည်။",
+        structures: [
+          {
+            label: "1. Cause ➔ Effect Verbs ('ဖြစ်စေသည်' — ရှေ့က Cause၊ နောက်က Effect)",
+            formula: "Cause (Noun / V-ing) + causes / leads to / results in / brings about + Effect (Noun / V-ing)",
+            exampleEn: "Natural events such as wildfires and volcanic eruptions cause air pollution.",
+            exampleMm: "တောမီးလောင်ခြင်းနှင့် မီးတောင်ပေါက်ကွဲခြင်းကဲ့သို့ သဘာဝဖြစ်ရပ်တွေက လေထုညစ်ညမ်းခြင်းကို ဖြစ်စေသည်။"
+          },
+          {
+            label: "2. Effect ➔ Cause Verbs ('မှ ဖြစ်ပေါ်လာသည်' — ရှေ့က Effect၊ နောက်က Cause)",
+            formula: "Effect (Noun / V-ing) + results from / is caused by + Cause (Noun / V-ing)",
+            exampleEn: "Air pollution results from natural events such as wildfires and volcanic eruptions.",
+            exampleMm: "လေထုညစ်ညမ်းခြင်းသည် တောမီးလောင်ခြင်းနှင့် မီးတောင်ပေါက်ကွဲခြင်းကဲ့သို့ သဘာဝဖြစ်ရပ်များမှ ဖြစ်ပေါ်လာသည်။"
+          }
+        ],
+        goldenNoteMm: "အထူးသတိပြုရန် — အကြောင်းပြချက်ဝါကျ (Cause) ကို because / because of / due to နောက်မှာ ရေးရပြီး၊ အကျိုးရလဒ်ဝါကျ (Effect) ကို Consequently, / , and as a result, နောက်မှာ ရေးရပါမည်။",
+        comparisonTable: {
+          title: "Linking Words to Show Cause and Effect (နှိုင်းယှဉ်ဇယား)",
+          headers: ["Cause (အကြောင်းပြချက်ပြ စကားဆက်များ)", "Effect (အကျိုးရလဒ်ပြ စကားဆက်များ)"],
+          rows: [
+            ["because + Sub + V ............", ", and as a result, Sub + V ............"],
+            ["because of + N / Noun Phrase ............", "Consequently, Sub + V ............"],
+            ["due to + N / Noun Phrase ............", ", and as a consequence, Sub + V ............"],
+            ["owing to + N / Noun Phrase ............", "Therefore, / Thus, Sub + V ............"],
+            ["as a result of + N / Noun Phrase ............", "So + Sub + V ............"]
+          ]
+        },
+        exercises: [
+          {
+            no: 1,
+            type: "Rewrite using 'result in'",
+            q: "Burning fossil fuels causes air pollution and global warming. (Use 'results in')",
+            ans: "Burning fossil fuels results in air pollution and global warming.",
+            expMm: "'Burning fossil fuels' သည် Gerund (အနည်းကိန်း Subject) ဖြစ်သောကြောင့် 'results in' ကို သုံးရပါမည်။"
+          },
+          {
+            no: 2,
+            type: "Rewrite using 'result from'",
+            q: "Excessive use of pesticides leads to soil pollution. (Use 'results from')",
+            ans: "Soil pollution results from excessive use of pesticides.",
+            expMm: "'results from' သုံးလျှင် Effect (Soil pollution) ကို ရှေ့ပို့ပြီး Cause ကို နောက်ပို့ရပါမည်။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // UNIT 8: CONDITIONALS (ZERO, 1ST, 2ND, 3RD)
+      // =======================================================================
+      {
+        id: "unit-8",
+        category: "unit",
+        unitNo: 8,
+        shortLabel: "Unit 8",
+        code: "UNIT 8 • 8C GRAMMAR",
+        lessonName: "Renewable Energy",
+        titleEn: "Conditionals (Zero, 1st, 2nd & 3rd Conditionals)",
+        titleMm: "အခြေအနေပြ ဝါကျများ (If-Clauses ၄ မျိုးနှင့် ဝါကျပြောင်းနည်း Key ၅ ချက်)",
+        overviewMm: "Conditionals ဝါကျများတွင် အခြေအနေပြဝါကျ (If-clause) နှင့် ရလဒ်ပြဝါကျ (Main clause) ဟူ၍ အပိုင်း (၂) ပိုင်း ပါဝင်ပါသည်။ Zero, 1st, 2nd နှင့် 3rd Conditional ဟူ၍ (၄) မျိုး ခွဲခြားထားပါသည်။",
+        structures: [
+          {
+            label: "1. Zero Condition / Present Real generally true",
+            formula: "If + Sub + V1 ............ , Sub + V1 ............",
+            exampleEn: "If you heat ice, it melts into water.",
+            exampleMm: "ရေခဲကို အပူပေးလျှင် ရေအဖြစ် အရည်ပျော်သွားသည်။"
+          },
+          {
+            label: "2. 1st Condition / Present Real possible",
+            formula: "If + Sub + V1 ............ , Sub + will + V1 ............",
+            exampleEn: "If we use renewable energy, we will reduce air pollution.",
+            exampleMm: "ပြန်လည်ပြည့်ဖြိုးမြဲ စွမ်းအင်ကို အသုံးပြုပါက လေထုညစ်ညမ်းမှုကို လျှော့ချနိုင်လိမ့်မည်။"
+          },
+          {
+            label: "3. 2nd Condition / Present Unreal (စိတ်ကူးယဉ် အခြေအနေ)",
+            formula: "If + Sub + V2 (were) ............ , Sub + would + V1 ............",
+            exampleEn: "If I were a bird, I would fly around the world.",
+            exampleMm: "ကျွန်ုပ်သာ ငှက်တစ်ကောင် ဖြစ်ခဲ့မည်ဆိုလျှင် ကမ္ဘာအနှံ့ ပျံသန်းမည် ဖြစ်သည်။"
+          },
+          {
+            label: "4. 3rd Condition / Past Unreal (အတိတ်က နောင်တ)",
+            formula: "If + Sub + had + V3 ............ , Sub + would + have + V3 ............",
+            exampleEn: "If she had not stayed at a hotel, it would not have cost her a lot.",
+            exampleMm: "သူမသာ ဟိုတယ်မှာ မတည်းခိုခဲ့လျှင် သူမ ပိုက်ဆံအများကြီး ကုန်မှာ မဟုတ်ဘူး။"
+          }
+        ],
+        goldenNoteMm: "2nd Conditional အထူးစည်းမျဉ်း — Sub နည်းနည်း (I, he, she, it) ဖြစ်စေ၊ များများ (we, you, they) ဖြစ်စေ 'was' အစား အမြဲတမ်း 'were' ကိုသာ ရေးရပါမည်။",
+        sections: [
+          {
+            badge: "5 GOLDEN KEYS",
+            color: "amber",
+            headingEn: "ဝါကျပြောင်းနည်း Key (၁) မှ (၅)",
+            headingMm: "Fact ဝါကျမှ Conditional ပြောင်းရေးနည်း",
+            rules: [
+              {
+                useTitle: "Key (1) – Key (5)",
+                descMm: "၁။ V ကိုရှာပါ။ V1 ဖြစ်လျှင် 2nd conditional ကိုရေး။ V2 ဖြစ်လျှင် 3rd conditional ကိုရေး။\n၂။ အခြေအနေပြဝါကျ (condition / cause) ကို If နောက်မှာရေး၊ ရလဒ်ပြဝါကျ (result) ကို main clause မှာရေး။\n၃။ အဟုတ်ဆိုလျှင် အငြင်းပြောင်းပေး။ အငြင်းဆိုလျှင် အဟုတ်ပြောင်းပေး။",
+                exEn: "She stayed at a hotel so it cost her a lot. ➔ If she had not stayed at a hotel, it would not have cost her a lot.",
+                exMm: "သူမသာ ဟိုတယ်မှာ မတည်းခိုခဲ့လျှင် သူမ ပိုက်ဆံအများကြီး ကုန်မှာ မဟုတ်ဘူး။"
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            no: 1,
+            type: "Rewrite using 'If' (2nd Conditional)",
+            q: "He is not rich, so he cannot buy a big house. (Begin with 'If')",
+            ans: "If he were rich, he could buy a big house.",
+            expMm: "'is not' သည် V1 (အငြင်း) ဖြစ်၍ 2nd Conditional အဟုတ် ('were' နှင့် 'could buy') ပြောင်းရေးရပါမည်။"
+          },
+          {
+            no: 2,
+            type: "Rewrite using 'If' (3rd Conditional)",
+            q: "Mg Mg did not study hard, so he failed the examination. (Begin with 'If')",
+            ans: "If Mg Mg had studied hard, he would not have failed the examination.",
+            expMm: "'did not study' (အငြင်း V2) ကို 'had studied' (အဟုတ်) ပြောင်းပြီး၊ 'failed' (အဟုတ် V2) ကို 'would not have failed' (အငြင်း) ပြောင်းရေးပါ။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // UNIT 9: VERBS FOLLOWED BY A NOUN GROUP & BARE / TO-INFINITIVE
+      // =======================================================================
+      {
+        id: "unit-9",
+        category: "unit",
+        unitNo: 9,
+        shortLabel: "Unit 9",
+        code: "UNIT 9 • 9C GRAMMAR",
+        lessonName: "Helen Keller",
+        titleEn: "Verbs + Noun Group + Bare Infinitive / to-Infinitive",
+        titleMm: "Object နောက်တွင် Bare Infinitive (V₁) နှင့် to-Infinitive လိုက်ရသော ကြိယာများ",
+        overviewMm: "အချို့သော ကြိယာများနောက်၌ Noun group (Object) ထည့်ပြီးလျှင် 'to' မပါသော Bare Infinitive (V₁) တိုက်ရိုက်လိုက်ရပြီး၊ အချို့သော ကြိယာများနောက်၌မူ 'to + V₁' (to-infinitive) လိုက်ရပါသည်။ 'help' ကြိယာတစ်ခုတည်းသာ နှစ်မျိုးစလုံး အသုံးပြုနိုင်ပါသည်။",
+        structures: [
+          {
+            label: "Group (A): O + Bare Infinitive ('to' မပါဘဲ V₁ တိုက်ရိုက်လိုက်ပုံ)",
+            formula: "Subject + Verb (observe, watch, see, listen to, hear, feel, let, notice, help, have, make) + Noun group + Bare Infinitive (V1)",
+            exampleEn: "Annie made Helen obey the rules at the dining table.",
+            exampleMm: "အန်နီသည် ဟယ်လင်အား ထမင်းစားပွဲ စည်းကမ်းများကို လိုက်နာစေခဲ့သည်။"
+          },
+          {
+            label: "Group (B): O + to-Infinitive ('to + V₁' လိုက်ပုံ)",
+            formula: "Subject + Verb (warn, remind, tell, allow, advise, get, ask, help, order, train, expect) + Noun group + to-infinitive (to + V1)",
+            exampleEn: "The director asked Annie Sullivan to become Helen's teacher.",
+            exampleMm: "ညွှန်ကြားရေးမှူးက အန်နီဆူလီဗန်အား ဟယ်လင်၏ ဆရာမ ဖြစ်လာရန် တောင်းဆိုခဲ့သည်။"
+          }
+        ],
+        goldenNoteMm: "အထူးမှတ်ချက် — The verb 'help' can be followed by a bare infinitive or a to-infinitive. (နှစ်မျိုးစလုံး မှန်ကန်ပါသည်။)",
+        comparisonTable: {
+          title: "O + Bare Infinitive (၁၁) လုံး နှင့် O + to-Infinitive (၁၁) လုံး နှိုင်းယှဉ်ဇယား",
+          headers: ["O + Bare Infinitive (V₁)", "မြန်မာအဓိပ္ပာယ်", "O + to-Infinitive (to + V₁)", "မြန်မာအဓိပ္ပာယ်"],
+          rows: [
+            ["observe / watch", "ကြည့်", "warn / remind", "သတိပေး"],
+            ["see / notice", "မြင် / သတိထား", "tell / ask (to)", "ပြော / တောင်းဆို"],
+            ["listen to / hear", "နားထောင် / ကြား", "allow / advise", "ခွင့်ပြု / အကြံပေး"],
+            ["feel / let", "ခံစား / ခွင့်ပြု", "get / order", "စေခိုင်း / အမိန့်ပေး"],
+            ["have / make", "ရှိ / ခိုင်း၊ စေ", "train / expect", "လေ့ကျင့် / မျှော်လင့်"],
+            ["help (both)", "ကူညီ", "help (both)", "ကူညီ"]
+          ]
+        },
+        exercises: [
+          {
+            no: 1,
+            type: "Choose the correct verb form",
+            q: "Annie felt the cool water _______ (run / to run) over Helen's hand.",
+            ans: "run",
+            expMm: "'feel' သည် Sense Verb ဖြစ်သောကြောင့် O + Bare Infinitive (run) ကို သုံးရပါမည်။"
+          },
+          {
+            no: 2,
+            type: "Choose the correct verb form",
+            q: "Parents should encourage and train their children _______ (speak / to speak) politely with elders.",
+            ans: "to speak",
+            expMm: "'train' ကြိယာနောက်တွင် Noun group + to-infinitive (to speak) လိုက်ရပါမည်။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // UNIT 10: TO / IN ORDER TO / SO AS TO / SO THAT / IN ORDER THAT (PAGE 12)
+      // =======================================================================
+      {
+        id: "unit-10",
+        category: "unit",
+        unitNo: 10,
+        shortLabel: "Unit 10",
+        code: "UNIT 10 • 10C GRAMMAR",
+        lessonName: "Why Improve Communication Skills?",
+        titleEn: "Purpose: to / in order to / so as to / so that / in order that",
+        titleMm: "ရည်ရွယ်ချက် (Purpose) ကို ဖော်ပြသော စကားစုနှင့် ဝါကျငယ်များ",
+        overviewMm: "ရည်ရွယ်ချက် (Purpose) တစ်ခုခုကို ဖော်ပြလိုသည့်အခါ Infinitive Phrases (to / in order to / so as to + V-infinitive) သို့မဟုတ် Purpose Clauses (so that / in order that + Sub + V) တို့ကို အသုံးပြု၍ ဝါကျနှစ်ကြောင်းကို ပေါင်းစပ်ရေးသားရပါသည်။",
+        structures: [
+          {
+            label: "Pattern (1): to / in order to / so as to + V-infinitive",
+            formula: "Main Clause + to / in order to / so as to + V-infinitive (V1)  [အငြင်း: not to / in order not to / so as not to + V1]",
+            exampleEn: "Mum whispered not to wake up her children.",
+            exampleMm: "အမေက သူမကလေးတွေကို မနိုးစေဖို့ရန် စကားတိုးတိုးပြောခဲ့တယ်။"
+          },
+          {
+            label: "Pattern (2): so that / in order that + Sub + V",
+            formula: "Main Clause + so that / in order that + Sub + V   |   so that + Sub + can / could + Vinf",
+            exampleEn: "Parents talk with their children often so that they can develop their language skills.",
+            exampleMm: "မိဘများသည် သားသမီးများ၏ ဘာသာစကား စွမ်းရည် ဖွံ့ဖြိုးစေရန်အလို့ငှာ မကြာခဏ စကားပြောဆိုကြသည်။"
+          }
+        ],
+        goldenNoteMm: "အထူးသတိပြုရန် — so that / in order that နောက်တွင် V ရေးတဲ့အခါ ပေးထားတဲ့ မူလ V မှာ Helping Verb ပါလျှင် ဒီတိုင်းပြန်ရေးပါ။ Helping Verb မပါလျှင် can/could + Vinf ရေးပေးရပါမယ်။ (ကျန်ဝါကျက V1 ဆိုလျှင် can ရေး၊ V2 ဆိုလျှင် could ရေးပါ။)",
+        sections: [
+          {
+            badge: "4 GOLDEN KEYS (ဖြေဆိုနည်း Key ၄ ချက်)",
+            color: "emerald",
+            headingEn: "Purpose ဝါကျပြောင်းနည်း Key (၁) မှ (၄)",
+            headingMm: "ပေးထားသော ဝါကျနှစ်ကြောင်းမှ ရည်ရွယ်ချက်ပြ ဝါကျထုတ်ယူပုံ",
+            rules: [
+              {
+                useTitle: "Key (1) & Key (2): ရည်ရွယ်ချက်ပြဝါကျကို ရှာပြီး နောက်မှာရေးပါ",
+                descMm: "• Key 1: ပေးထားသောဝါကျများထဲမှ ရည်ရွယ်ချက် (purpose) ကိုပြသော ဝါကျကိုရှာပါ။ (ဥပမာ - want to..., hope to..., will..., can... ပါသောဝါကျ)\n• Key 2: ရည်ရွယ်ချက်ပြဝါကျကို to / in order to / so as to / so that / in order that နောက်မှာ ရေးပါ။",
+                exEn: "He works hard. He wants to support his family. ➔ He works hard in order to support his family.",
+                exMm: "သူသည် မိသားစုကို ထောက်ပံ့နိုင်ရန်အလို့ငှာ အလုပ်ကြိုးစားသည်။"
+              },
+              {
+                useTitle: "Key (3) & Key (4): V-infinitive နှင့် Sub + V ခွဲခြားထည့်သွင်းပုံ",
+                descMm: "• Key 3: to / in order to / so as to နောက်မှာ Vinf ရေးရပါမယ်။ (အငြင်းအဓိပ္ပာယ်ဖြစ်လျှင် not to / in order not to / so as not to + Vinf ရေးပါ)\n• Key 4: so that / in order that နောက်မှာ Sub + V ရေးရပါမယ်။ V ရေးတဲ့အခါ ပေးထားတဲ့မူလ V မှာ Helping Verb ပါလျှင် ဒီတိုင်းပြန်ရေး၊ Helping Verb မပါလျှင် can/could + Vinf ရေးပေးရပါမယ်။ (ကျန်ဝါကျက V1 ဆိုလျှင် can ရေး၊ V2 ဆိုလျှင် could ရေးပါ)",
+                exEn: "She wore a warm coat so that she would not catch a cold. / Speak clearly so that everyone can hear you.",
+                exMm: "အအေးမမိစေရန် သူမ အနွေးထည် ဝတ်ခဲ့သည်။ / လူတိုင်းကြားနိုင်စေရန် ရှင်းရှင်းလင်းလင်း ပြောပါ။"
+              }
+            ],
+            stepWalkthrough: {
+              question: "ဖြေဆိုနည်း (Walkthrough): Mum whispered. She did not want to wake up her children. (not to)",
+              steps: [
+                {
+                  stepLabel: "Key 1: ပေးထားသောဝါကျများထဲမှ ရည်ရွယ်ချက် (purpose) ကိုပြသော ဝါကျကိုရှာပါ။",
+                  code: "Mum whispered. [She did not want to wake up her children.]  ➔  ရည်ရွယ်ချက်ပြဝါကျ",
+                  noteMm: "'She did not want to wake up her children' သည် တိုးတိုးပြောရသည့် ရည်ရွယ်ချက် ဖြစ်သည်။"
+                },
+                {
+                  stepLabel: "Key 2 & Key 3: 'not to' နောက်မှာ Vinf (wake up) ရေးပါ။",
+                  code: "Mum whispered not to wake up her children.",
+                  noteMm: "အမေက သူမကလေးတွေကို မနိုးစေဖို့ရန် စကားတိုးတိုးပြောခဲ့တယ်။ [ပေးထားတဲ့ဝါကျမှာ did not want to wake up (မနိုးစေချင်ဘူး) ဆိုတဲ့အငြင်းအဓိပ္ပာယ်ဖြစ်လို့ not to ရေးရပါတယ်]"
+                }
+              ]
+            }
+          }
+        ],
+        exercises: [
+          {
+            no: 1,
+            type: "Rewrite using 'in order to'",
+            q: "We use polite language. We want to show our regard for the audience. (Use 'in order to')",
+            ans: "We use polite language in order to show our regard for the audience.",
+            expMm: "'We want to' ကို ဖြုတ်ပြီး 'in order to + Vinf (show)' ဖြင့် ဆက်ရေးရပါမည်။"
+          },
+          {
+            no: 2,
+            type: "Rewrite using 'so as not to'",
+            q: "He walked quietly. He did not want to disturb the sleeping baby. (Use 'so as not to')",
+            ans: "He walked quietly so as not to disturb the sleeping baby.",
+            expMm: "အငြင်းရည်ရွယ်ချက် ('did not want to') ဖြစ်သောကြောင့် 'so as not to + Vinf (disturb)' သုံးရပါမည်။"
+          },
+          {
+            no: 3,
+            type: "Rewrite using 'so that'",
+            q: "Annie lived alone with Helen in the guesthouse. She wanted Helen to depend on her for everything. (Use 'so that')",
+            ans: "Annie lived alone with Helen in the guesthouse so that Helen would / could depend on her for everything.",
+            expMm: "ကျန်ဝါကျ ('lived') သည် V2 ဖြစ်သောကြောင့် 'so that + Sub (Helen) + could / would + Vinf (depend)' သုံးရပါမည်။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // UNIT 11: AS IF / AS THOUGH & INTRODUCTORY PHRASES (PAGES 13–14)
+      // =======================================================================
+      {
+        id: "unit-11",
+        category: "unit",
+        unitNo: 11,
+        shortLabel: "Unit 11",
+        code: "UNIT 11 • 11C GRAMMAR",
+        lessonName: "A Day's Wait",
+        titleEn: "As if / As though & Introductory Phrases",
+        titleMm: "'သကဲ့သို့' အဓိပ္ပာယ်ရသော As if / As though နှင့် Introductory Phrases",
+        overviewMm: "Unit 11 တွင် သဒ္ဒါပုံစံ (၂) မျိုး ပါဝင်ပါသည် — (၁) တကယ်မဟုတ်ဘဲ ဖြစ်နေသယောင် နှိုင်းယှဉ်ပြောဆိုသော 'As if / As though' နှင့် (၂) ဝါကျအစတွင် စကားစုများဖြင့် စတင်ရေးသားသော 'Introductory Phrases' (Prepositional, Participle, Infinitive Phrases) တို့ ဖြစ်ကြသည်။",
+        structures: [
+          {
+            label: "Part (A): As if / As though (Unreal Comparison — သကဲ့သို့)",
+            formula: "Sub + V1 + as if / as though + Sub + V2 / (be) were   ||   Sub + V2 + as if / as though + Sub + V2 / had + V3",
+            exampleEn: "He drives as if he were the only driver on the road.",
+            exampleMm: "သူက လမ်းပေါ်မှာ တစ်ယောက်ထဲသော ကားသမားကဲ့သို့ ကားမောင်းပါတယ်။"
+          },
+          {
+            label: "Part (B): Introductory Phrases (ဝါကျအစ စကားစုများ)",
+            formula: "Introductory phrase (Prepositional / Participle / Infinitive phrase) , Sub + V ....................",
+            exampleEn: "At the beginning of the story, Schatz, a nine-year-old boy, looked pale.",
+            exampleMm: "ဇာတ်လမ်း၏ အစတွင် အသက်ကိုးနှစ်အရွယ် ကောင်လေး Schatz သည် ဖြူဖျော့နေခဲ့သည်။"
+          }
+        ],
+        goldenNoteMm: "As if / As though အထူးစည်းမျဉ်း — နှိုင်းယှဉ်ချက်သည် တကယ်မဟုတ်သော အခြေအနေ (Unreal Comparison) ဖြစ်သောကြောင့် 'is / am / are' နေရာတွင် အမြဲတမ်း 'were' ကိုသာ ပြောင်းရေးရမည်။",
+        comparisonTable: {
+          title: "Main Clause နှင့် As if / As though Clause Tense ဇယား",
+          headers: ["Main Clause", "As if / As though Clause"],
+          rows: [
+            ["1. Sub + V1 (Present)", "As if + Sub + V2 / (be) were\nAs if + Sub + has, have + V3"],
+            ["2. Sub + V2 (Past)", "As if + Sub + V2\nAs if + Sub + had + V3"]
+          ]
+        },
+        sections: [
+          {
+            badge: "PART A • AS IF / AS THOUGH",
+            color: "rose",
+            headingEn: "As if / As though ဝါကျပြောင်းနည်း Key (၁) မှ (၄)",
+            headingMm: "ပေးထားသော ဝါကျနှစ်ကြောင်းကို ပေါင်းစပ်နည်း",
+            rules: [
+              {
+                useTitle: "Key (1) – Key (4): နှိုင်းယှဉ်ချင်တဲ့ ဝါကျပိုင်း ရှာဖွေခြင်းနှင့် Tense ပြောင်းခြင်း",
+                descMm: "၁။ ပေးထားသောဝါကျများထဲမှ နှိုင်းယှဉ်ချင်တဲ့ ဝါကျပိုင်း (or) feel, think, like, seem... ပါသော ဝါကျကို ရှာပါ။\n၂။ ၎င်းဝါကျပိုင်းများကို as if / as though နောက်မှာရေးပါ။\n၃။ Sub + feel, think, like, seem.... ကို ဖြုတ်ရပါမယ်။\n၄။ အငြင်းကို အဟုတ်ပြောင်းပေးပါ (Tense ကိုလည်း Main clause အလိုက် Backshift လုပ်ပေးပါ)။",
+                exEn: "She acts as if she knew everything about the accident.",
+                exMm: "သူမက မတော်တဆမှုအကြောင်း အားလုံးသိနေသကဲ့သို့ ပြုမူနေသည်။"
+              }
+            ],
+            stepWalkthrough: {
+              question: "Finish the sentence: He is a terrible driver. He thinks he is the only driver on the road. (He drives as if ...)",
+              steps: [
+                {
+                  stepLabel: "Key 1: နှိုင်းယှဉ်ချင်တဲ့ ဝါကျပိုင်း (feel, think, like, seem... ပါသော ဝါကျ) ကို ရှာပါ။",
+                  code: "He thinks [he is the only driver on the road.]  ➔  နှိုင်းယှဉ်ချင်တဲ့ ဝါကျပိုင်း",
+                  noteMm: "'He thinks' နောက်က အပိုင်းသည် နှိုင်းယှဉ်ချင်သော အပိုင်းဖြစ်သည်။"
+                },
+                {
+                  stepLabel: "Key 2, 3 & 4: 'He thinks' ကို ဖြုတ်၊ 'as if' နောက်မှာရေးပြီး 'is ➔ were' ပြောင်းပါ။",
+                  code: "He drives as if he were the only driver on the road.",
+                  noteMm: "သူက လမ်းပေါ်မှာ တစ်ယောက်ထဲသော ကားသမားကဲ့သို့ ကားမောင်းပါတယ်။ [unreal comparison - is -> were]"
+                }
+              ]
+            }
+          },
+          {
+            badge: "PART B • INTRODUCTORY PHRASES",
+            color: "indigo",
+            headingEn: "Introductory Phrases (၃) မျိုးနှင့် ဖြေဆိုနည်း Keys",
+            headingMm: "Prepositional, Participle နှင့် Infinitive Phrases များ ရှေ့ပို့ရေးနည်း",
+            rules: [
+              {
+                useTitle: "Introductory Phrases (၃) မျိုး နမူနာများ",
+                descMm: "(1) Prepositional Phrases: At the beginning of the story, Schatz, a nine-year-old boy, looked pale. / After the bad storm, we saw the clear blue sky.\n(2) Participle Phrases: Leaning against the tree, he gulped down some water. / Based on the given ideas, you can write a composition.\n(3) Infinitive Phrases: To write a good letter, you should study the outlines of sample letters. / To run the programme, press the \"Start\" button.",
+                exEn: "Introductory phrase , Sub + V....................",
+                exMm: "Keys: (၁) Prepositional Phrases (in, on, at, after...), Participle Phrases (Ving, V3), Infinitive Phrases (To + Vinf) နှင့်စသော စကားစုများကို ဝါကျရှေ့ဆုံးပို့ပါ။ (၂) ကော်မာ(,) ခြားပြီး (၃) Sub + V ကို ပြန်ရေးပါ။"
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            no: 1,
+            type: "Rewrite using 'as if'",
+            q: "The boy looked very pale. He acted like he was going to die. (Use 'as if')",
+            ans: "The boy acted as if he were going to die.",
+            expMm: "'acted' သည် V2 ဖြစ်ပြီး unreal comparison ဖြစ်သောကြောင့် 'as if he were going to die' ဟု ရေးရပါမည်။"
+          },
+          {
+            no: 2,
+            type: "Rewrite using 'as though'",
+            q: "She is not the manager of this company, but she talks like one. (Use 'as though')",
+            ans: "She talks as though she were the manager of this company.",
+            expMm: "အငြင်း ('is not') ကို အဟုတ် ('were') ပြောင်းပြီး 'talks as though she were...' ဟု ရေးပါ။"
+          },
+          {
+            no: 3,
+            type: "Rewrite with an Introductory Phrase",
+            q: "You should study the outlines of sample letters to write a good letter. (Begin with 'To write')",
+            ans: "To write a good letter, you should study the outlines of sample letters.",
+            expMm: "Infinitive Phrase ('To write a good letter') ကို ဝါကျရှေ့ဆုံးပို့ပြီး Comma (,) ခြား၍ Sub + V ပြန်ရေးပါ။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // UNIT 12: RELATIVE PRONOUNS AND RELATIVE ADVERBS (PAGE 14)
+      // =======================================================================
+      {
+        id: "unit-12",
+        category: "unit",
+        unitNo: 12,
+        shortLabel: "Unit 12",
+        code: "UNIT 12 • 12C GRAMMAR",
+        lessonName: "Intercultural Communication",
+        titleEn: "Relative Pronouns and Relative Adverbs (where, when, why)",
+        titleMm: "ဆက်စပ်နာမ်စားများနှင့် နေရာ၊ အချိန်၊ အကြောင်းပြချက်ပြ Relative Adverbs",
+        overviewMm: "Unit 12 တွင် Relative Pronouns (who, whom, which, that, whose) အပြင် နေရာ (Place) ကို အထူးပြုသော 'where'၊ အချိန် (Time) ကို အထူးပြုသော 'when' နှင့် အကြောင်းပြချက် (Reason) ကို အထူးပြုသော 'why' ဟူသည့် Relative Adverbs (၃) မျိုး အသုံးပြုပုံကို လေ့လာရပါမည်။",
+        structures: [
+          {
+            label: "1. Relative Pronoun Patterns (2 ပုံစံ)",
+            formula: "N + Relative Pronoun + V............   ||   N + Relative Pronoun + Sub + V......",
+            exampleEn: "The man who came to the house left flowers for you.  |  I don't know the man whom I met at the gate.",
+            exampleMm: "အိမ်သို့ လာခဲ့သော အမျိုးသားသည် သင့်အတွက် ပန်းများ ထားခဲ့သည်။  |  ဂိတ်ပေါက်ဝတွင် ကျွန်ုပ် တွေ့ခဲ့သော အမျိုးသားကို မသိပါ။"
+          },
+          {
+            label: "2. Relative Adverb Pattern (where / when / why)",
+            formula: "N (နေရာ/အချိန်/အကြောင်းပြချက်) + where / when / why + Sub + V............",
+            exampleEn: "This is the village where I was born.",
+            exampleMm: "ဤနေရာသည် ကျွန်ုပ် မွေးဖွားခဲ့သော ကျေးရွာ ဖြစ်ပါသည်။"
+          }
+        ],
+        goldenNoteMm: "အထူးမှတ်သားရန် — Relative Adverbs (where, when, why) များသည် ဝိဘတ် + which (in which / on which / at which / for which) တို့နှင့် အဓိပ္ပာယ်တူညီပြီး နောက်တွင် အမြဲတမ်း Sub + V လိုက်ရပါသည်။ (there, then, for that reason တို့ကို ဖြုတ်ခဲ့ရမည်)",
+        sections: [
+          {
+            badge: "RELATIVE ADVERBS (WHERE / WHEN / WHY)",
+            color: "emerald",
+            headingEn: "နေရာ၊ အချိန် နှင့် အကြောင်းပြချက်ပြ Relative Adverbs (၃) မျိုး",
+            headingMm: "တစ်ခုချင်းစီ၏ ဖွဲ့စည်းပုံနှင့် စာမေးပွဲ ဝါကျပေါင်းစပ်နည်း",
+            rules: [
+              {
+                useTitle: "✓ N (နေရာ) + where + Sub + V   [where = နေရာကို အထူးပြုပေးတယ်]",
+                descMm: "နေရာပြနာမ် (village, town, school, hospital, country, place) နောက်တွင် 'where' ထည့်ပြီး ဒုတိယဝါကျမှ 'there / in it / at that place' တို့ကို ဖြုတ်ခဲ့ရမည်။",
+                exEn: "This is the village where I was born.",
+                exMm: "ဤနေရာသည် ကျွန်ုပ် မွေးဖွားခဲ့သော ကျေးရွာ ဖြစ်ပါသည်။"
+              },
+              {
+                useTitle: "✓ N (အချိန်) + when + Sub + V   [when = အချိန်ကို အထူးပြုပေးတယ်]",
+                descMm: "အချိန်ပြနာမ် (season, day, year, time, month, moment) နောက်တွင် 'when' ထည့်ပြီး ဒုတိယဝါကျမှ 'then / on that day / in that season' တို့ကို ဖြုတ်ခဲ့ရမည်။",
+                exEn: "This is the season when roses bloom.",
+                exMm: "ဤရာသီသည် နှင်းဆီပန်းများ ပွင့်လန်းသော ရာသီ ဖြစ်ပါသည်။"
+              },
+              {
+                useTitle: "✓ N (အကြောင်းပြချက်) + why + Sub + V   [why = အကြောင်းပြချက်ကို အထူးပြုပေးတယ်]",
+                descMm: "'the reason' နောက်တွင် 'why' ထည့်ပြီး အကြောင်းပြချက် ဝါကျကို ဆက်ရေးရမည်။",
+                exEn: "I do not know the reason why he left early.",
+                exMm: "သူ စောစောထွက်သွားရသည့် အကြောင်းရင်းကို ကျွန်ုပ် မသိပါ။"
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            no: 1,
+            type: "Join using 'where'",
+            q: "Tuscumbia is a small town in Alabama. Helen Keller was born there. (Use 'where')",
+            ans: "Tuscumbia is a small town in Alabama where Helen Keller was born.",
+            expMm: "နေရာပြ 'there' ကို ဖြုတ်ပြီး 'where' ဖြင့် ဆက်ရေးရပါမည်။"
+          },
+          {
+            no: 2,
+            type: "Join using 'when'",
+            q: "I still remember the day. I first met my English teacher on that day. (Use 'when')",
+            ans: "I still remember the day when I first met my English teacher.",
+            expMm: "အချိန်ပြ 'on that day' ကို ဖြုတ်ပြီး 'when' ဖြင့် ဆက်ရေးရပါမည်။"
+          },
+          {
+            no: 3,
+            type: "Join using 'why'",
+            q: "Can you tell me the reason? Japanese colleagues avoided saying 'no' directly for that reason. (Use 'why')",
+            ans: "Can you tell me the reason why Japanese colleagues avoided saying 'no' directly?",
+            expMm: "'for that reason' ကို ဖြုတ်ပြီး 'the reason why + Sub + V' ပုံစံဖြင့် ဆက်ရေးပါ။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // EXTRA 1: REPORTED SPEECH (PAGES 17–18)
+      // =======================================================================
+      {
+        id: "extra-reported",
+        category: "extra",
+        unitNo: 13,
+        shortLabel: "Reported Speech",
+        code: "EXTRA GRAMMAR • REPORTED SPEECH",
+        lessonName: "Direct & Indirect Speech",
+        titleEn: "Reported Speech (တိုက်ရိုက်စကားမှ တစ်ဆင့်ပြန်ပြောစကား ပြောင်းနည်း)",
+        overviewMm: "Direct Speech (မျက်တောင်ဖွင့်/ပိတ် \".....\" ပါသော တိုက်ရိုက်ပြောစကား) ကို Reported Speech (တစ်ဆင့်ပြန်ပြောစကား) သို့ ပြောင်းလဲရာတွင် (၁) Reporting Verb နှင့် Conjunction ရွေးခြင်း၊ (၂) Verb Tense ပြောင်းခြင်း၊ (၃) နာမ်စား (Speaker & Listener) ပြောင်းခြင်း နှင့် (၄) အချိန်ပြ၊ နေရာပြ စကားလုံးများ ပြောင်းခြင်း ဟူ၍ အဆင့် (၄) ဆင့် လုပ်ဆောင်ရပါသည်။",
+        structures: [
+          {
+            label: "1. Statement (ရိုးရိုးဝါကျ — that ဖြင့် ဆက်ပါ)",
+            formula: "Speaker + said / told + (Listener) + that + Sub + Changed Verb + ...",
+            exampleEn: "Mg Mg said to Su Su, \"I will help you tomorrow.\" ➔ Mg Mg told Su Su that he would help her the next day.",
+            exampleMm: "မောင်မောင်က စုစုကို မနက်ဖြန် သူမကို ကူညီမည်ဟု ပြောခဲ့သည်။"
+          },
+          {
+            label: "2. Questions (မေးခွန်းဝါကျ — Yes/No ဆိုလျှင် if/whether၊ Wh- ဆိုလျှင် Wh-word ဖြင့် ဆက်ပါ)",
+            formula: "Speaker + asked + (Listener) + if / whether / Wh-word + Sub + Changed Verb + ... (Question mark ဖြုတ်ပါ)",
+            exampleEn: "The teacher said to me, \"Where do you live?\" ➔ The teacher asked me where I lived.",
+            exampleMm: "ဆရာက ကျွန်ုပ်အား မည်သည့်နေရာတွင် နေထိုင်သနည်းဟု မေးခဲ့သည်။"
+          },
+          {
+            label: "3. Imperative / Request (အမိန့်ပေး/တောင်းဆိုဝါကျ — to + V1 / not to + V1)",
+            formula: "Speaker + told / asked / ordered / advised + Listener + to / not to + V1 + ...",
+            exampleEn: "Mother said to him, \"Don't waste your time.\" ➔ Mother told / advised him not to waste his time.",
+            exampleMm: "အမေက သူ့ကို အချိန်မဖြုန်းရန် ပြော/အကြံပေးခဲ့သည်။"
+          }
+        ],
+        goldenNoteMm: "ခြွင်းချက် (Exception) — ပြောသူ (Speaker) သည် 'I' သို့မဟုတ် 'We' ဖြစ်နေလျှင် ပြောစကားအပိုင်း (\"......\") ထဲမှ I / We နဲ့ဆိုင်တဲ့ နာမ်စားများကို ပြောင်းစရာ မလိုပါ။",
+        comparisonTable: {
+          title: "(၂) Verb ကို ပြောင်းပေးရမည့် ဇယား (Direct Speech ➔ Reported Speech)",
+          headers: ["No.", "Direct Speech", "Reported Speech (Backshift)"],
+          rows: [
+            ["1", "V1 (Present Simple)", "V2 (Past Simple)"],
+            ["2", "V2 (Past Simple)", "had + V3 (Past Perfect)"],
+            ["3", "am, is, are", "was, were"],
+            ["4", "was, were", "had been"],
+            ["5", "has, have", "had"],
+            ["6", "can", "could"],
+            ["7", "will", "would"],
+            ["8", "shall", "should"],
+            ["9", "may", "might"],
+            ["10", "must / might", "had to"]
+          ]
+        },
+        sections: [
+          {
+            badge: "(၃) နာမ်စားများ ပြောင်းနည်း (SPEAKER & LISTENER)",
+            color: "indigo",
+            headingEn: "Speaker (ပြောသူ) နှင့် Listener (အပြောခံရသူ) နာမ်စားဇယားများ",
+            headingMm: "I / We နှင့် You ပြောင်းလဲပုံ အသေးစိတ်",
+            rules: [
+              {
+                useTitle: "➤ Speaker (ပြောသူ) နဲ့ဆိုင်တဲ့ နာမ်စားတွေ [I / me / my နှင့် we / us / our]",
+                descMm: "• \".....\" ထဲမှာ I ပါရင် ပြောသူကို ကြည့်ပြီး ပြောင်းပေးရမယ်။\n  ✓ ပြောသူက ယောက်ျားလေးဖြစ်ရင် Male column: I ➔ He | me ➔ him | my ➔ his\n  ✓ ပြောသူက မိန်းကလေးဖြစ်ရင် Female column: I ➔ She | me ➔ her | my ➔ her\n• \".....\" ထဲမှာ We ပါရင် ပြောသူကိုကြည့်ပြီး ပြောင်းပေးရမယ်: we ➔ They | us ➔ them | our ➔ their\n• ခြွင်းချက်။ ပြောသူက I / We ဖြစ်နေရင်တော့ ပြောစကားအပိုင်း (\"......\") ထဲမှ I / We နဲ့ဆိုင်တဲ့ နာမ်စားကို ပြောင်းစရာမလိုပါ။",
+                exEn: "Nilar said, \"I lost my book.\" ➔ Nilar said that she had lost her book.",
+                exMm: "နီလာက သူမ၏ စာအုပ် ပျောက်သွားခဲ့ကြောင်း ပြောခဲ့သည်။"
+              },
+              {
+                useTitle: "➤ Listener (အပြောခံရသူ) နဲ့ဆိုင်တဲ့ နာမ်စားတွေ [(Sub) you / (Obj) you / your]",
+                descMm: "• \".....\" ထဲမှာ You ပါရင် အပြောခံရသူကိုကြည့်ပြီး ပြောင်းပေးရမယ် (Sub -> You + Verb + You <- Obj):\n  ✓ Listener = me ➔ (Sub) I | (Obj) me | my\n  ✓ Listener = us ➔ (Sub) We | (Obj) us | our\n  ✓ Listener = ကျား (him/Mg Mg) ➔ (Sub) He | (Obj) him | his\n  ✓ Listener = မ (her/Ma Ma) ➔ (Sub) She | (Obj) her | her\n  ✓ Listener = အများ (them/students) ➔ (Sub) They | (Obj) them | their",
+                exEn: "Ko Ko said to me, \"You should bring your dictionary.\" ➔ Ko Ko told me that I should bring my dictionary.",
+                exMm: "ကိုကိုက ကျွန်ုပ်အား အဘိဓာန် ယူလာသင့်ကြောင်း ပြောခဲ့သည်။"
+              }
+            ]
+          },
+          {
+            badge: "(၄) အချိန်ပြ နှင့် နေရာပြ စကားလုံးများ ပြောင်းနည်း (၁၂ မျိုး)",
+            color: "rose",
+            headingEn: "Time & Place Words Transformation List",
+            headingMm: "Direct Speech မှ Reported Speech သို့ ပြောင်းရမည့် စကားလုံး (၁၂) လုံး",
+            rules: [
+              {
+                useTitle: "အမှတ် (၁) မှ (၆) အထိ",
+                descMm: "1. here ➔ there  |  2. this ➔ that  |  3. these ➔ those\n4. ago ➔ before  |  5. thus ➔ so  |  6. now ➔ then",
+                exEn: "\"I am busy now,\" he said. ➔ He said that he was busy then.",
+                exMm: "သူက ထိုအချိန်တွင် အလုပ်ရှုပ်နေကြောင်း ပြောခဲ့သည်။"
+              },
+              {
+                useTitle: "အမှတ် (၇) မှ (၁၂) အထိ",
+                descMm: "7. today ➔ that day  |  8. tonight ➔ that night\n9. yesterday ➔ the day before / the previous day\n10. tomorrow ➔ the next day / the following day\n11. next ......... (month / year) ➔ the following ......... (month / year)\n12. last ......... (month / year) ➔ the previous ......... (month / year) / the ......... before",
+                exEn: "She said, \"I visited Bagan last year.\" ➔ She said that she had visited Bagan the previous year / the year before.",
+                exMm: "သူမက လွန်ခဲ့သောနှစ်က ပုဂံသို့ သွားရောက်လည်ပတ်ခဲ့ကြောင်း ပြောခဲ့သည်။"
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            no: 1,
+            type: "Statement (Reported Speech)",
+            q: "Su Su said to Kyaw Kyaw, \"I bought this dictionary yesterday.\"",
+            ans: "Su Su told Kyaw Kyaw that she had bought that dictionary the day before (the previous day).",
+            expMm: "said to ➔ told | I ➔ she (Su Su) | bought (V2) ➔ had bought (had + V3) | this ➔ that | yesterday ➔ the day before."
+          },
+          {
+            no: 2,
+            type: "Yes/No Question (Reported Speech)",
+            q: "The teacher said to us, \"Have you finished your homework?\"",
+            ans: "The teacher asked us if (whether) we had finished our homework.",
+            expMm: "Yes/No မေးခွန်းဖြစ်၍ 'asked us if' သုံးပြီး you ➔ we၊ your ➔ our၊ Have finished ➔ had finished ပြောင်းရမည်။"
+          },
+          {
+            no: 3,
+            type: "Wh-Question (Reported Speech)",
+            q: "My father said to me, \"Why are you late tonight?\"",
+            ans: "My father asked me why I was late that night.",
+            expMm: "Wh-word (why) နောက်တွင် Sub + Verb အစဉ်အတိုင်း ('why I was late') ပြန်စီရေးရမည်။ tonight ➔ that night."
+          },
+          {
+            no: 4,
+            type: "Imperative (Reported Speech)",
+            q: "Annie said to Helen, \"Obey the rules at the dining table.\"",
+            ans: "Annie told / ordered Helen to obey the rules at the dining table.",
+            expMm: "ခိုင်းစေဝါကျ (Imperative) ဖြစ်သောကြောင့် 'told / ordered + Listener + to + V1' ဖြင့် ပြောင်းရပါမည်။"
+          }
+        ]
+      },
+
+      // =======================================================================
+      // EXTRA 2: ACTIVE AND PASSIVE VOICE (PAGE 21)
+      // =======================================================================
+      {
+        id: "extra-passive",
+        category: "extra",
+        unitNo: 14,
+        shortLabel: "Active & Passive",
+        code: "EXTRA GRAMMAR • VOICE",
+        lessonName: "Active & Passive Transformation",
+        titleEn: "Active and Passive Voice (ပြုလုပ်သူဦးစားပေး နှင့် ခံရသူဦးစားပေး ဝါကျများ)",
+        overviewMm: "Active Voice (Sub + V + Obj) မှ Passive Voice (Obj + Be + V3 + by + Sub) သို့ ပြောင်းလဲရာတွင် Object ကို ဝါကျရှေ့ဆုံးပို့ပြီး မူလ Verb ၏ Tense အတိုင်း 'Be (V1/V2/V3/Ving) + V3 (Past Participle)' ပုံစံသို့ ပြောင်းလဲပေးရပါသည်။",
+        structures: [
+          {
+            label: "Active Voice vs. Passive Voice Basic Formula",
+            formula: "Active: Sub + V + Obj    ➔    Passive: Obj + Be (V1 / V2 / V3 / Ving) + V3 + by + Sub",
+            exampleEn: "Active: Annie Sullivan taught Helen Keller.  ➔  Passive: Helen Keller was taught by Annie Sullivan.",
+            exampleMm: "အန်နီဆူလီဗန်သည် ဟယ်လင်ကဲလားကို စာသင်ကြားပေးခဲ့သည်။  ➔  ဟယ်လင်ကဲလားသည် အန်နီဆူလီဗန်၏ သင်ကြားပေးခြင်းကို ခံခဲ့ရသည်။"
+          }
+        ],
+        goldenNoteMm: "အထူးသတိပြုရန် — Passive Voice ပြောင်းသည့်အခါ ရှေ့သို့ရောက်လာသော Object (New Subject) ၏ အနည်း/အများ (Singular / Plural) ကို ကြည့်ပြီး is/are သို့မဟုတ် was/were ကို မှန်ကန်စွာ ညှိပေးရပါမည်။",
+        comparisonTable: {
+          title: "V ပြောင်းပုံ ဇယား (Tense Transformation in Passive Voice)",
+          headers: ["No.", "Active Verb Form", "Passive Verb Form (Be + V3)"],
+          rows: [
+            ["1", "V1 (Present Simple)", "am / is / are + V3"],
+            ["2", "V2 (Past Simple)", "was / were + V3"],
+            ["3", "am / is / are + Ving", "am / is / are + being + V3"],
+            ["4", "was / were + Ving", "was / were + being + V3"],
+            ["5", "has / have / had + V3", "has / have / had + been + V3"],
+            ["6", "Modal (can / will / must / should / may) + Vinf", "Modal + be + V3"],
+            ["7", "to + Vinf", "to + be + V3"]
+          ]
+        },
+        sections: [
+          {
+            badge: "BY + SUB PRONOUNS & 5 KEYS",
+            color: "emerald",
+            headingEn: "By + Sub ပြောင်းလဲပုံ နှင့် ဖြေဆိုနည်း Key (၅) ချက်",
+            headingMm: "Subject Pronouns များ ပြောင်းလဲပုံနှင့် မတိကျသော Subject များ ဖြုတ်ချန်နည်း",
+            rules: [
+              {
+                useTitle: "By + Sub (Subject to Object Pronoun Transformation)",
+                descMm: "• I ➔ by me   |   We ➔ by us   |   You ➔ by you\n• He ➔ by him   |   She ➔ by her   |   It ➔ by it   |   They ➔ by them\n• Someone / Somebody / People / No one / Nobody ➔ (ဖြုတ်ခဲ့ပါ - Omit 'by ...')",
+                exEn: "People speak English all over the world. ➔ English is spoken all over the world. ('by people' ကို ဖြုတ်ခဲ့ပါ)",
+                exMm: "ကမ္ဘာတစ်ဝန်းလုံးတွင် အင်္ဂလိပ်ဘာသာစကားကို ပြောဆိုအသုံးပြုကြသည်။"
+              },
+              {
+                useTitle: "Active မှ Passive ပြောင်းနည်း Key (၁) မှ (၅)",
+                descMm: "၁။ Active ဝါကျမှ Sub, V, Obj ကို ခွဲခြားပါ။\n၂။ Obj ကို ဝါကျရှေ့ဆုံး (Subject နေရာ) ပို့ပါ။ (me ➔ I, him ➔ He, her ➔ She, us ➔ We, them ➔ They ပြန်ပြောင်းပါ)\n၃။ V ကို ဇယားအတိုင်း Be + V3 ပြောင်းပါ (ရှေ့က Obj အနည်း/အများ နှင့် ညှိပါ)။\n၄။ Sub ကို by + Sub ပုံစံဖြင့် ထည့်ပါ (People, Someone, They စသည့် မတိကျသော Sub ဖြစ်လျှင် ဖြုတ်ခဲ့ပါ)။\n၅။ အချိန်ပြ၊ နေရာပြ စကားစုများ ကျန်လျှင် ဝါကျနောက်ဆုံးတွင် ပြန်ကူးပါ။",
+                exEn: "AI-powered robotic boats are used to clean up lakes, rivers, and seas.",
+                exMm: "AI စွမ်းအင်သုံး စက်ရုပ်လှေများကို ရေကန်၊ မြစ်နှင့် ပင်လယ်များ သန့်ရှင်းရေးပြုလုပ်ရန် အသုံးပြုကြသည်။"
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            no: 1,
+            type: "Present Simple (Active ➔ Passive)",
+            q: "Forests provide us with mushrooms, bamboo shoots, nuts, and berries.",
+            ans: "We are provided with mushrooms, bamboo shoots, nuts, and berries by forests.",
+            expMm: "'us' ကို ရှေ့ပို့လျှင် 'We' ဖြစ်သွားပြီး 'provide' (V1) ကို 'are provided' ပြောင်းရပါမည်။"
+          },
+          {
+            no: 2,
+            type: "Past Simple (Active ➔ Passive)",
+            q: "The doctor gave the boy three different medicines.",
+            ans: "The boy was given three different medicines by the doctor.",
+            expMm: "'gave' (V2) ကို 'was given' ပြောင်းပြီး 'by the doctor' ဖြင့် ဆက်ရေးရပါမည်။"
+          },
+          {
+            no: 3,
+            type: "Present Perfect (Active ➔ Passive)",
+            q: "Human activities have polluted the air, water, and soil.",
+            ans: "The air, water, and soil have been polluted by human activities.",
+            expMm: "'have polluted' (have + V3) ကို 'have been polluted' (have + been + V3) ပြောင်းရပါမည်။"
+          },
+          {
+            no: 4,
+            type: "Modal Verb + Omit 'People' (Active ➔ Passive)",
+            q: "People can find the most active geothermal resources near volcanoes.",
+            ans: "The most active geothermal resources can be found near volcanoes.",
+            expMm: "'can find' (Modal + Vinf) ကို 'can be found' ပြောင်းပြီး မတိကျသော Subject 'People' ကို ဖြုတ်ခဲ့ရပါမည်။"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE & DOM REFERENCES
+    // =========================================================================
+    let activeFilter = "all"; // "all" | "unit" | "extra"
+    let activeUnitId = "unit-10"; // Opens on Unit 10 so you can inspect the new chapters immediately!
+    let showMyanmar = true;
+
+    const unitSelect = document.getElementById("unitSelect");
+    const unitPills = document.getElementById("unitPills");
+    const unitCodeBadge = document.getElementById("unitCodeBadge");
+    const unitStatusBadge = document.getElementById("unitStatusBadge");
+    const unitLessonName = document.getElementById("unitLessonName");
+    const unitTitleEn = document.getElementById("unitTitleEn");
+    const unitTitleMm = document.getElementById("unitTitleMm");
+    const unitContentContainer = document.getElementById("unitContentContainer");
+    const toggleMmBtn = document.getElementById("toggleMmBtn");
+    const toggleMmText = document.getElementById("toggleMmText");
+    const mmDot = document.getElementById("mmDot");
+    const prevUnitBtn = document.getElementById("prevUnitBtn");
+    const nextUnitBtn = document.getElementById("nextUnitBtn");
+    const prevUnitLabel = document.getElementById("prevUnitLabel");
+    const nextUnitLabel = document.getElementById("nextUnitLabel");
+    const toast = document.getElementById("toast");
+
+    function getFilteredTopics() {
+      if (activeFilter === "all") return GRAMMAR_UNITS;
+      return GRAMMAR_UNITS.filter((u) => u.category === activeFilter);
+    }
+
+    // Toast Notification Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 1800);
+    }
+
+    // Copy Formula Helper
+    function copyText(text) {
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast("ပုံသေနည်းကို ကူးယူပြီးပါပြီ!");
+      } catch (e) {
+        showToast("ကူးယူ၍ မရနိုင်ပါ");
+      }
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & CONTENT RENDERING
+    // =========================================================================
+    function renderNavigation() {
+      const filtered = getFilteredTopics();
+
+      if (!filtered.some((u) => u.id === activeUnitId)) {
+        activeUnitId = filtered[0].id;
+      }
+
+      unitSelect.innerHTML = filtered
+        .map(
+          (u) =>
+            `<option value="${u.id}" ${u.id === activeUnitId ? "selected" : ""}>${u.shortLabel}: ${u.titleEn}</option>`
+        )
+        .join("");
+
+      unitPills.innerHTML = filtered
+        .map((u) => {
+          const isActive = u.id === activeUnitId;
+          const isExtra = u.category === "extra";
+          const activeStyle = isExtra
+            ? "bg-indigo-700 text-white border-indigo-700 shadow-sm"
+            : "bg-amber-600 text-white border-amber-600 shadow-sm";
+          const inactiveStyle = isExtra
+            ? "bg-indigo-50/80 text-indigo-900 border-indigo-200 hover:bg-indigo-100"
+            : "bg-amber-50/70 text-amber-900 border-amber-200 hover:bg-amber-100";
+
+          return `
+            <button type="button"
+                    data-unit-id="${u.id}"
+                    class="unit-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition active:scale-95 ${
+                      isActive ? activeStyle : inactiveStyle
+                    }">
+              <span>${u.shortLabel}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const activePill = unitPills.querySelector(`[data-unit-id="${activeUnitId}"]`);
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
+
+      const idx = filtered.findIndex((u) => u.id === activeUnitId);
+      const prevU = idx > 0 ? filtered[idx - 1] : null;
+      const nextU = idx < filtered.length - 1 ? filtered[idx + 1] : null;
+
+      prevUnitBtn.disabled = !prevU;
+      prevUnitLabel.textContent = prevU ? `ယခင် (${prevU.shortLabel})` : "ယခင်အခန်း";
+
+      nextUnitBtn.disabled = !nextU;
+      nextUnitLabel.textContent = nextU ? `နောက် (${nextU.shortLabel})` : "နောက်အခန်း";
+    }
+
+    function renderActiveUnit() {
+      const unit = GRAMMAR_UNITS.find((u) => u.id === activeUnitId) || GRAMMAR_UNITS[0];
+      const isExtra = unit.category === "extra";
+      const mmClass = showMyanmar ? "block" : "hidden";
+      const diagramHtml = UNIT_DIAGRAMS[unit.id] || "";
+
+      unitCodeBadge.textContent = unit.code;
+      unitCodeBadge.className = isExtra
+        ? "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200/80"
+        : "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/80";
+
+      unitStatusBadge.textContent = "Visual Diagram + Keys ပြီးစီး";
+      unitLessonName.textContent = `Topic: ${unit.lessonName}`;
+      unitTitleEn.textContent = unit.titleEn;
+      unitTitleMm.textContent = unit.titleMm;
+      unitTitleMm.className = isExtra
+        ? "text-xs sm:text-sm font-medium text-indigo-700 mt-0.5"
+        : "text-xs sm:text-sm font-medium text-amber-700 mt-0.5";
+      unitTitleMm.classList.toggle("hidden", !showMyanmar);
+
+      const structuresHtml = unit.structures
+        .map(
+          (st) => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-bold text-slate-700">${st.label}</span>
+              <button type="button" data-copy-formula="${st.formula}"
+                      class="copy-formula-btn text-[10px] font-semibold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-500 hover:text-amber-700">
+                Copy
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm font-extrabold text-indigo-900 bg-indigo-50/80 px-2.5 py-1.5 rounded-lg border border-indigo-100">
+              ${st.formula}
+            </p>
+            <p class="text-xs sm:text-sm font-medium text-slate-800 pt-0.5">
+              e.g. <em>${st.exampleEn}</em>
+            </p>
+            <p class="${mmClass} text-xs text-slate-600 leading-relaxed">
+              ${st.exampleMm}
+            </p>
+          </div>
+        `
+        )
+        .join("");
+
+      let comparisonTableHtml = "";
+      if (unit.comparisonTable) {
+        comparisonTableHtml = `
+          <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-3.5">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+              ${unit.comparisonTable.title}
+            </h3>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-indigo-950 text-white font-bold">
+                  <tr>
+                    ${unit.comparisonTable.headers.map((h) => `<th class="px-3.5 py-2.5">${h}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                  ${unit.comparisonTable.rows
+                    .map(
+                      (row) => `
+                    <tr class="align-top">
+                      ${row
+                        .map(
+                          (cell) =>
+                            `<td class="px-3.5 py-2.5 leading-relaxed whitespace-pre-line">${cell}</td>`
+                        )
+                        .join("")}
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        `;
+      }
+
+      const colorMap = {
+        emerald: { badge: "bg-emerald-600 text-white", border: "border-emerald-200", bg: "bg-emerald-50/50", accent: "text-emerald-800" },
+        indigo: { badge: "bg-indigo-600 text-white", border: "border-indigo-200", bg: "bg-indigo-50/50", accent: "text-indigo-800" },
+        rose: { badge: "bg-rose-600 text-white", border: "border-rose-200", bg: "bg-rose-50/50", accent: "text-rose-800" },
+        amber: { badge: "bg-amber-600 text-white", border: "border-amber-200", bg: "bg-amber-50/50", accent: "text-amber-800" }
+      };
+
+      const sectionsHtml = (unit.sections || [])
+        .map((sec) => {
+          const theme = colorMap[sec.color] || colorMap.indigo;
+          const rulesHtml = (sec.rules || [])
+            .map(
+              (r) => `
+              <div class="p-3.5 rounded-xl ${theme.bg} border ${theme.border} space-y-1.5">
+                <h4 class="text-xs sm:text-sm font-extrabold ${theme.accent}">
+                  ${r.useTitle}
+                </h4>
+                <p class="${mmClass} text-xs text-slate-600 leading-relaxed whitespace-pre-line">
+                  ${r.descMm}
+                </p>
+                <div class="pt-1 pl-2.5 border-l-2 border-slate-400 space-y-0.5">
+                  <p class="text-xs sm:text-sm font-semibold text-slate-900">${r.exEn}</p>
+                  <p class="${mmClass} text-xs text-slate-600 leading-relaxed">${r.exMm}</p>
+                </div>
+              </div>
+            `
+            )
+            .join("");
+
+          let walkthroughHtml = "";
+          if (sec.stepWalkthrough) {
+            walkthroughHtml = `
+              <div class="mt-4 rounded-2xl border-2 border-amber-300/80 bg-amber-50/40 p-3.5 sm:p-5 space-y-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-extrabold uppercase">
+                    ဖြေဆိုနည်း (Step-by-Step Walkthrough)
+                  </span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-900">
+                    ${sec.stepWalkthrough.question}
+                  </span>
+                </div>
+
+                <div class="space-y-2.5">
+                  ${sec.stepWalkthrough.steps
+                    .map(
+                      (st) => `
+                    <div class="p-3 rounded-xl bg-white border border-amber-200/80 space-y-1">
+                      <span class="block text-xs font-extrabold text-rose-700">${st.stepLabel}</span>
+                      <p class="text-xs sm:text-sm font-bold text-indigo-950 bg-slate-50 px-2.5 py-1 rounded border border-slate-200">
+                        ${st.code}
+                      </p>
+                      <p class="${mmClass} text-xs text-slate-600 leading-relaxed">${st.noteMm}</p>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold ${theme.badge}">
+                  ${sec.badge}
+                </span>
+                <span class="${mmClass} text-xs font-semibold text-slate-500">${sec.headingMm}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">${sec.headingEn}</h3>
+              <div class="space-y-3">
+                ${rulesHtml}
+              </div>
+              ${walkthroughHtml}
+            </article>
+          `;
+        })
+        .join("");
+
+      let prepositionGroupsHtml = "";
+      if (unit.prepositionGroups) {
+        prepositionGroupsHtml = unit.prepositionGroups
+          .map((grp) => {
+            const theme = colorMap[grp.color] || colorMap.indigo;
+            return `
+              <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-lg text-xs font-extrabold ${theme.badge}">
+                    Adjective ${grp.prep}
+                  </span>
+                  <span class="text-xs text-slate-500 font-medium">${grp.items.length} အတွဲ</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${grp.items
+                    .map(
+                      (it) => `
+                    <div class="p-3 rounded-xl ${theme.bg} border ${theme.border} space-y-1">
+                      <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-xs sm:text-sm font-extrabold ${theme.accent}">${it.adj}</span>
+                        <span class="${mmClass} text-[11px] font-semibold text-slate-600">${it.mm}</span>
+                      </div>
+                      <p class="text-xs text-slate-800 leading-relaxed pt-0.5">
+                        <em>"${it.ex}"</em>
+                      </p>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      const exercisesHtml = `
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indigo-950 text-white">PRACTICE</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1.5">
+              ${unit.shortLabel} လေ့ကျင့်ခန်းများ (Interactive Check)
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              မေးခွန်းတစ်ခုချင်းစီကို ကိုယ်တိုင်စဉ်းစားပြီး "အဖြေနှင့် ရှင်းလင်းချက် ကြည့်ရန်" ခလုတ်ကို နှိပ်ပါ။
+            </p>
+          </div>
+          <div class="space-y-3">
+            ${unit.exercises
+              .map(
+                (ex, idx) => `
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold text-indigo-700">Q${ex.no} • ${ex.type}</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">${ex.q}</p>
+                <div class="flex justify-end">
+                  <button type="button" data-ex-idx="${idx}"
+                          class="toggle-ex-btn px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition active:scale-95">
+                    အဖြေနှင့် ရှင်းလင်းချက် ကြည့်ရန်
+                  </button>
+                </div>
+                <div id="ex-ans-${idx}" class="hidden pt-2 border-t border-slate-200 space-y-1 text-xs sm:text-sm">
+                  <span class="block font-extrabold text-emerald-700">အဖြေမှန်: ${ex.ans}</span>
+                  <span class="${mmClass} block text-xs text-slate-600 leading-relaxed">${ex.expMm}</span>
+                </div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </article>
+      `;
+
+      unitContentContainer.innerHTML = `
+        ${diagramHtml}
+
+        <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <p class="${mmClass} text-xs sm:text-sm text-slate-700 leading-relaxed bg-amber-50/60 border-l-4 border-amber-500 p-3.5 rounded-r-xl">
+            ${unit.overviewMm}
+          </p>
+
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            ဝါကျတည်ဆောက်ပုံ ပုံသေနည်း (Patterns &amp; Structures)
+          </h3>
+
+          <div class="space-y-2.5">
+            ${structuresHtml}
+          </div>
+
+          <div class="${mmClass} p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-800 leading-relaxed">
+            ⚠️ ${unit.goldenNoteMm}
+          </div>
+        </article>
+
+        ${comparisonTableHtml}
+        ${sectionsHtml}
+        ${prepositionGroupsHtml}
+        ${exercisesHtml}
+      `;
+    }
+
+    function selectUnit(unitId, shouldScroll = true) {
+      activeUnitId = unitId;
+      renderNavigation();
+      renderActiveUnit();
+      if (shouldScroll) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // Filter Buttons Event Listeners
+    document.querySelectorAll(".grammar-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".grammar-filter-btn").forEach((b) => {
+          b.classList.remove("bg-white", "text-slate-900", "shadow-sm");
+          b.classList.add("text-slate-600");
+        });
+        btn.classList.add("bg-white", "text-slate-900", "shadow-sm");
+        btn.classList.remove("text-slate-600");
+
+        renderNavigation();
+        renderActiveUnit();
+      });
+    });
+
+    unitSelect.addEventListener("change", (e) => selectUnit(e.target.value, true));
+
+    unitPills.addEventListener("click", (e) => {
+      const pill = e.target.closest(".unit-pill");
+      if (pill) selectUnit(pill.dataset.unitId, true);
+    });
+
+    unitContentContainer.addEventListener("click", (e) => {
+      const exBtn = e.target.closest(".toggle-ex-btn");
+      if (exBtn) {
+        const idx = exBtn.dataset.exIdx;
+        const ansBox = document.getElementById(`ex-ans-${idx}`);
+        ansBox.classList.toggle("hidden");
+        exBtn.textContent = ansBox.classList.contains("hidden")
+          ? "အဖြေနှင့် ရှင်းလင်းချက် ကြည့်ရန်"
+          : "အဖြေဖျောက်ရန်";
+        return;
+      }
+
+      const copyBtn = e.target.closest(".copy-formula-btn");
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copyFormula);
+      }
+    });
+
+    toggleMmBtn.addEventListener("click", () => {
+      showMyanmar = !showMyanmar;
+      if (showMyanmar) {
+        toggleMmBtn.className =
+          "inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition active:scale-95";
+        mmDot.className = "w-2 h-2 rounded-full bg-amber-500";
+        toggleMmText.textContent = "မြန်မာရှင်းလင်းချက် ပြထားသည်";
+      } else {
+        toggleMmBtn.className =
+          "inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition active:scale-95";
+        mmDot.className = "w-2 h-2 rounded-full bg-slate-400";
+        toggleMmText.textContent = "မြန်မာရှင်းလင်းချက် ဖျောက်ထားသည်";
+      }
+      renderActiveUnit();
+    });
+
+    prevUnitBtn.addEventListener("click", () => {
+      const filtered = getFilteredTopics();
+      const idx = filtered.findIndex((u) => u.id === activeUnitId);
+      if (idx > 0) selectUnit(filtered[idx - 1].id, true);
+    });
+
+    nextUnitBtn.addEventListener("click", () => {
+      const filtered = getFilteredTopics();
+      const idx = filtered.findIndex((u) => u.id === activeUnitId);
+      if (idx < filtered.length - 1) selectUnit(filtered[idx + 1].id, true);
+    });
+
+    // Initial Render
+    renderNavigation();
+    renderActiveUnit();
+  </script>
+</body>
+</html>
