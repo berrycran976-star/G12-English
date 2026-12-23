@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 12 English • Initial Words</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Myanmar"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+  <div>
+    <header class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 text-white shadow-md">
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-7 sm:py-9">
+        <div class="flex items-center justify-between mb-4 sm:mb-6">
+          <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-medium transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>ပင်မစာမျက်နှာသို့</span>
+          </a>
+          <span id="wordCountBadge" class="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+            0 Words
+          </span>
+        </div>
+        <div class="text-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 border border-white/15 mb-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+            <span class="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-indigo-200">GRADE 12 ENGLISH • INITIAL LETTERS</span>
+          </div>
+          <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight mb-1.5">Initial Words Practice</h1>
+          <p class="max-w-2xl mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Unit (၁) မှ (၁၂) အထိ အဓိက စကားလုံးများ၊ ဝေါဟာရများနှင့် Phrasal Verbs များကို ရှာဖွေ၊ လေ့ကျင့်ပါ။
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-7 pb-12">
+      <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/80 shadow-sm mb-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <label class="relative flex-1">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <input id="searchInput" type="search" placeholder="စကားလုံး သို့မဟုတ် အက္ခရာ ရှာဖွေရန်..."
+                   class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 py-2.5 text-sm outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" />
+          </label>
+          <button id="shuffleBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 text-sm font-semibold hover:bg-indigo-100 transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+            </svg>
+            ရောမွှေပြရန်
+          </button>
+        </div>
+      </div>
+
+      <div class="sticky top-0 z-20 -mx-3.5 sm:-mx-6 mb-4 bg-slate-50/95 backdrop-blur-md border-b border-slate-200/70 py-2">
+        <div id="unitTabs" class="no-scrollbar flex items-center gap-1.5 overflow-x-auto px-3.5 sm:px-6"></div>
+      </div>
+
+      <div id="unitHeader" class="mb-4"></div>
+      <div id="wordGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </main>
+  </div>
+
+  <footer class="text-center py-8 px-4 mt-6 border-t border-slate-200">
+    <p class="text-sm text-slate-500">© 2026 Created by <strong class="text-blue-700">Cranberry</strong></p>
+  </footer>
+
+  <script>
+    const units = [
+      { id: 1, title: "GOOD MANNERS", words: [
+        ["manners","n"], ["polite","adj"], ["impolite","adj"], ["junior","n, adj"], ["senior","n, adj"],
+        ["universal","adj"], ["culture-specific","adj"], ["acceptable","adj"], ["tolerated","v-3"],
+        ["pleasant","adj"], ["vital","adj"], ["impart","v"], ["acquired","V-ed/V-3"], ["role models","n"],
+        ["celebrity / celebrity(ies)","n"], ["generation","n"], ["institution","n"], ["responsible","adj"],
+        ["self-respect","n"], ["self-respecting","adj"], ["influence","v, n"], ["influencer","n"],
+        ["influential","adj"], ["law-abiding","adj"], ["upright","adj"], ["disciplined","adj"], ["punctual","adj"],
+        ["charitable","adj"], ["helpful","adj"], ["merciful","adj"], ["forgiving","adj"], ["key player","n"],
+        ["ready-made","adj"], ["swimming pool","n"], ["postgraduate","n"], ["undergraduate","n"],
+        ["checkout","n"], ["good-looking","adj"], ["English-speaking","adj"], ["well-paid","adj"],
+        ["old-fashioned","adj"], ["world-famous","adj"]
+      ]},
+      { id: 2, title: "KEY TO HAPPINESS", words: [
+        ["happy","adj"], ["happiness","n"], ["clear-cut","adj"], ["stress","n"], ["stressful","adj"],
+        ["reasonable","adj"], ["depressed","V-ed/adj"], ["passionate about","adj"], ["job satisfaction","n"],
+        ["career success","n"], ["undertaken","V-3"], ["prosperous","adj"], ["kind","adj"], ["kindness","n"],
+        ["psychologists","n"], ["generous","adj"], ["generosity","n"], ["appreciation","n"], ["envy","n"],
+        ["envious of","adj"], ["jealousy","n"], ["jealous of","adj"], ["possessions","n"],
+        ["opportunities","n"], ["sympathy","n"], ["empathetic","adj"], ["depression","n"], ["inferior","adj"],
+        ["inferiority","n"], ["dejection","n"], ["content","adj"], ["contentment","n"], ["frustration","n"],
+        ["memories","n"], ["downhearted","adj"], ["mindfulness","n"], ["meditate","v"], ["meditation","n"],
+        ["joyful","adj"], ["encounter / experience","v"], ["crave for","phrasal v"], ["adopt","v"],
+        ["cope with / solve","phrasal v"], ["suffer / suffer from","v"], ["take / do / practise meditation","phrases"]
+      ]},
+      { id: 3, title: "DIET AND NUTRITION", words: [
+        ["health","n"], ["healthy","adj"], ["nutrition","n"], ["nutritional","adj"], ["nutritionist","n"],
+        ["nutrient","n"], ["nutritious","adj"], ["environmental","adj"], ["influence","n, v"], ["influencer","n"],
+        ["balanced","adj"], ["physician(s)","n"], ["strength","n"], ["strengthen","v"], ["advisable","adj"],
+        ["artificial","adj"], ["processed","adj"], ["essential","adj"], ["careful","adj"], ["local","n, adj"],
+        ["excellent","adj"], ["adverse","adj"], ["malnutrition","n"], ["infect","v"], ["infectious","adj"],
+        ["survive","v"], ["survival","n"], ["take into consideration","phrasal v"], ["biodiverse","adj"],
+        ["consumption","n"], ["infected","adj"], ["recommendations","n"], ["medical","adj"], ["medicinal","adj"]
+      ]},
+      { id: 4, title: "EMOTIONAL WELLBEING", words: [
+        ["emotional","adj"], ["touched","V-3"], ["induced","V-3"], ["emotions","n"], ["sympathy","n"],
+        ["empathy","n"], ["loving-kindness","n"], ["surprise","n"], ["anger","n"], ["distress","n"],
+        ["disgust","n"], ["miserable","adj"], ["challenges","n"], ["victims","n"], ["unfair","adj"],
+        ["effective","adj"], ["unhealthy","adj"], ["unkind","adj"], ["chronic","adj"], ["resilient","adj"],
+        ["gratitude","n"], ["deliberate","adj"], ["recovery","n"], ["integrity","n"], ["modest","adj"],
+        ["defeated","V-3"], ["overwhelming","adj"], ["distressed","adj"], ["relaxed","adj"], ["weakness","n"],
+        ["concentrate on","v"], ["bounce back","phrasal v"], ["cope with","phrasal v"],
+        ["interested in","collocation"], ["weak in","collocation"], ["proficient in","collocation"],
+        ["involved in","collocation"], ["good at","collocation"], ["bad at","collocation"], ["clever at","collocation"],
+        ["surprised at / by","collocation"], ["slow at","collocation"], ["lucky at","collocation"],
+        ["amazed at","collocation"], ["worried about","collocation"], ["excited about","collocation"],
+        ["jealous of","collocation"], ["keen on","collocation"], ["scared of","collocation"], ["aware of","collocation"]
+      ]},
+      { id: 5, title: "COLOURS", words: [
+        ["colour","n"], ["colourful","adj"], ["expressions","n"], ["clear blue sky","phrase"],
+        ["a deep blue sea","phrase"], ["as white as snow","idiom"], ["as black as coal","idiom"],
+        ["soulful","adj"], ["lonely","adj"], ["out of the blue","idiom"], ["once in a blue moon","idiom"],
+        ["blue-collar","n"], ["manual","n, adj"], ["unskilled","adj"], ["green fingers","n"],
+        ["inexperienced","adj"], ["greenhorn","n"], ["still green","idiom"], ["green light","idiom"],
+        ["authority","n"], ["programme","n"], ["greengrocer","n"], ["greenhouse effect","n phrase"],
+        ["yellow","adj"], ["socialist","n"], ["communist","n"], ["in the pink","idiom"], ["in the red","idiom"],
+        ["paint the town red","idiom"], ["roll out","phrasal v"], ["red carpet","n"], ["caught red-handed","idiom"],
+        ["mysterious","adj"], ["the black sheep of the family","idiom"], ["uniforms","n"], ["hopeful","adj"],
+        ["powerful","adj"], ["trustworthy","adj"], ["black and blue","idiom"], ["black and white","idiom"],
+        ["black out","idiom"], ["black market","idiom"], ["blue blood","idiom"], ["into the blue","idiom"],
+        ["green with envy","idiom"], ["look green","idiom"], ["red-eye","n"], ["out of the red","idiom"],
+        ["white elephant","idiom"], ["a white lie","idiom"], ["black lie","idiom"], ["white-collar","idiom"],
+        ["with flying colours","idiom"], ["grey matter","idiom"]
+      ]},
+      { id: 6, title: "ARTIFICIAL INTELLIGENCE", words: [
+        ["artificial","adj"], ["intelligence","n"], ["immemorial","n"], ["technology","n"],
+        ["cutting-edge","n"], ["humanlike","adj"], ["cognitive","adj"], ["enhancing","n"], ["breakthrough","n"],
+        ["remarkable","adj"], ["transportation / transport","n"], ["industrialising","V-ing adj"],
+        ["mistakes","n"], ["sector","n"], ["driverless","adj"], ["installed","V-3/adj"], ["unfamiliar","adj"],
+        ["education","n"], ["digital natives","n"], ["innovations","n"], ["drawbacks","n"], ["expensive","adj"],
+        ["unemployment","n"], ["aeronautical","adj"], ["technological","adj"], ["extraordinary","adj"],
+        ["software application","n"], ["electronics","n"], ["gadgets","n"], ["reasoning","n"], ["robot","n"],
+        ["robotic","adj"], ["unmanned","adj"], ["spacecraft","n"], ["outperforming","adj"],
+        ["facial recognition","n"], ["security camera","n"], ["industrial robots","n"], ["hospital robots","n"],
+        ["text-editor","n"], ["self-driving cars","n"]
+      ]},
+      { id: 7, title: "POLLUTION: A HAZARD TO OUR ENVIRONMENT", words: [
+        ["air","n"], ["water","n"], ["soil","n"], ["noise","n"], ["light","n"], ["pollute","v"],
+        ["polluted","V-2/adj"], ["pollution","n"], ["pollutant","n"], ["contaminated","adj"],
+        ["ozone depletion","n"], ["digital wastes","n"], ["deforestation","n"], ["urbanisation","n"],
+        ["industrialisation","n"], ["constrict","v"], ["sleep deprivation","n"], ["fossil","n, adj"],
+        ["fuels","n"], ["ecosystems","n"], ["hazardous","adj"], ["issues","n"], ["greenhouse gases","n"],
+        ["the greenhouse effect","n phrase"], ["environmental","adj"], ["global","adj"], ["harmful","adj"],
+        ["severe","adj"], ["agricultural","adj"], ["industrial","adj"], ["psychological","adj"], ["diurnal","adj"],
+        ["nocturnal","adj"], ["crepuscular","adj"], ["hazard","n"], ["waste","n"], ["toxic","adj"],
+        ["toxic chemicals / gases / pollutants / wastes","collocation"],
+        ["environmental awareness / issues / damage","collocation"],
+        ["waste disposal / collection / reduction","collocation"],
+        ["wild flowers / animals / plants","collocation"], ["contaminated soil / food / water","collocation"]
+      ]},
+      { id: 8, title: "RENEWABLE ENERGY", words: [
+        ["fossil","n"], ["alarming","adj"], ["inexhaustible","adj"], ["emissions","n"], ["turbines","n"],
+        ["pollutants","n"], ["adopt","v"], ["greenhouse gases","n"], ["climatologists","n"],
+        ["energy-consuming","adj"], ["vehicles","n"], ["dramatically","adv"], ["decades","n"], ["destructive","adj"],
+        ["alternative energy","n"], ["worldwide","adj, adv"], ["renewable energy","n"], ["exists","v"],
+        ["photovoltaic","adj"], ["remote","adj"], ["hydropower","n"], ["wind power","n"], ["solar energy","n"],
+        ["biomass energy","n"], ["geothermal energy","n"], ["pollution","n"], ["consumption","n"],
+        ["price","n"], ["cost","n"]
+      ]},
+      { id: 9, title: "HELEN KELLER", words: [
+        ["miracle","n"], ["treasure","n"], ["mysterious","adj"], ["excited","adj"], ["spoilt","adj"],
+        ["relaxed","adj"], ["relieved","V-2"], ["knocked out","phrasal v"], ["tour","n, v"], ["screamed","V-2"],
+        ["graduated","V-2"], ["violent","adj"], ["grab","v"], ["set off","phrasal v"], ["give up","phrasal v"],
+        ["turn up","phrasal v"], ["count on","phrasal v"], ["carry out","phrasal v"], ["pass on","phrasal v"],
+        ["get over","phrasal v"], ["come across","phrasal v"], ["burn down","phrasal v"], ["work out","phrasal v"],
+        ["keep up with","phrasal v"], ["come up with","phrasal v"], ["put up with","phrasal v"],
+        ["do away with","phrasal v"], ["get away with","phrasal v"], ["cut down on","phrasal v"]
+      ]},
+      { id: 10, title: "WHY IMPROVE YOUR COMMUNICATION SKILLS?", words: [
+        ["communication","n"], ["translate","v"], ["interpret","v"], ["interact","v"], ["information","n"],
+        ["informative","adj"], ["conversation","n"], ["comprehensible","adj"],
+        ["ask for","phrasal v"], ["bring back","phrasal v"], ["come forward","phrasal v"], ["deal with","phrasal v"],
+        ["depend on","phrasal v"], ["get together","phrasal v"], ["go through","phrasal v"], ["hang out","phrasal v"],
+        ["put up with","phrasal v"], ["set up","phrasal v"]
+      ]},
+      { id: 11, title: "A DAY'S WAIT", words: [
+        ["capsules","n"], ["pills","n"], ["tablets","n"], ["lightheaded","adj"], ["headache","n"],
+        ["influenza","n"], ["pneumonia","n"], ["purgative","n, adj"], ["medicines","n"], ["illness / sickness","n"],
+        ["symptoms","n"], ["fever","n"]
+      ]},
+      { id: 12, title: "INTERCULTURAL COMMUNICATIONS", words: [
+        ["discipline","n"], ["subtle","adj"], ["diverse","adj"], ["perceive","v"], ["affect","v"],
+        ["initiates","v"], ["gesture","n"], ["norm","n"], ["tradition","n"], ["symbol","n"],
+        ["ritual","n, adj"], ["value","n, v"], ["ask for","phrasal v"], ["bring back","phrasal v"],
+        ["come forward","phrasal v"], ["deal with","phrasal v"], ["depend on","phrasal v"],
+        ["get together","phrasal v"], ["go through","phrasal v"], ["hang out","phrasal v"],
+        ["put up with","phrasal v"], ["set up","phrasal v"]
+      ]}
+    ];
+
+    let activeUnit = 1;
+    let shuffled = false;
+
+    const unitTabs = document.getElementById("unitTabs");
+    const wordGrid = document.getElementById("wordGrid");
+    const unitHeader = document.getElementById("unitHeader");
+    const searchInput = document.getElementById("searchInput");
+    const wordCountBadge = document.getElementById("wordCountBadge");
+
+    function tabButton(unit) {
+      const active = unit.id === activeUnit;
+      return `<button type="button" data-unit="${unit.id}"
+        class="unit-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition active:scale-95
+        ${active ? "bg-indigo-600 text-white shadow-sm" : "bg-white text-slate-600 border border-slate-200 hover:border-indigo-300"}">
+        Unit ${unit.id}
+      </button>`;
+    }
+
+    function renderTabs() {
+      unitTabs.innerHTML = `<button type="button" data-unit="all"
+        class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition active:scale-95
+        ${activeUnit === "all" ? "bg-indigo-600 text-white shadow-sm" : "bg-white text-slate-600 border border-slate-200 hover:border-indigo-300"}">
+        All Units
+      </button>` + units.map(tabButton).join("");
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      })[char]);
+    }
+
+    function getVisibleWords() {
+      const query = searchInput.value.trim().toLowerCase();
+      let source = activeUnit === "all"
+        ? units.flatMap(unit => unit.words.map(word => ({ word: word[0], pos: word[1], unit: unit.id })))
+        : units.find(unit => unit.id === activeUnit).words.map(word => ({ word: word[0], pos: word[1], unit: activeUnit }));
+
+      if (query) {
+        source = source.filter(item =>
+          item.word.toLowerCase().includes(query) ||
+          item.pos.toLowerCase().includes(query) ||
+          String(item.unit).includes(query)
+        );
+      }
+      if (shuffled) source = [...source].sort(() => Math.random() - 0.5);
+      return source;
+    }
+
+    function render() {
+      renderTabs();
+      const visible = getVisibleWords();
+      const selected = activeUnit === "all" ? null : units.find(unit => unit.id === activeUnit);
+
+      unitHeader.innerHTML = activeUnit === "all"
+        ? `<div class="rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3">
+             <h2 class="text-base sm:text-lg font-bold text-indigo-950">Unit အားလုံး • Initial Words</h2>
+             <p class="text-xs text-indigo-700 mt-0.5">${visible.length} entries</p>
+           </div>`
+        : `<div class="rounded-2xl border border-indigo-200 bg-white px-4 py-3 shadow-sm">
+             <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Unit ${selected.id}</span>
+             <h2 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(selected.title)}</h2>
+             <p class="text-xs text-slate-500 mt-0.5">${visible.length} entries</p>
+           </div>`;
+
+      wordCountBadge.textContent = `${visible.length} Entries`;
+      wordGrid.innerHTML = visible.length
+        ? visible.map(item => `
+            <article class="word-card group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:border-indigo-300 hover:shadow-md transition">
+              ${activeUnit === "all" ? `<span class="inline-block mb-2 px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold">Unit ${item.unit}</span>` : ""}
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${escapeHtml(item.word)}</h3>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700">${escapeHtml(item.pos)}</span>
+                <span class="text-[10px] text-slate-400">Initial Word</span>
+              </div>
+            </article>
+          `).join("")
+        : `<div class="sm:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+             မျှော်မှန်းထားသည့် စကားလုံး မတွေ့ပါ။
+           </div>`;
+    }
+
+    unitTabs.addEventListener("click", event => {
+      const button = event.target.closest("[data-unit]");
+      if (!button) return;
+      activeUnit = button.dataset.unit === "all" ? "all" : Number(button.dataset.unit);
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      shuffled = true;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
