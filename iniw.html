@@ -69,6 +69,9 @@
             </svg>
             ရောမွှေပြရန်
           </button>
+          <button id="gameToggle" type="button" aria-expanded="false" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 text-sm font-semibold hover:bg-amber-100 transition active:scale-95">
+            🧠 မှတ်ဉာဏ်ဂိမ်း
+          </button>
         </div>
       </div>
 
@@ -77,6 +80,23 @@
       </div>
 
       <div id="unitHeader" class="mb-4"></div>
+      <section id="gamePanel" class="hidden mb-4 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4 sm:p-5 shadow-sm" aria-label="မှတ်ဉာဏ်ဂိမ်း">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wide text-amber-700">မှတ်ဉာဏ်ဂိမ်း</p>
+            <p id="gameProgress" class="text-sm text-slate-600 mt-1">English စကားလုံးရဲ့ မြန်မာအဓိပ္ပာယ်ကို ရွေးပါ။</p>
+          </div>
+          <p class="rounded-full bg-white px-3 py-1 text-sm font-bold text-amber-800 border border-amber-200">
+            အမှတ် <span id="gameScore">0</span> · ဆက်တိုက် <span id="gameStreak">0</span>
+          </p>
+        </div>
+        <h2 id="gameQuestion" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3"></h2>
+        <div id="gameChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <div class="flex items-center justify-between gap-3 mt-3">
+          <p id="gameFeedback" class="text-sm font-semibold" aria-live="polite"></p>
+          <button id="nextQuestion" type="button" class="shrink-0 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-40" disabled>နောက်တစ်ခု</button>
+        </div>
+      </section>
       <div id="wordGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </main>
   </div>
@@ -216,6 +236,408 @@
       ]}
     ];
 
+    const translations = Object.fromEntries(`manners|အမူအကျင့်၊ ယဉ်ကျေးသိမ်မွေ့မှု
+polite|ယဉ်ကျေးသော
+impolite|မယဉ်ကျေးသော
+junior|ငယ်ရွယ်သူ၊ အငယ်တန်း
+senior|အသက်ကြီးသူ၊ အကြီးတန်း
+universal|ကမ္ဘာလုံးဆိုင်ရာ၊ အားလုံးနှင့်သက်ဆိုင်သော
+culture-specific|ယဉ်ကျေးမှုတစ်ခုနှင့် သီးသန့်သက်ဆိုင်သော
+acceptable|လက်ခံနိုင်သော
+tolerated|သည်းခံလက်ခံခဲ့သော
+pleasant|နှစ်သက်ဖွယ်ကောင်းသော
+vital|အလွန်အရေးကြီးသော
+impart|သင်ကြားပေးသည်၊ မျှဝေပေးသည်
+acquired|ရရှိခဲ့သော၊ သင်ယူတတ်မြောက်ခဲ့သော
+role models|စံပြပုဂ္ဂိုလ်များ
+celebrity / celebrity(ies)|နာမည်ကျော်ပုဂ္ဂိုလ်
+generation|မျိုးဆက်
+institution|အဖွဲ့အစည်း
+responsible|တာဝန်ယူတတ်သော
+self-respect|ကိုယ့်ကိုယ်ကို လေးစားမှု
+self-respecting|ကိုယ့်ဂုဏ်သိက္ခာကို တန်ဖိုးထားသော
+influence|လွှမ်းမိုးသည်၊ သြဇာ
+influencer|သြဇာလွှမ်းမိုးနိုင်သူ
+influential|သြဇာရှိသော
+law-abiding|ဥပဒေလိုက်နာသော
+upright|ဖြောင့်မတ်သော
+disciplined|စည်းကမ်းရှိသော
+punctual|အချိန်မှန်သော
+charitable|ပရဟိတစိတ်ရှိသော
+helpful|ကူညီတတ်သော
+merciful|သနားကြင်နာသော
+forgiving|ခွင့်လွှတ်တတ်သော
+key player|အဓိကအခန်းကဏ္ဍမှ ပါဝင်သူ
+ready-made|အသင့်ပြုလုပ်ပြီးသော
+swimming pool|ရေကူးကန်
+postgraduate|ဘွဲ့လွန်ကျောင်းသား
+undergraduate|ဘွဲ့ကြိုကျောင်းသား
+checkout|ငွေရှင်းကောင်တာ
+good-looking|ရုပ်ရည်ချောမောသော
+English-speaking|အင်္ဂလိပ်စကားပြောသော
+well-paid|လစာကောင်းသော
+old-fashioned|ခေတ်ဟောင်းဆန်သော
+world-famous|ကမ္ဘာကျော်သော
+happy|ပျော်ရွှင်သော
+happiness|ပျော်ရွှင်မှု
+clear-cut|ရှင်းလင်းပြတ်သားသော
+stress|စိတ်ဖိစီးမှု
+stressful|စိတ်ဖိစီးစေသော
+reasonable|သင့်လျော်သော၊ အကျိုးသင့်အကြောင်းသင့်ရှိသော
+depressed|စိတ်ဓာတ်ကျသော
+passionate about|ကို ... အပေါ် အလွန်စိတ်အားထက်သန်သော
+job satisfaction|အလုပ်အပေါ် ကျေနပ်မှု
+career success|အလုပ်အကိုင်အောင်မြင်မှု
+undertaken|ဆောင်ရွက်ခဲ့သော
+prosperous|ချမ်းသာကြွယ်ဝသော၊ အောင်မြင်တိုးတက်သော
+kind|ကြင်နာသော
+kindness|ကြင်နာမှု
+psychologists|စိတ်ပညာရှင်များ
+generous|ရက်ရောသော
+generosity|ရက်ရောမှု
+appreciation|ကျေးဇူးတင်အသိအမှတ်ပြုမှု
+envy|မနာလိုမှု
+envious of|ကို ... အား မနာလိုသော
+jealousy|မနာလိုဝန်တိုမှု
+jealous of|ကို ... အား မနာလိုသော
+possessions|ပိုင်ဆိုင်ပစ္စည်းများ
+opportunities|အခွင့်အလမ်းများ
+sympathy|ကိုယ်ချင်းစာမှု
+empathetic|ကိုယ်ချင်းစာနားလည်တတ်သော
+depression|စိတ်ကျရောဂါ၊ စိတ်ဓာတ်ကျမှု
+inferior|နိမ့်ကျသော
+inferiority|နိမ့်ကျမှု
+dejection|စိတ်ဓာတ်ကျခြင်း
+content|ကျေနပ်သော
+contentment|ကျေနပ်နှစ်သိမ့်မှု
+frustration|စိတ်ပျက်အားလျော့မှု
+memories|အမှတ်တရများ
+downhearted|စိတ်ဓာတ်ကျသော
+mindfulness|သတိကပ်မှု၊ စိတ်ကိုအာရုံစိုက်မှု
+meditate|တရားထိုင်သည်
+meditation|တရားထိုင်ခြင်း
+joyful|ဝမ်းမြောက်ပျော်ရွှင်သော
+encounter / experience|ကြုံတွေ့သည်၊ တွေ့ကြုံမှု
+crave for|အလွန်တောင့်တသည်
+adopt|လက်ခံကျင့်သုံးသည်၊ မွေးစားသည်
+cope with / solve|ရင်ဆိုင်ဖြေရှင်းသည်
+suffer / suffer from|ခံစားရသည်၊ ဝေဒနာခံစားရသည်
+take / do / practise meditation|တရားထိုင်သည်
+health|ကျန်းမာရေး
+healthy|ကျန်းမာသော
+nutrition|အာဟာရ
+nutritional|အာဟာရဆိုင်ရာ
+nutritionist|အာဟာရပညာရှင်
+nutrient|အာဟာရဓာတ်
+nutritious|အာဟာရပြည့်ဝသော
+environmental|ပတ်ဝန်းကျင်ဆိုင်ရာ
+influencer|သြဇာလွှမ်းမိုးနိုင်သူ
+balanced|မျှတသော
+physician(s)|ဆရာဝန်(များ)
+strength|ခွန်အား
+strengthen|အားကောင်းစေသည်
+advisable|အကြံပြုသင့်သော
+artificial|အတုဖြစ်သော
+processed|ပြုပြင်ထုတ်လုပ်ထားသော
+essential|မရှိမဖြစ်လိုအပ်သော
+careful|ဂရုစိုက်သော
+local|ဒေသခံ၊ ဒေသဆိုင်ရာ
+excellent|အလွန်ကောင်းမွန်သော
+adverse|ဆိုးရွားသော
+malnutrition|အာဟာရချို့တဲ့မှု
+infect|ကူးစက်စေသည်
+infectious|ကူးစက်တတ်သော
+survive|အသက်ရှင်ကျန်ရစ်သည်
+survival|ရှင်သန်ရပ်တည်မှု
+take into consideration|ထည့်သွင်းစဉ်းစားသည်
+biodiverse|ဇီဝမျိုးစုံမျိုးကွဲကြွယ်ဝသော
+consumption|စားသုံးမှု
+infected|ကူးစက်ခံထားရသော
+recommendations|အကြံပြုချက်များ
+medical|ဆေးဘက်ဆိုင်ရာ
+medicinal|ဆေးဖက်ဝင်သော
+emotional|စိတ်ခံစားမှုဆိုင်ရာ
+touched|စိတ်ထိခိုက်လှုပ်ရှားခဲ့သော
+induced|ဖြစ်ပေါ်စေခဲ့သော
+emotions|စိတ်ခံစားမှုများ
+empathy|စာနာနားလည်မှု
+loving-kindness|မေတ္တာတရား
+surprise|အံ့အားသင့်မှု
+anger|ဒေါသ
+distress|စိတ်သောက
+disgust|ရွံရှာမှု
+miserable|စိတ်ဆင်းရဲသော
+challenges|စိန်ခေါ်မှုများ
+victims|သားကောင်များ၊ ထိခိုက်ခံရသူများ
+unfair|မတရားသော
+effective|ထိရောက်သော
+unhealthy|ကျန်းမာရေးနှင့်မညီညွတ်သော
+unkind|မကြင်နာသော
+chronic|နာတာရှည်ဖြစ်သော
+resilient|ဒဏ်ခံနိုင်ရည်ရှိသော
+gratitude|ကျေးဇူးတင်မှု
+deliberate|ရည်ရွယ်ချက်ရှိရှိပြုလုပ်သော
+recovery|ပြန်လည်ကောင်းမွန်လာခြင်း
+integrity|ရိုးသားဖြောင့်မတ်မှု
+modest|နှိမ့်ချသော၊ မကြွားဝါသော
+defeated|ရှုံးနိမ့်ခဲ့သော
+overwhelming|မနိုင်မနင်းဖြစ်စေသော
+distressed|စိတ်သောကရောက်နေသော
+relaxed|စိတ်အေးလက်အေးဖြစ်သော
+weakness|အားနည်းချက်
+concentrate on|ကို ... အာရုံစိုက်သည်
+bounce back|အခက်အခဲမှ ပြန်လည်ရုန်းထွက်သည်
+cope with|ရင်ဆိုင်ဖြေရှင်းသည်
+interested in|ကို ... စိတ်ဝင်စားသော
+weak in|တွင် အားနည်းသော
+proficient in|တွင် ကျွမ်းကျင်သော
+involved in|တွင် ပါဝင်ပတ်သက်သော
+good at|တွင် တော်သော
+bad at|တွင် မတော်သော
+clever at|တွင် လိမ္မာကျွမ်းကျင်သော
+surprised at / by|ကြောင့် အံ့အားသင့်သော
+slow at|တွင် နှေးကွေးသော
+lucky at|တွင် ကံကောင်းသော
+amazed at|ကို ... အံ့ဩသော
+worried about|ကို ... စိုးရိမ်သော
+excited about|ကို ... စိတ်လှုပ်ရှားသော
+jealous of|ကို ... အား မနာလိုသော
+keen on|ကို ... အလွန်နှစ်သက်သော
+scared of|ကို ... ကြောက်သော
+aware of|ကို ... သိရှိနားလည်သော
+colour|အရောင်
+colourful|အရောင်အသွေးစုံသော
+expressions|အသုံးအနှုန်းများ၊ ဖော်ပြချက်များ
+clear blue sky|ကြည်လင်ပြာလဲ့သော ကောင်းကင်
+a deep blue sea|နက်ပြာရောင်ပင်လယ်
+as white as snow|နှင်းကဲ့သို့ဖြူစင်သော
+as black as coal|ကျောက်မီးသွေးကဲ့သို့ မည်းနက်သော
+soulful|ခံစားချက်နက်ရှိုင်းသော
+lonely|အထီးကျန်သော
+out of the blue|မမျှော်လင့်ဘဲ၊ ရုတ်တရက်
+once in a blue moon|အလွန်ရှားရှားပါးပါး
+blue-collar|ကာယလုပ်သားနှင့်ဆိုင်သော
+manual|လက်ဖြင့်လုပ်သော၊ လက်စွဲစာအုပ်
+unskilled|ကျွမ်းကျင်မှုမရှိသော
+green fingers|အပင်စိုက်ပျိုးရာတွင် ပါရမီရှိခြင်း
+inexperienced|အတွေ့အကြုံမရှိသော
+greenhorn|အတွေ့အကြုံနုသူ
+still green|အတွေ့အကြုံနုသေးသော
+green light|ခွင့်ပြုချက်၊ မီးစိမ်း
+authority|အာဏာပိုင်၊ အခွင့်အာဏာ
+programme|အစီအစဉ်
+greengrocer|ဟင်းသီးဟင်းရွက်နှင့် သစ်သီးရောင်းသူ
+greenhouse effect|ဖန်လုံအိမ်အာနိသင်
+yellow|အဝါရောင်
+socialist|ဆိုရှယ်လစ်ဝါဒီ
+communist|ကွန်မြူနစ်ဝါဒီ
+in the pink|ကျန်းမာသန်စွမ်းသော
+in the red|အကြွေးတင်နေသော၊ အရှုံးပေါ်နေသော
+paint the town red|အပျော်အပါး ထွက်လည်ပတ်သည်
+roll out|ဖြန့်ချိသည်၊ စတင်အသုံးပြုသည်
+red carpet|ဂုဏ်ပြုကြိုဆိုမှု
+caught red-handed|လက်ပူးလက်ကြပ်မိသော
+mysterious|လျှို့ဝှက်ဆန်းကြယ်သော
+the black sheep of the family|မိသားစု၏ အရှက်ရစေသူ
+uniforms|ယူနီဖောင်းများ
+hopeful|မျှော်လင့်ချက်ရှိသော
+powerful|အစွမ်းထက်သော
+trustworthy|ယုံကြည်စိတ်ချရသော
+black and blue|ညိုမည်းစွဲသော
+black and white|အဖြူအမည်း၊ ရှင်းလင်းပြတ်သားသော
+black out|မေ့လဲသွားသည်၊ မီးပျက်သည်
+black market|တရားမဝင်ဈေးကွက်
+blue blood|မျိုးရိုးမြင့်သူ
+into the blue|မသိမမြင်နိုင်သောနေရာသို့
+green with envy|အလွန်မနာလိုဖြစ်သော
+look green|နေမကောင်းသလို ဖြူဖျော့စိမ်းဝါနေသည်
+red-eye|ညလုံးပေါက်ခရီးစဉ်
+out of the red|အကြွေးမှ လွတ်မြောက်သော၊ အရှုံးမှ ပြန်တက်လာသော
+white elephant|အသုံးမဝင်ဘဲ ထိန်းသိမ်းစရိတ်ကြီးသောအရာ
+a white lie|မထိခိုက်စေရန် ပြောသော မုသားဖြူ
+black lie|ရည်ရွယ်ချက်ရှိရှိ လိမ်ညာမှု
+white-collar|ရုံးလုပ်ငန်းနှင့်ဆိုင်သော
+with flying colours|အလွန်အောင်မြင်စွာ
+grey matter|ဉာဏ်ရည်၊ ဦးနှောက်
+artificial|အတုဖြစ်သော
+intelligence|ဉာဏ်ရည်
+immemorial|ရှေးပဝေသဏီက
+technology|နည်းပညာ
+cutting-edge|ခေတ်ရှေ့ပြေးသော၊ နောက်ဆုံးပေါ်
+humanlike|လူသားနှင့်တူသော
+cognitive|သိမြင်မှုဆိုင်ရာ
+enhancing|မြှင့်တင်ပေးသော
+breakthrough|အောင်မြင်မှုကြီး၊ ထိုးဖောက်တိုးတက်မှု
+remarkable|ထူးခြားပြောင်မြောက်သော
+transportation / transport|သယ်ယူပို့ဆောင်ရေး
+industrialising|စက်မှုလုပ်ငန်းထွန်းကားလာစေသော
+mistakes|အမှားများ
+sector|ကဏ္ဍ
+driverless|ယာဉ်မောင်းမဲ့သော
+installed|တပ်ဆင်ထားသော
+unfamiliar|မရင်းနှီးသော
+education|ပညာရေး
+digital natives|ဒစ်ဂျစ်တယ်နည်းပညာနှင့် ရင်းနှီးကျွမ်းဝင်သူများ
+innovations|ဆန်းသစ်တီထွင်မှုများ
+drawbacks|အားနည်းချက်များ
+expensive|ဈေးကြီးသော
+unemployment|အလုပ်လက်မဲ့ဖြစ်မှု
+aeronautical|လေကြောင်းပညာဆိုင်ရာ
+technological|နည်းပညာဆိုင်ရာ
+extraordinary|ထူးကဲသော
+software application|ဆော့ဖ်ဝဲအက်ပ်
+electronics|အီလက်ထရွန်နစ်ပစ္စည်းများ
+gadgets|အသုံးအဆောင်ကိရိယာငယ်များ
+reasoning|ဆင်ခြင်တွေးခေါ်မှု
+robot|စက်ရုပ်
+robotic|စက်ရုပ်ဆိုင်ရာ
+unmanned|လူမောင်းသူမဲ့သော
+spacecraft|အာကာသယာဉ်
+outperforming|ပိုမိုသာလွန်စွာ လုပ်ဆောင်နေသော
+facial recognition|မျက်နှာမှတ်သားသိရှိခြင်း
+security camera|လုံခြုံရေးကင်မရာ
+industrial robots|စက်မှုလုပ်ငန်းသုံး စက်ရုပ်များ
+hospital robots|ဆေးရုံသုံး စက်ရုပ်များ
+text-editor|စာသားတည်းဖြတ်စနစ်
+self-driving cars|အလိုအလျောက်မောင်းနှင်သောကားများ
+air|လေ
+water|ရေ
+soil|မြေဆီလွှာ
+noise|ဆူညံသံ
+light|အလင်းရောင်
+pollute|ညစ်ညမ်းစေသည်
+polluted|ညစ်ညမ်းနေသော
+pollution|ညစ်ညမ်းမှု
+pollutant|ညစ်ညမ်းစေသောအရာ
+contaminated|ညစ်ညမ်းပိုးဝင်နေသော
+ozone depletion|အိုဇုန်းလွှာ လျော့နည်းပျက်စီးမှု
+digital wastes|အီလက်ထရွန်နစ်စွန့်ပစ်ပစ္စည်းများ
+deforestation|သစ်တောပြုန်းတီးမှု
+urbanisation|မြို့ပြဖွံ့ဖြိုးလာမှု
+industrialisation|စက်မှုထွန်းကားလာမှု
+constrict|ကျဉ်းမြောင်းစေသည်
+sleep deprivation|အိပ်ရေးပျက်ခြင်း၊ အိပ်စက်မှုမလုံလောက်ခြင်း
+fossil|ကျောက်ဖြစ်ရုပ်ကြွင်း
+fuels|လောင်စာများ
+ecosystems|ဂေဟစနစ်များ
+hazardous|အန္တရာယ်ရှိသော
+issues|ပြဿနာများ၊ ကိစ္စရပ်များ
+greenhouse gases|ဖန်လုံအိမ်ဓာတ်ငွေ့များ
+the greenhouse effect|ဖန်လုံအိမ်အာနိသင်
+global|ကမ္ဘာလုံးဆိုင်ရာ
+harmful|အန္တရာယ်ဖြစ်စေသော
+severe|ပြင်းထန်သော
+agricultural|စိုက်ပျိုးရေးဆိုင်ရာ
+industrial|စက်မှုလုပ်ငန်းဆိုင်ရာ
+psychological|စိတ်ပညာဆိုင်ရာ
+diurnal|နေ့ဘက်တွင် လှုပ်ရှားသော
+nocturnal|ညဘက်တွင် လှုပ်ရှားသော
+crepuscular|နေဝင်ချိန်နှင့် နေထွက်ချိန်တွင် လှုပ်ရှားသော
+hazard|အန္တရာယ်
+waste|စွန့်ပစ်ပစ္စည်း၊ ဖြုန်းတီးသည်
+toxic|အဆိပ်အတောက်ဖြစ်သော
+toxic chemicals / gases / pollutants / wastes|အဆိပ်သင့်ဓာတုပစ္စည်းများ၊ ဓာတ်ငွေ့များ၊ ညစ်ညမ်းပစ္စည်းများ၊ စွန့်ပစ်ပစ္စည်းများ
+environmental awareness / issues / damage|ပတ်ဝန်းကျင်ဆိုင်ရာ အသိပညာ၊ ပြဿနာများ၊ ပျက်စီးမှု
+waste disposal / collection / reduction|စွန့်ပစ်ပစ္စည်း စွန့်ပစ်ခြင်း၊ စုဆောင်းခြင်း၊ လျှော့ချခြင်း
+wild flowers / animals / plants|တောရိုင်းပန်းများ၊ တိရစ္ဆာန်များ၊ အပင်များ
+contaminated soil / food / water|ညစ်ညမ်းနေသော မြေ၊ အစားအစာ၊ ရေ
+alarming|စိုးရိမ်ဖွယ်ကောင်းသော
+inexhaustible|ကုန်ခန်းမသွားနိုင်သော
+emissions|ထုတ်လွှတ်မှုများ
+turbines|တာဘိုင်များ
+pollutants|ညစ်ညမ်းစေသောအရာများ
+climatologists|ရာသီဥတုပညာရှင်များ
+energy-consuming|စွမ်းအင်သုံးစွဲသော
+vehicles|ယာဉ်များ
+dramatically|သိသိသာသာ
+decades|ဆယ်စုနှစ်များ
+destructive|ဖျက်ဆီးတတ်သော
+alternative energy|အစားထိုးစွမ်းအင်
+worldwide|ကမ္ဘာတစ်ဝန်း
+renewable energy|ပြန်လည်ပြည့်ဖြိုးမြဲစွမ်းအင်
+exists|တည်ရှိသည်
+photovoltaic|အလင်းမှ လျှပ်စစ်ထုတ်လုပ်သော
+remote|ဝေးလံခေါင်သီသော
+hydropower|ရေအားလျှပ်စစ်
+wind power|လေစွမ်းအင်
+solar energy|နေရောင်ခြည်စွမ်းအင်
+biomass energy|ဇီဝလောင်စာစွမ်းအင်
+geothermal energy|ဘူမိအပူစွမ်းအင်
+price|ဈေးနှုန်း
+cost|ကုန်ကျစရိတ်၊ ကုန်ကျသည်
+miracle|အံ့ဖွယ်ဖြစ်ရပ်
+treasure|ရတနာ၊ တန်ဖိုးထားသည်
+excited|စိတ်လှုပ်ရှားသော
+spoilt|အလိုလိုက်ခံထားရသော၊ ပျက်စီးသွားသော
+relieved|စိတ်သက်သာရာရသော
+knocked out|သတိလစ်သွားသော၊ အနိုင်ယူဖယ်ရှားခံရသော
+tour|လှည့်လည်ကြည့်ရှုခြင်း၊ ခရီးလှည့်လည်သည်
+screamed|အော်ဟစ်ခဲ့သည်
+graduated|ဘွဲ့ရခဲ့သည်
+violent|အကြမ်းဖက်သော
+grab|ဖမ်းဆုပ်သည်
+set off|စတင်ထွက်ခွာသည်၊ ဖြစ်ပေါ်စေသည်
+give up|အရှုံးပေးသည်၊ စွန့်လွှတ်သည်
+turn up|ပေါ်လာသည်၊ အသံတိုးသည်
+count on|အားကိုးသည်
+carry out|ဆောင်ရွက်သည်၊ အကောင်အထည်ဖော်သည်
+pass on|လက်ဆင့်ကမ်းသည်၊ ကူးစက်စေသည်
+get over|ကျော်လွှားသည်၊ ပြန်လည်သက်သာသည်
+come across|မမျှော်လင့်ဘဲ တွေ့သည်
+burn down|မီးလောင်ပျက်စီးသည်
+work out|ဖြေရှင်းနိုင်သည်၊ လေ့ကျင့်ခန်းလုပ်သည်
+keep up with|အမီလိုက်သည်
+come up with|အကြံတစ်ခု စဉ်းစားထုတ်သည်
+put up with|သည်းခံသည်
+do away with|ဖယ်ရှားပစ်သည်၊ ပယ်ဖျက်သည်
+get away with|အပြစ်မခံရဘဲ လွတ်မြောက်သည်
+cut down on|လျှော့ချသည်
+communication|ဆက်သွယ်ပြောဆိုမှု
+translate|ဘာသာပြန်သည်
+interpret|စကားပြန်ပေးသည်၊ အဓိပ္ပာယ်ဖော်သည်
+interact|အပြန်အလှန်ဆက်သွယ်သည်
+information|သတင်းအချက်အလက်
+informative|သတင်းအချက်အလက်ပေးသော
+conversation|စကားပြောဆိုမှု
+comprehensible|နားလည်နိုင်သော
+ask for|တောင်းဆိုသည်
+bring back|ပြန်ယူလာသည်၊ ပြန်လည်သတိရစေသည်
+come forward|ရှေ့ထွက်လာသည်၊ သတင်းပေးသည်
+deal with|ကိုင်တွယ်ဖြေရှင်းသည်
+depend on|အပေါ် မူတည်သည်
+get together|အတူတကွစုဝေးသည်
+go through|ကြုံတွေ့ဖြတ်သန်းသည်၊ စစ်ဆေးသည်
+hang out|အပန်းဖြေ အတူတကွနေသည်
+set up|တည်ထောင်သည်၊ ပြင်ဆင်တပ်ဆင်သည်
+capsules|ဆေးတောင့်များ
+pills|ဆေးလုံးများ
+tablets|ဆေးပြားများ
+lightheaded|မူးဝေသော
+headache|ခေါင်းကိုက်ခြင်း
+influenza|တုပ်ကွေးရောဂါ
+pneumonia|အဆုတ်ရောင်ရောဂါ
+purgative|ဝမ်းနုတ်ဆေး
+medicines|ဆေးဝါးများ
+illness / sickness|ဖျားနာမှု၊ ရောဂါ
+symptoms|ရောဂါလက္ခဏာများ
+fever|ဖျားနာခြင်း၊ အဖျား
+discipline|စည်းကမ်း၊ ပညာရပ်
+subtle|သိမ်မွေ့သော
+diverse|မျိုးစုံကွဲပြားသော
+perceive|သိမြင်နားလည်သည်
+affect|သက်ရောက်မှုရှိသည်၊ ထိခိုက်စေသည်
+initiates|စတင်လုပ်ဆောင်သည်
+gesture|ကိုယ်ဟန်အမူအရာ
+norm|စံနှုန်း
+tradition|ရိုးရာဓလေ့
+symbol|သင်္ကေတ
+ritual|ထုံးတမ်းစဉ်လာ၊ အခမ်းအနား
+value|တန်ဖိုး၊ တန်ဖိုးထားသည်
+` .trim().split("\n").map(line => {
+      const separator = line.indexOf("|");
+      return [line.slice(0, separator), line.slice(separator + 1)];
+    }));
+
     let activeUnit = 1;
     let shuffled = false;
 
@@ -224,6 +646,11 @@
     const unitHeader = document.getElementById("unitHeader");
     const searchInput = document.getElementById("searchInput");
     const wordCountBadge = document.getElementById("wordCountBadge");
+    const gamePanel = document.getElementById("gamePanel");
+    let gameQuestion = null;
+    let gameScore = 0;
+    let gameStreak = 0;
+    let gameRound = 0;
 
     function tabButton(unit) {
       const active = unit.id === activeUnit;
@@ -251,13 +678,14 @@
     function getVisibleWords() {
       const query = searchInput.value.trim().toLowerCase();
       let source = activeUnit === "all"
-        ? units.flatMap(unit => unit.words.map(word => ({ word: word[0], pos: word[1], unit: unit.id })))
-        : units.find(unit => unit.id === activeUnit).words.map(word => ({ word: word[0], pos: word[1], unit: activeUnit }));
+        ? units.flatMap(unit => unit.words.map(word => ({ word: word[0], pos: word[1], unit: unit.id, translation: translations[word[0]] })))
+        : units.find(unit => unit.id === activeUnit).words.map(word => ({ word: word[0], pos: word[1], unit: activeUnit, translation: translations[word[0]] }));
 
       if (query) {
         source = source.filter(item =>
           item.word.toLowerCase().includes(query) ||
           item.pos.toLowerCase().includes(query) ||
+          item.translation.toLowerCase().includes(query) ||
           String(item.unit).includes(query)
         );
       }
@@ -287,9 +715,10 @@
             <article class="word-card group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:border-indigo-300 hover:shadow-md transition">
               ${activeUnit === "all" ? `<span class="inline-block mb-2 px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold">Unit ${item.unit}</span>` : ""}
               <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${escapeHtml(item.word)}</h3>
+              <p class="mt-1 text-sm font-medium leading-relaxed text-emerald-800">${escapeHtml(item.translation)}</p>
               <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
                 <span class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700">${escapeHtml(item.pos)}</span>
-                <span class="text-[10px] text-slate-400">Initial Word</span>
+                <span class="text-[10px] text-slate-400">မြန်မာအဓိပ္ပာယ်</span>
               </div>
             </article>
           `).join("")
@@ -298,11 +727,48 @@
            </div>`;
     }
 
+    function getQuizPool() {
+      const selectedUnits = activeUnit === "all" ? units : units.filter(unit => unit.id === activeUnit);
+      return selectedUnits.flatMap(unit => unit.words.map(word => ({
+        word: word[0],
+        translation: translations[word[0]]
+      })));
+    }
+
+    function startQuestion() {
+      const pool = getQuizPool();
+      const correct = pool[Math.floor(Math.random() * pool.length)];
+      const distractors = [...new Map(
+        pool.filter(item => item.translation !== correct.translation)
+          .map(item => [item.translation, item])
+      ).values()];
+      const choices = [correct, ...distractors.sort(() => Math.random() - 0.5).slice(0, 3)]
+        .sort(() => Math.random() - 0.5);
+      gameQuestion = correct;
+      gameRound += 1;
+      document.getElementById("gameQuestion").textContent = correct.word;
+      document.getElementById("gameProgress").textContent = `မေးခွန်း ${gameRound} · မှန်ကန်သော မြန်မာအဓိပ္ပာယ်ကို ရွေးပါ။`;
+      document.getElementById("gameFeedback").textContent = "";
+      document.getElementById("nextQuestion").disabled = true;
+      document.getElementById("gameChoices").innerHTML = choices.map(item => `
+        <button type="button" data-translation="${escapeHtml(item.translation)}"
+          class="game-choice rounded-xl border border-slate-200 bg-white px-3 py-3 text-left text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50">
+          ${escapeHtml(item.translation)}
+        </button>
+      `).join("");
+    }
+
+    function updateGameScore() {
+      document.getElementById("gameScore").textContent = gameScore;
+      document.getElementById("gameStreak").textContent = gameStreak;
+    }
+
     unitTabs.addEventListener("click", event => {
       const button = event.target.closest("[data-unit]");
       if (!button) return;
       activeUnit = button.dataset.unit === "all" ? "all" : Number(button.dataset.unit);
       render();
+      if (!gamePanel.classList.contains("hidden")) startQuestion();
     });
 
     searchInput.addEventListener("input", render);
@@ -310,6 +776,44 @@
       shuffled = true;
       render();
     });
+
+    document.getElementById("gameToggle").addEventListener("click", event => {
+      const isOpening = gamePanel.classList.contains("hidden");
+      gamePanel.classList.toggle("hidden", !isOpening);
+      event.currentTarget.setAttribute("aria-expanded", String(isOpening));
+      event.currentTarget.textContent = isOpening ? "✕ ဂိမ်းပိတ်ရန်" : "🧠 မှတ်ဉာဏ်ဂိမ်း";
+      if (isOpening) startQuestion();
+    });
+
+    document.getElementById("gameChoices").addEventListener("click", event => {
+      const choice = event.target.closest("[data-translation]");
+      if (!choice || !gameQuestion || document.getElementById("nextQuestion").disabled === false) return;
+
+      const choices = [...document.querySelectorAll(".game-choice")];
+      choices.forEach(button => {
+        button.disabled = true;
+        if (button.dataset.translation === gameQuestion.translation) {
+          button.classList.add("border-emerald-400", "bg-emerald-50", "text-emerald-800");
+        }
+      });
+
+      const feedback = document.getElementById("gameFeedback");
+      if (choice.dataset.translation === gameQuestion.translation) {
+        gameScore += 10;
+        gameStreak += 1;
+        feedback.textContent = "မှန်ပါတယ်။ +၁၀ မှတ် 🎉";
+        feedback.className = "text-sm font-semibold text-emerald-700";
+      } else {
+        gameStreak = 0;
+        choice.classList.add("border-rose-300", "bg-rose-50", "text-rose-700");
+        feedback.textContent = `မမှန်သေးပါ။ အဖြေက “${gameQuestion.translation}” ပါ။`;
+        feedback.className = "text-sm font-semibold text-rose-700";
+      }
+      updateGameScore();
+      document.getElementById("nextQuestion").disabled = false;
+    });
+
+    document.getElementById("nextQuestion").addEventListener("click", startQuestion);
 
     render();
   </script>
